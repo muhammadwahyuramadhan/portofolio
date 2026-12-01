@@ -106,7 +106,6 @@
   <!-- Navigation -->
   <nav class="fixed top-0 w-full z-40 bg-[#0f172a]/92 backdrop-blur-md border-b border-slate-800/90">
     <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-      <!-- Brand trigger: click for top, triple-click or long-press for Login Admin -->
       <button
         type="button"
         id="brand-admin-trigger"
@@ -503,8 +502,15 @@
               <input id="f-about-heading" type="text" class="admin-input" data-field="aboutHeading">
             </div>
             <div>
-              <label class="admin-label" for="f-about-img">About Photo URL</label>
-              <input id="f-about-img" type="url" class="admin-input" data-field="aboutImg">
+              <label class="admin-label" for="f-about-img">About Photo URL atau Upload ke Google Drive</label>
+              <div class="flex gap-2">
+                <input id="f-about-img" type="text" class="admin-input" data-field="aboutImg" placeholder="https://... atau link Google Drive">
+                <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer shrink-0 transition">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                  <span>Upload Drive</span>
+                  <input type="file" accept="image/*" class="hidden" id="upload-about-img-input">
+                </label>
+              </div>
             </div>
           </div>
           <div>
@@ -573,7 +579,7 @@
               <span>Tambah Proyek</span>
             </button>
           </div>
-          <p class="text-xs text-slate-400">Kelola proyek dan tambahkan foto bukti lewat URL atau Upload gambar lokal.</p>
+          <p class="text-xs text-slate-400">Kelola proyek dan tambahkan foto bukti lewat URL (termasuk link Google Drive) atau tombol Upload ke Google Drive.</p>
           <div id="admin-projects-list" class="space-y-5"></div>
         </div>
 
@@ -671,7 +677,7 @@
           <div id="admin-contact-list" class="space-y-3"></div>
         </div>
 
-        <!-- Tab: Accounts (Username | Password (Plain / Hash) | Status Akun) -->
+        <!-- Tab: Accounts -->
         <div data-admin-panel="accounts" class="admin-panel hidden space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -723,7 +729,7 @@
   <script>
     lucide.createIcons();
 
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby_DrNifAyucayzC1F5um7QbEkBkQkF8F-FGa8lpCAQcpXUIcnQIvw31yXPrFns2gsMeg/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxLju_pOFxmTS3y9hflZ_ju64kOeYX2McHL17bahtnRyHMGv2tARwYdnO-mN3eBzOXgAg/exec';
     const STORAGE_KEY = 'mwr_portfolio_admin_v4';
     const LOCKOUT_KEY = 'mwr_admin_lockout_until';
     const FAILED_ATTEMPTS_KEY = 'mwr_admin_failed_attempts';
@@ -738,19 +744,19 @@
       {
         username: 'admin',
         password: '',
-        passwordHash: '03b14979bf501577743bd15d4649fbff25e3fd727a929e7bfef540aa759337ea', // sha256('admin667') -> 8 huruf & angka, Aktif
+        passwordHash: '03b14979bf501577743bd15d4649fbff25e3fd727a929e7bfef540aa759337ea',
         status: 'Aktif'
       },
       {
         username: 'admin',
         password: '',
-        passwordHash: '6604103ae8a6f672947f717a55f6e86b4201f37345cb25f913d76d09fd535629', // sha256('admin666') -> Non-Aktif
+        passwordHash: '6604103ae8a6f672947f717a55f6e86b4201f37345cb25f913d76d09fd535629',
         status: 'Non-Aktif'
       },
       {
         username: 'wahyu',
         password: '',
-        passwordHash: '858d46767a2f6f0ea99fb3274f825b3782c61cb262d3d9209f029443e5d7041c', // sha256('wahyu1511') -> 9 karakter, Aktif
+        passwordHash: '858d46767a2f6f0ea99fb3274f825b3782c61cb262d3d9209f029443e5d7041c',
         status: 'Aktif'
       }
     ];
@@ -1058,6 +1064,27 @@
       accounts: structuredClone(DEFAULT_ACCOUNTS)
     };
 
+    /**
+     * Mengubah link Google Drive (file/d/ID, open?id=ID, uc?id=ID) menjadi direct-image URL
+     * agar selalu dapat ditampilkan langsung di halaman beranda & lightbox.
+     */
+    function normalizeImageUrl(rawUrl) {
+      const url = String(rawUrl ?? '').trim();
+      if (!url) return '';
+
+      const driveFileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (driveFileMatch) {
+        return `https://lh3.googleusercontent.com/d/${driveFileMatch[1]}`;
+      }
+
+      const driveQueryMatch = url.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?[^#]*\bid=([a-zA-Z0-9_-]+)/);
+      if (driveQueryMatch) {
+        return `https://lh3.googleusercontent.com/d/${driveQueryMatch[1]}`;
+      }
+
+      return url;
+    }
+
     function hasGoogleScriptRuntime() {
       return typeof window !== 'undefined'
         && typeof window.google !== 'undefined'
@@ -1078,6 +1105,8 @@
             runner.apiGetPortfolio();
           } else if (action === 'savePortfolio') {
             runner.apiSavePortfolio(payload.data);
+          } else if (action === 'uploadImage') {
+            runner.apiUploadImage(payload);
           } else {
             reject(new Error('Unknown action'));
           }
@@ -1199,17 +1228,21 @@
       if (!Array.isArray(projects)) return structuredClone(DEFAULT_DATA.projects);
       return projects.map((proj, idx) => {
         const fallback = DEFAULT_DATA.projects[idx] || DEFAULT_DATA.projects[0];
+        const cleanCover = normalizeImageUrl(proj.img);
         const evidenceList = Array.isArray(proj.evidence) && proj.evidence.length
-          ? proj.evidence.map((ev, evIdx) => ({
-              url: typeof ev === 'string' ? ev : (ev.url || proj.img || fallback.img),
-              caption: typeof ev === 'string' ? `Dokumentasi #${evIdx + 1}` : (ev.caption || '')
-            }))
-          : (proj.img ? [{ url: proj.img, caption: 'Dokumentasi Proyek' }] : []);
+          ? proj.evidence.map((ev, evIdx) => {
+              const rawEvUrl = typeof ev === 'string' ? ev : (ev.url || cleanCover || fallback.img);
+              return {
+                url: normalizeImageUrl(rawEvUrl),
+                caption: typeof ev === 'string' ? `Dokumentasi #${evIdx + 1}` : (ev.caption || '')
+              };
+            }).filter((ev) => ev.url)
+          : (cleanCover ? [{ url: cleanCover, caption: 'Dokumentasi Proyek' }] : []);
 
         return {
           id: proj.id || idx + 1,
           title: proj.title ?? 'Untitled Project',
-          img: proj.img || evidenceList[0]?.url || 'https://images.pexels.com/photos/16647824/pexels-photo-16647824.jpeg?auto=compress&cs=tinysrgb&w=800',
+          img: cleanCover || evidenceList[0]?.url || 'https://images.pexels.com/photos/16647824/pexels-photo-16647824.jpeg?auto=compress&cs=tinysrgb&w=800',
           desc: proj.desc ?? '',
           evidence: evidenceList
         };
@@ -1224,7 +1257,7 @@
         { icon: '📋', title: p.skill4Title || 'Maintenance, Safety & PM', desc: p.skill4Desc || '' }
       ].filter((s) => s.title || s.desc);
 
-      const experiences = Array.isArray(p.experiences) ? p.experiences : [
+      const rawExperiences = Array.isArray(p.experiences) ? p.experiences : [
         {
           period: p.expPeriod || 'Jan 2026 – Jun 2026',
           title: p.expTitle || 'PT Epson Batam — Facility & Safety Management',
@@ -1233,6 +1266,11 @@
           bullets: [p.expBullet1, p.expBullet2, p.expBullet3].filter(Boolean)
         }
       ];
+
+      const experiences = rawExperiences.map((exp) => ({
+        ...exp,
+        img: normalizeImageUrl(exp.img)
+      }));
 
       const organizations = Array.isArray(p.organizations) ? p.organizations : [
         {
@@ -1297,6 +1335,7 @@
       return {
         ...structuredClone(DEFAULT_DATA),
         ...p,
+        aboutImg: normalizeImageUrl(p.aboutImg || DEFAULT_DATA.aboutImg),
         skills,
         experiences,
         projects: normalizeProjects(p.projects),
@@ -1405,11 +1444,12 @@
       if (!list) return;
       list.innerHTML = experiences.map((exp) => {
         const bullets = Array.isArray(exp.bullets) ? exp.bullets.filter(Boolean) : [];
+        const imgSrc = normalizeImageUrl(exp.img);
         return `
           <div class="space-y-6">
-            ${exp.img ? `
+            ${imgSrc ? `
               <div class="overflow-hidden rounded-2xl border border-slate-700/70 shadow-2xl">
-                <img class="w-full h-64 md:h-80 object-cover" loading="lazy" src="${escapeHtml(exp.img)}" alt="${escapeHtml(exp.title)}">
+                <img class="w-full h-64 md:h-80 object-cover" loading="lazy" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(exp.title)}">
               </div>
             ` : ''}
             <div class="border-l-2 border-teal-500 pl-6">
@@ -1438,9 +1478,9 @@
 
       grid.innerHTML = projects.map((proj, idx) => {
         const evidence = Array.isArray(proj.evidence) && proj.evidence.length
-          ? proj.evidence
-          : (proj.img ? [{ url: proj.img, caption: proj.title }] : []);
-        const coverImg = proj.img || evidence[0]?.url || '';
+          ? proj.evidence.map((ev) => ({ ...ev, url: normalizeImageUrl(ev.url) }))
+          : (proj.img ? [{ url: normalizeImageUrl(proj.img), caption: proj.title }] : []);
+        const coverImg = normalizeImageUrl(proj.img) || evidence[0]?.url || '';
         const previewThumbs = evidence.slice(0, 4);
         const extraCount = evidence.length - previewThumbs.length;
 
@@ -1611,7 +1651,7 @@
 
       setText('about-heading-display', data.aboutHeading);
       setText('about-text-display', data.aboutText);
-      setAttr('about-img-display', 'src', data.aboutImg);
+      setAttr('about-img-display', 'src', normalizeImageUrl(data.aboutImg));
       setText('stat-gpa-display', data.statGpa);
       setText('stat-projects-display', data.statProjects);
       setText('stat-awards-display', data.statAwards);
@@ -1663,10 +1703,9 @@
       } catch (_) {}
     }
 
-    // Sinkronkan konten & data akun terbaru dari Google Sheets saat halaman dibuka
     syncLatestFromSheets();
 
-    function compressImageFile(file, maxWidth = 1000, quality = 0.78) {
+    function compressImageFile(file, maxWidth = 1280, quality = 0.82) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onerror = () => reject(new Error('Gagal membaca file gambar'));
@@ -1686,6 +1725,27 @@
         };
         reader.readAsDataURL(file);
       });
+    }
+
+    async function uploadSingleFileToGoogleDrive(file, prefixSlug = 'portfolio') {
+      const dataUrl = await compressImageFile(file, 1280, 0.82);
+      const base64Only = dataUrl.split(',')[1];
+      const safeSlug = String(prefixSlug || 'portfolio')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '')
+        .slice(0, 32) || 'portfolio';
+
+      const res = await callAppsScript('uploadImage', {
+        base64: base64Only,
+        mimeType: 'image/jpeg',
+        fileName: `${safeSlug}-${Date.now()}.jpg`
+      });
+
+      if (!res || !res.ok || !res.url) {
+        throw new Error(res?.message || 'Gagal menyimpan file ke Google Drive.');
+      }
+      return res.url;
     }
 
     const menuToggle = document.getElementById('mobile-menu-toggle');
@@ -1926,7 +1986,6 @@
       loginSubmitBtn.disabled = true;
       loginSubmitLabel.textContent = 'Memverifikasi...';
 
-      // 1. Verifikasi langsung ke Google Apps Script (action: 'login')
       try {
         const serverRes = await callAppsScript('login', { username: u, password: p });
 
@@ -1957,9 +2016,7 @@
           );
           return;
         }
-      } catch (_) {
-        // Fallback ke sinkronisasi getPortfolio / cache lokal jika jaringan offline
-      }
+      } catch (_) {}
 
       await syncLatestFromSheets();
       const isLocalVerified = await verifyRegisteredAccountLocal(u, p, portfolioData.accounts);
@@ -2051,8 +2108,15 @@
                 <input type="text" class="admin-input" data-list="experiences" data-idx="${i}" data-prop="role" value="${escapeHtml(exp.role)}">
               </div>
               <div>
-                <label class="admin-label">URL Foto Banner</label>
-                <input type="url" class="admin-input" data-list="experiences" data-idx="${i}" data-prop="img" value="${escapeHtml(exp.img)}">
+                <label class="admin-label">URL Foto Banner / Upload Drive</label>
+                <div class="flex gap-2">
+                  <input type="text" class="admin-input" data-list="experiences" data-idx="${i}" data-prop="img" value="${escapeHtml(exp.img)}" placeholder="https://... atau link Google Drive">
+                  <label class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer shrink-0 transition">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                    <span>Drive</span>
+                    <input type="file" accept="image/*" class="hidden" data-upload-exp-idx="${i}">
+                  </label>
+                </div>
               </div>
             </div>
             <div>
@@ -2084,7 +2148,7 @@
               <input type="text" class="admin-input" data-list="projects" data-idx="${i}" data-prop="title" value="${escapeHtml(p.title)}">
             </div>
             <div>
-              <label class="admin-label">Foto Sampul Utama (URL)</label>
+              <label class="admin-label">Foto Sampul Utama (URL / Google Drive)</label>
               <input type="text" class="admin-input" data-list="projects" data-idx="${i}" data-prop="img" value="${escapeHtml(p.img)}">
             </div>
           </div>
@@ -2099,13 +2163,13 @@
               <p class="text-xs font-bold uppercase tracking-wider text-slate-200">Dokumentasi / Foto Bukti Proyek</p>
               <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer transition">
                 <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                <span>Upload Foto Bukti</span>
+                <span>Upload ke Google Drive</span>
                 <input type="file" accept="image/*" multiple class="hidden" data-upload-evidence-idx="${i}">
               </label>
             </div>
 
             <div class="grid sm:grid-cols-12 gap-2">
-              <input type="url" placeholder="Tempel URL foto bukti (https://...)" class="admin-input sm:col-span-6 text-xs" id="new-ev-url-${i}">
+              <input type="text" placeholder="Tempel URL foto / link Google Drive (https://...)" class="admin-input sm:col-span-6 text-xs" id="new-ev-url-${i}">
               <input type="text" placeholder="Keterangan foto (mis. Pengujian Sensor)" class="admin-input sm:col-span-4 text-xs" id="new-ev-cap-${i}">
               <button type="button" data-add-evidence-idx="${i}" class="sm:col-span-2 px-3 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
                 + Tambah
@@ -2116,7 +2180,7 @@
               ${p.evidence.map((ev, evIdx) => `
                 <div class="rounded-lg bg-[#0f172a] border border-slate-800 p-2 space-y-2">
                   <div class="relative h-24 rounded overflow-hidden bg-slate-900">
-                    <img src="${escapeHtml(ev.url)}" alt="${escapeHtml(ev.caption || 'Bukti')}" class="w-full h-full object-cover">
+                    <img src="${escapeHtml(normalizeImageUrl(ev.url))}" alt="${escapeHtml(ev.caption || 'Bukti')}" class="w-full h-full object-cover">
                     <button type="button" data-remove-ev-proj="${i}" data-remove-ev-idx="${evIdx}" title="Hapus foto bukti ini" class="absolute top-1.5 right-1.5 p-1 rounded bg-rose-600/90 hover:bg-rose-500 text-white transition">
                       <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                     </button>
@@ -2429,6 +2493,26 @@
       refreshAllAdminLists();
     }
 
+    // Upload Foto Profil About langsung ke Google Drive
+    document.getElementById('upload-about-img-input').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const labelSpan = e.target.closest('label')?.querySelector('span');
+      const prevLabel = labelSpan ? labelSpan.textContent : 'Upload Drive';
+      e.target.disabled = true;
+      if (labelSpan) labelSpan.textContent = 'Mengunggah...';
+      try {
+        const driveUrl = await uploadSingleFileToGoogleDrive(file, 'about-profile');
+        document.getElementById('f-about-img').value = driveUrl;
+      } catch (err) {
+        alert(err.message || 'Gagal upload foto About ke Google Drive.');
+      } finally {
+        e.target.disabled = false;
+        e.target.value = '';
+        if (labelSpan) labelSpan.textContent = prevLabel;
+      }
+    });
+
     document.getElementById('add-skill-btn').addEventListener('click', () => {
       draft.skills.push({ icon: '⚙️', title: 'New Technical Skill', desc: 'Describe tool, standard, or engineering capability.' });
       refreshAllAdminLists();
@@ -2583,6 +2667,13 @@
             }
             renderAdminAccounts();
             lucide.createIcons();
+          } else if (t.dataset.prop === 'img') {
+            arr[idx].img = normalizeImageUrl(t.value);
+            t.value = arr[idx].img;
+            if (t.dataset.list === 'projects') {
+              renderAdminProjects();
+              lucide.createIcons();
+            }
           } else {
             arr[idx][t.dataset.prop] = t.value;
           }
@@ -2590,21 +2681,61 @@
         return;
       }
 
+      // Upload banner Experience ke Google Drive
+      const expUploadInput = t.closest('[data-upload-exp-idx]');
+      if (expUploadInput && expUploadInput.files?.length) {
+        const idx = Number(expUploadInput.dataset.uploadExpIdx);
+        const labelSpan = expUploadInput.closest('label')?.querySelector('span');
+        const prevLabel = labelSpan ? labelSpan.textContent : 'Drive';
+        expUploadInput.disabled = true;
+        if (labelSpan) labelSpan.textContent = '...';
+        try {
+          const driveUrl = await uploadSingleFileToGoogleDrive(expUploadInput.files[0], draft.experiences[idx]?.title || 'experience');
+          draft.experiences[idx].img = driveUrl;
+          renderAdminExperiences();
+          lucide.createIcons();
+        } catch (err) {
+          alert(err.message || 'Gagal upload foto Experience ke Google Drive.');
+        } finally {
+          expUploadInput.disabled = false;
+          expUploadInput.value = '';
+          if (labelSpan) labelSpan.textContent = prevLabel;
+        }
+        return;
+      }
+
+      // Upload foto bukti Projects langsung ke folder Google Drive tujuan
       const fileInput = t.closest('[data-upload-evidence-idx]');
       if (fileInput && fileInput.files?.length) {
         const idx = Number(fileInput.dataset.uploadEvidenceIdx);
-        for (const file of [...fileInput.files]) {
-          try {
-            const dataUrl = await compressImageFile(file);
+        const uploadLabel = fileInput.closest('label');
+        const labelSpan = uploadLabel ? uploadLabel.querySelector('span') : null;
+        const originalText = labelSpan ? labelSpan.textContent : 'Upload ke Google Drive';
+
+        fileInput.disabled = true;
+        if (labelSpan) labelSpan.textContent = 'Mengunggah ke Drive...';
+
+        try {
+          for (const file of [...fileInput.files]) {
+            const driveUrl = await uploadSingleFileToGoogleDrive(file, draft.projects[idx]?.title || 'project-evidence');
             const cleanName = file.name.replace(/\.[^.]+$/, '');
             draft.projects[idx].evidence.push({
-              url: dataUrl,
+              url: driveUrl,
               caption: cleanName || `Bukti Dokumentasi #${draft.projects[idx].evidence.length + 1}`
             });
-          } catch (_) {}
+            if (!draft.projects[idx].img) {
+              draft.projects[idx].img = driveUrl;
+            }
+          }
+        } catch (err) {
+          alert(err.message || 'Gagal mengunggah foto ke Google Drive.');
+        } finally {
+          fileInput.disabled = false;
+          fileInput.value = '';
+          if (labelSpan) labelSpan.textContent = originalText;
+          renderAdminProjects();
+          lucide.createIcons();
         }
-        renderAdminProjects();
-        lucide.createIcons();
       }
     });
 
@@ -2624,13 +2755,17 @@
       const addEvBtn = e.target.closest('[data-add-evidence-idx]');
       if (addEvBtn) {
         const idx = Number(addEvBtn.dataset.addEvidenceIdx);
-        const urlVal = document.getElementById(`new-ev-url-${idx}`)?.value.trim();
+        const rawUrlVal = document.getElementById(`new-ev-url-${idx}`)?.value.trim();
         const capVal = document.getElementById(`new-ev-cap-${idx}`)?.value.trim();
-        if (!urlVal) return;
+        if (!rawUrlVal) return;
+        const normalizedUrl = normalizeImageUrl(rawUrlVal);
         draft.projects[idx].evidence.push({
-          url: urlVal,
+          url: normalizedUrl,
           caption: capVal || `Bukti Dokumentasi #${draft.projects[idx].evidence.length + 1}`
         });
+        if (!draft.projects[idx].img) {
+          draft.projects[idx].img = normalizedUrl;
+        }
         renderAdminProjects();
         lucide.createIcons();
         return;
@@ -2652,7 +2787,7 @@
         const eIdx = Number(coverBtn.dataset.setCoverIdx);
         const chosen = draft.projects[pIdx]?.evidence[eIdx];
         if (chosen) {
-          draft.projects[pIdx].img = chosen.url;
+          draft.projects[pIdx].img = normalizeImageUrl(chosen.url);
           renderAdminProjects();
           lucide.createIcons();
         }
@@ -2718,11 +2853,17 @@
       const updated = structuredClone(portfolioData);
 
       adminForm.querySelectorAll('[data-field]').forEach((input) => {
-        updated[input.dataset.field] = input.value;
+        const fieldKey = input.dataset.field;
+        updated[fieldKey] = fieldKey === 'aboutImg'
+          ? normalizeImageUrl(input.value)
+          : input.value;
       });
 
       updated.skills = structuredClone(draft.skills);
-      updated.experiences = structuredClone(draft.experiences);
+      updated.experiences = structuredClone(draft.experiences).map((exp) => ({
+        ...exp,
+        img: normalizeImageUrl(exp.img)
+      }));
       updated.projects = normalizeProjects(draft.projects);
       updated.organizations = structuredClone(draft.organizations);
       updated.achievements = structuredClone(draft.achievements);
@@ -2832,8 +2973,10 @@
     function getActiveEvidenceList() {
       const proj = portfolioData.projects[activeProjectIdx];
       if (!proj) return [];
-      if (Array.isArray(proj.evidence) && proj.evidence.length) return proj.evidence;
-      return proj.img ? [{ url: proj.img, caption: proj.title }] : [];
+      if (Array.isArray(proj.evidence) && proj.evidence.length) {
+        return proj.evidence.map((ev) => ({ ...ev, url: normalizeImageUrl(ev.url) }));
+      }
+      return proj.img ? [{ url: normalizeImageUrl(proj.img), caption: proj.title }] : [];
     }
 
     function selectPhoto(index) {
@@ -2850,7 +2993,7 @@
 
       galleryMainPhoto.classList.add('gallery-switching');
       setTimeout(() => {
-        galleryMainPhoto.src = item.url;
+        galleryMainPhoto.src = normalizeImageUrl(item.url);
         galleryMainPhoto.alt = item.caption || 'Project evidence';
         galleryMainPhoto.classList.remove('gallery-switching');
       }, 110);
@@ -2887,7 +3030,7 @@
           data-photo="${idx}"
           aria-pressed="false"
         >
-          <img class="w-20 h-14 object-cover" loading="lazy" src="${escapeHtml(ev.url)}" alt="${escapeHtml(ev.caption || proj.title)}">
+          <img class="w-20 h-14 object-cover" loading="lazy" src="${escapeHtml(normalizeImageUrl(ev.url))}" alt="${escapeHtml(ev.caption || proj.title)}">
         </button>
       `).join('');
 
