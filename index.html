@@ -43,6 +43,11 @@
       font-family: 'Fira Sans', sans-serif;
     }
 
+    #about-text-display {
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
     .fade-in {
       opacity: 0;
       transform: translateY(18px);
@@ -348,7 +353,7 @@
 
         <div class="md:col-span-3">
           <h2 id="about-heading-display" class="text-3xl font-bold mb-6 text-slate-100">About Me</h2>
-          <p id="about-text-display" class="text-slate-300 leading-relaxed mb-8 text-base">
+          <p id="about-text-display" class="text-slate-300 leading-relaxed mb-8 text-base text-justify">
             Fresh graduate with a Bachelor's Degree in Applied Mechatronics Engineering (D4) from Politeknik Negeri Batam, bringing hands-on experience in industrial automation, control systems, equipment maintenance, mechatronic product development, and technical documentation. Completed a 6-month industrial internship at PT Epson Batam in Facility &amp; Safety Management—covering chiller energy/utility monitoring via HMI/IoT, preventive maintenance (PM) planning, Safety Data Sheet (SDS) management, and Occupational Safety &amp; Health (OSH / ISO 45001) compliance. Proficient in PLC programming (GX-Works3, CX-Programmer), 2D/3D CAD &amp; electrical design (SolidWorks, AutoCAD, SolidWorks Electrical), Festo FluidSIM, Minitab, and Microsoft Office.
           </p>
 
@@ -470,6 +475,28 @@
       </div>
     </section>
   </main>
+
+  <!-- Certificate Document Viewer Modal -->
+  <div id="cert-viewer-modal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-slate-950/90 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="cert-viewer-title">
+    <div class="w-full max-w-4xl rounded-2xl bg-[#1e293b] border border-teal-500/40 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-[#0f172a] border-b border-slate-800 flex items-center justify-between gap-3">
+        <div>
+          <span id="cert-viewer-number" class="text-xs font-mono text-teal-400"></span>
+          <h3 id="cert-viewer-title" class="text-lg font-bold text-slate-100">Dokumen Sertifikat</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <a id="cert-viewer-external" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 text-xs font-semibold text-slate-200 hover:border-teal-400 hover:text-teal-300 transition">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            <span>Buka Tab Baru</span>
+          </a>
+          <button type="button" id="cert-viewer-close" class="p-1.5 rounded-lg text-slate-400 hover:text-teal-300 hover:bg-slate-800 transition" aria-label="Tutup dokumen sertifikat">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+      <div id="cert-viewer-body" class="p-4 md:p-5 bg-slate-950/60"></div>
+    </div>
+  </div>
 
   <!-- Project Gallery Lightbox (Dynamic Evidence Photos) -->
   <div id="project-lightbox" class="project-lightbox fixed inset-0 z-[60] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="gallery-heading">
@@ -1214,21 +1241,45 @@
       accounts: structuredClone(DEFAULT_ACCOUNTS)
     };
 
+    function extractGoogleDriveId(rawUrl) {
+      const url = String(rawUrl ?? '').trim();
+      if (!url) return '';
+      const fileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (fileMatch) return fileMatch[1];
+      const queryMatch = url.match(/drive\.google\.com\/(?:open|uc|thumbnail|preview)\?[^#]*\bid=([a-zA-Z0-9_-]+)/);
+      if (queryMatch) return queryMatch[1];
+      return '';
+    }
+
     function normalizeImageUrl(rawUrl) {
       const url = String(rawUrl ?? '').trim();
       if (!url) return '';
-
-      const driveFileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-      if (driveFileMatch) {
-        return `https://lh3.googleusercontent.com/d/${driveFileMatch[1]}`;
+      const driveId = extractGoogleDriveId(url);
+      if (driveId) {
+        return `https://lh3.googleusercontent.com/d/${driveId}`;
       }
-
-      const driveQueryMatch = url.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?[^#]*\bid=([a-zA-Z0-9_-]+)/);
-      if (driveQueryMatch) {
-        return `https://lh3.googleusercontent.com/d/${driveQueryMatch[1]}`;
-      }
-
       return url;
+    }
+
+    function buildDocumentEmbedInfo(rawUrl) {
+      const url = String(rawUrl ?? '').trim();
+      if (!url) return { type: 'none', src: '', externalUrl: '' };
+      const driveId = extractGoogleDriveId(url);
+      if (driveId) {
+        return {
+          type: 'drive',
+          imageSrc: `https://lh3.googleusercontent.com/d/${driveId}`,
+          previewSrc: `https://drive.google.com/file/d/${driveId}/preview`,
+          externalUrl: url
+        };
+      }
+      const isDirectImage = /\.(png|jpe?g|webp|gif)(\?.*)?$/i.test(url) || url.startsWith('data:image/');
+      return {
+        type: isDirectImage ? 'image' : 'iframe',
+        imageSrc: url,
+        previewSrc: url,
+        externalUrl: url
+      };
     }
 
     function hasGoogleScriptRuntime() {
@@ -1722,11 +1773,14 @@
     function renderCertifications(certs) {
       const container = document.getElementById('certifications-grid');
       if (!container) return;
-      container.innerHTML = certs.map((cert) => {
+      container.innerHTML = certs.map((cert, idx) => {
         const borderClass = cert.accent === 'teal' ? 'border-teal-500/30' : 'border-slate-700/80';
         const btnClass = cert.accent === 'teal'
           ? 'bg-teal-600 hover:bg-teal-500 text-white'
           : 'bg-slate-700 hover:bg-slate-600 text-white';
+        const hasDoc = Boolean(String(cert.url || '').trim());
+        const embedInfo = buildDocumentEmbedInfo(cert.url);
+
         return `
           <details class="group rounded-2xl border ${borderClass} bg-[#1e293b] p-5 transition hover:border-teal-400">
             <summary class="cursor-pointer list-none">
@@ -1742,7 +1796,33 @@
             <div class="mt-4 border-t border-slate-700/70 pt-4 text-sm text-slate-300">
               <p><strong>Certificate Number:</strong> ${escapeHtml(cert.number)}</p>
               <p class="mt-2"><strong>Competency Focus:</strong> ${escapeHtml(cert.focus)}</p>
-              ${cert.url ? `<a class="mt-4 inline-flex rounded-lg ${btnClass} px-4 py-2 font-semibold transition" href="${escapeHtml(cert.url)}" target="_blank" rel="noopener noreferrer">View Certificate</a>` : ''}
+              ${hasDoc ? `
+                <div class="mt-4 flex flex-wrap items-center gap-2.5">
+                  <button type="button" data-inline-cert-idx="${idx}" class="inline-flex items-center gap-1.5 rounded-lg ${btnClass} px-4 py-2 font-semibold transition cursor-pointer">
+                    <i data-lucide="file-text" class="w-4 h-4"></i>
+                    <span>Tampilkan Dokumen</span>
+                  </button>
+                  <button type="button" data-modal-cert-idx="${idx}" class="inline-flex items-center gap-1.5 rounded-lg border border-teal-500/40 bg-teal-500/10 text-teal-300 hover:bg-teal-500/20 px-3.5 py-2 font-semibold transition cursor-pointer">
+                    <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                    <span>Layar Penuh</span>
+                  </button>
+                  <a class="inline-flex items-center gap-1 rounded-lg border border-slate-600 text-slate-300 hover:border-teal-400 hover:text-teal-300 px-3 py-2 text-xs font-semibold transition" href="${escapeHtml(cert.url)}" target="_blank" rel="noopener noreferrer">
+                    <span>Tab Baru</span>
+                  </a>
+                </div>
+                <div id="inline-cert-doc-${idx}" class="hidden mt-4 rounded-xl border border-slate-700/80 bg-[#0f172a] p-3 space-y-2.5">
+                  <div class="flex items-center justify-between text-xs text-slate-400">
+                    <span class="font-semibold text-teal-300">Dokumen: ${escapeHtml(cert.title)}</span>
+                    <button type="button" data-hide-cert-idx="${idx}" class="text-slate-400 hover:text-rose-300 transition">Sembunyikan</button>
+                  </div>
+                  <div class="rounded-lg overflow-hidden bg-slate-950 border border-slate-800">
+                    ${embedInfo.type === 'drive'
+                      ? `<img src="${escapeHtml(embedInfo.imageSrc)}" alt="Dokumen ${escapeHtml(cert.title)}" loading="lazy" class="w-full max-h-80 object-contain bg-slate-950" onerror="this.replaceWith(Object.assign(document.createElement('iframe'),{src:'${escapeHtml(embedInfo.previewSrc)}',className:'w-full h-80 border-0'}))">`
+                      : `<iframe src="${escapeHtml(embedInfo.previewSrc)}" title="Dokumen ${escapeHtml(cert.title)}" class="w-full h-80 border-0"></iframe>`
+                    }
+                  </div>
+                </div>
+              ` : ''}
             </div>
           </details>
         `;
@@ -1835,6 +1915,77 @@
     }
 
     applyPortfolioData(portfolioData);
+
+    // Certificate Document Viewer Interactions
+    const certViewerModal = document.getElementById('cert-viewer-modal');
+    const certViewerBody = document.getElementById('cert-viewer-body');
+    const certViewerClose = document.getElementById('cert-viewer-close');
+
+    function openCertViewerModal(cert) {
+      if (!cert || !cert.url) return;
+      const info = buildDocumentEmbedInfo(cert.url);
+      setText('cert-viewer-title', cert.title || 'Dokumen Sertifikat');
+      setText('cert-viewer-number', cert.number ? `No. Sertifikat: ${cert.number}` : '');
+      setAttr('cert-viewer-external', 'href', info.externalUrl);
+
+      if (info.type === 'drive') {
+        certViewerBody.innerHTML = `
+          <div class="space-y-3">
+            <img src="${escapeHtml(info.imageSrc)}" alt="${escapeHtml(cert.title)}" class="w-full max-h-[68vh] object-contain rounded-xl bg-slate-950" onerror="this.classList.add('hidden'); document.getElementById('cert-drive-iframe').classList.remove('hidden');">
+            <iframe id="cert-drive-iframe" src="${escapeHtml(info.previewSrc)}" title="${escapeHtml(cert.title)}" class="hidden w-full h-[68vh] rounded-xl border border-slate-800 bg-slate-950"></iframe>
+          </div>
+        `;
+      } else if (info.type === 'image') {
+        certViewerBody.innerHTML = `
+          <img src="${escapeHtml(info.imageSrc)}" alt="${escapeHtml(cert.title)}" class="w-full max-h-[68vh] object-contain rounded-xl bg-slate-950">
+        `;
+      } else {
+        certViewerBody.innerHTML = `
+          <iframe src="${escapeHtml(info.previewSrc)}" title="${escapeHtml(cert.title)}" class="w-full h-[68vh] rounded-xl border border-slate-800 bg-slate-950"></iframe>
+        `;
+      }
+
+      certViewerModal.classList.remove('hidden');
+      certViewerModal.classList.add('flex');
+      certViewerClose.focus();
+      lucide.createIcons();
+    }
+
+    function closeCertViewerModal() {
+      certViewerModal.classList.add('hidden');
+      certViewerModal.classList.remove('flex');
+      certViewerBody.innerHTML = '';
+    }
+
+    document.getElementById('certifications-grid').addEventListener('click', (e) => {
+      const inlineBtn = e.target.closest('[data-inline-cert-idx]');
+      if (inlineBtn) {
+        const idx = Number(inlineBtn.dataset.inlineCertIdx);
+        const box = document.getElementById(`inline-cert-doc-${idx}`);
+        if (box) box.classList.toggle('hidden');
+        return;
+      }
+
+      const hideBtn = e.target.closest('[data-hide-cert-idx]');
+      if (hideBtn) {
+        const idx = Number(hideBtn.dataset.hideCertIdx);
+        const box = document.getElementById(`inline-cert-doc-${idx}`);
+        if (box) box.classList.add('hidden');
+        return;
+      }
+
+      const modalBtn = e.target.closest('[data-modal-cert-idx]');
+      if (modalBtn) {
+        const idx = Number(modalBtn.dataset.modalCertIdx);
+        const cert = portfolioData.certifications[idx];
+        if (cert) openCertViewerModal(cert);
+      }
+    });
+
+    certViewerClose.addEventListener('click', closeCertViewerModal);
+    certViewerModal.addEventListener('click', (e) => {
+      if (e.target === certViewerModal) closeCertViewerModal();
+    });
 
     async function syncLatestFromSheets() {
       try {
@@ -2454,8 +2605,15 @@
             <input type="text" class="admin-input" data-list="certifications" data-idx="${i}" data-prop="focus" value="${escapeHtml(c.focus)}">
           </div>
           <div>
-            <label class="admin-label">URL Sertifikat</label>
-            <input type="url" class="admin-input" data-list="certifications" data-idx="${i}" data-prop="url" value="${escapeHtml(c.url)}">
+            <label class="admin-label">Dokumen Sertifikat (URL / Google Drive / Upload)</label>
+            <div class="flex gap-2">
+              <input type="url" class="admin-input" data-list="certifications" data-idx="${i}" data-prop="url" value="${escapeHtml(c.url)}" placeholder="https://drive.google.com/...">
+              <label class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer shrink-0 transition">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                <span>Drive</span>
+                <input type="file" accept="image/*" class="hidden" data-upload-cert-idx="${i}">
+              </label>
+            </div>
           </div>
         </div>
       `).join('');
@@ -2822,6 +2980,28 @@
           } else {
             arr[idx][t.dataset.prop] = t.value;
           }
+        }
+        return;
+      }
+
+      const certUploadInput = t.closest('[data-upload-cert-idx]');
+      if (certUploadInput && certUploadInput.files?.length) {
+        const idx = Number(certUploadInput.dataset.uploadCertIdx);
+        const labelSpan = certUploadInput.closest('label')?.querySelector('span');
+        const prevLabel = labelSpan ? labelSpan.textContent : 'Drive';
+        certUploadInput.disabled = true;
+        if (labelSpan) labelSpan.textContent = '...';
+        try {
+          const driveUrl = await uploadSingleFileToGoogleDrive(certUploadInput.files[0], draft.certifications[idx]?.title || 'certificate');
+          draft.certifications[idx].url = driveUrl;
+          renderAdminCertifications();
+          lucide.createIcons();
+        } catch (err) {
+          alert(err.message || 'Gagal upload dokumen sertifikat ke Google Drive.');
+        } finally {
+          certUploadInput.disabled = false;
+          certUploadInput.value = '';
+          if (labelSpan) labelSpan.textContent = prevLabel;
         }
         return;
       }
@@ -3224,6 +3404,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (!loginModal.classList.contains('hidden')) closeLoginModal();
+        else if (!certViewerModal.classList.contains('hidden')) closeCertViewerModal();
         else if (!adminModal.classList.contains('hidden')) closeAdminModal();
         else if (!lightbox.classList.contains('hidden')) closeGallery();
       }
