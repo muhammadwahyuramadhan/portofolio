@@ -52,6 +52,47 @@
     h1, h2, h3 { font-family: 'Fira Sans', sans-serif; }
     #about-text-display { text-align: justify; text-justify: inter-word; }
 
+    /* Splash Screen */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      background: #0f172a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      z-index: 9999;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    .splash-logo {
+      width: 110px;
+      height: 110px;
+      object-fit: contain;
+      padding: 8px;
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      border-radius: 24px;
+      animation: pulseLogo 1.4s ease-in-out infinite;
+    }
+    .splash-title {
+      color: #ffffff;
+      font-family: 'Fira Sans', sans-serif;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      font-size: 16px;
+      margin: 0;
+    }
+    #splash-screen.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    @keyframes pulseLogo {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
     .fade-in {
       opacity: 0;
       transform: translateY(18px);
@@ -137,6 +178,12 @@
 </head>
 <body id="top" class="w-full antialiased selection:bg-teal-500/30 selection:text-teal-200">
 
+  <!-- Splash Screen Logo -->
+  <div id="splash-screen" aria-hidden="true">
+    <img id="splash-logo-img" src="./logo-mwr.png" alt="Logo" class="splash-logo" onerror="this.style.display='none'">
+    <p id="splash-brand-label" class="splash-title">PORTFOLIO</p>
+  </div>
+
   <!-- Navigation -->
   <nav class="fixed top-0 w-full z-40 bg-[#0f172a]/92 backdrop-blur-md border-b border-slate-800/90">
     <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center gap-6">
@@ -152,6 +199,7 @@
             id="navbar-logo-img"
             src="./logo-mwr.png"
             alt="Logo Portfolio"
+            onerror="this.style.display='none'"
             class="h-8 w-8 rounded-lg object-contain bg-slate-900/70 p-0.5 border border-teal-500/30 shrink-0"
           >
           <span id="navbar-brand-label" class="font-bold text-base tracking-wider whitespace-nowrap">PORTFOLIO</span>
@@ -399,13 +447,13 @@
     </section>
   </main>
 
-  <!-- Certificate Document Viewer Modal -->
+  <!-- Certificate / Document Viewer Modal -->
   <div id="cert-viewer-modal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-slate-950/90 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="cert-viewer-title">
     <div class="w-full max-w-4xl rounded-2xl bg-[#1e293b] border border-teal-500/40 shadow-2xl overflow-hidden">
       <div class="px-5 py-4 bg-[#0f172a] border-b border-slate-800 flex items-center justify-between gap-3">
         <div>
           <span id="cert-viewer-number" class="text-xs font-mono text-teal-400"></span>
-          <h3 id="cert-viewer-title" class="text-lg font-bold text-slate-100">Dokumen Sertifikat</h3>
+          <h3 id="cert-viewer-title" class="text-lg font-bold text-slate-100">Dokumen</h3>
         </div>
         <div class="flex items-center gap-2">
           <a id="cert-viewer-external" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 text-xs font-semibold text-slate-200 hover:border-teal-400 hover:text-teal-300 transition">
@@ -512,36 +560,40 @@
     </div>
   </div>
 
-  <!-- Ubah PIN Modal -->
-  <div id="change-pin-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-slate-950/90 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="change-pin-title">
+  <!-- Ubah Username & Password Login Admin Modal -->
+  <div id="change-cred-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-slate-950/90 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="change-cred-title">
     <div class="w-full max-w-md rounded-2xl bg-[#1e293b] border border-teal-500/40 shadow-2xl overflow-hidden">
       <div class="px-6 py-4 bg-[#0f172a] border-b border-slate-800 flex items-center justify-between">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300">Keamanan Admin</span>
-          <h3 id="change-pin-title" class="text-lg font-bold text-slate-100 mt-1">Ubah PIN Admin</h3>
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300">Keamanan Login</span>
+          <h3 id="change-cred-title" class="text-lg font-bold text-slate-100 mt-1">Ubah Username &amp; Password</h3>
         </div>
-        <button type="button" id="pin-modal-close" class="p-1.5 rounded-lg text-slate-400 hover:text-teal-300 hover:bg-slate-800 transition">
+        <button type="button" id="cred-modal-close" class="p-1.5 rounded-lg text-slate-400 hover:text-teal-300 hover:bg-slate-800 transition">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <form id="change-pin-form" class="p-6 space-y-4">
-        <p class="text-xs text-slate-400">PIN baru diperbarui langsung ke sheet <strong class="text-slate-200">Accounts</strong> di Google Spreadsheet.</p>
-        <p id="pin-status-msg" class="text-xs hidden"></p>
+      <form id="change-cred-form" class="p-6 space-y-4">
+        <p class="text-xs text-slate-400">Kredensial login baru akan diperbarui langsung ke sheet <strong class="text-slate-200">Accounts</strong> di Google Spreadsheet.</p>
+        <p id="cred-status-msg" class="text-xs hidden"></p>
         <div>
-          <label class="admin-label" for="old-pin-input">PIN Lama (kosongkan jika belum diatur)</label>
-          <input id="old-pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="PIN saat ini" class="admin-input">
+          <label class="admin-label" for="old-password-input">Password Lama (Verifikasi)</label>
+          <input id="old-password-input" type="password" autocomplete="current-password" placeholder="Masukkan password saat ini" class="admin-input" required>
         </div>
         <div>
-          <label class="admin-label" for="new-pin-input">PIN Baru (4–8 digit angka)</label>
-          <input id="new-pin-input" type="password" inputmode="numeric" pattern="\d{4,8}" maxlength="8" placeholder="Contoh: 123456" class="admin-input" required>
+          <label class="admin-label" for="new-username-input">Username Baru</label>
+          <input id="new-username-input" type="text" autocomplete="username" minlength="3" placeholder="Masukkan username baru" class="admin-input" required>
         </div>
         <div>
-          <label class="admin-label" for="confirm-pin-input">Konfirmasi PIN Baru</label>
-          <input id="confirm-pin-input" type="password" inputmode="numeric" pattern="\d{4,8}" maxlength="8" placeholder="Ulangi PIN baru" class="admin-input" required>
+          <label class="admin-label" for="new-password-input">Password Baru (minimal 6 karakter)</label>
+          <input id="new-password-input" type="password" autocomplete="new-password" minlength="6" placeholder="Masukkan password baru" class="admin-input" required>
+        </div>
+        <div>
+          <label class="admin-label" for="confirm-password-input">Konfirmasi Password Baru</label>
+          <input id="confirm-password-input" type="password" autocomplete="new-password" minlength="6" placeholder="Ulangi password baru" class="admin-input" required>
         </div>
         <div class="pt-2 flex justify-end gap-2">
-          <button type="button" id="pin-cancel-btn" class="px-4 py-2 rounded-lg border border-slate-700 text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">Batal</button>
-          <button type="submit" id="pin-submit-btn" class="px-5 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">Simpan PIN</button>
+          <button type="button" id="cred-cancel-btn" class="px-4 py-2 rounded-lg border border-slate-700 text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">Batal</button>
+          <button type="submit" id="cred-submit-btn" class="px-5 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">Simpan Perubahan</button>
         </div>
       </form>
     </div>
@@ -557,9 +609,9 @@
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <span id="admin-status-badge" class="text-xs text-emerald-400 hidden">Tersimpan</span>
-          <button type="button" id="open-change-pin-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-amber-500/50 bg-amber-500/10 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 transition">
-            <i data-lucide="key-round" class="w-4 h-4"></i>
-            <span>Ubah PIN</span>
+          <button type="button" id="open-change-cred-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-amber-500/50 bg-amber-500/10 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 transition">
+            <i data-lucide="user-cog" class="w-4 h-4"></i>
+            <span>Ubah Username &amp; Password</span>
           </button>
           <button type="button" id="admin-logout-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-rose-500/50 bg-rose-500/10 text-xs font-semibold text-rose-300 hover:bg-rose-500/20 transition">
             <i data-lucide="log-out" class="w-4 h-4"></i>
@@ -594,7 +646,7 @@
               <input id="f-hero-name" type="text" class="admin-input" data-field="heroName">
             </div>
             <div>
-              <label class="admin-label" for="f-brand-label">Label Navbar</label>
+              <label class="admin-label" for="f-brand-label">Label Navbar &amp; Splash</label>
               <input id="f-brand-label" type="text" class="admin-input" data-field="brandLabel" placeholder="PORTFOLIO">
             </div>
             <div>
@@ -603,7 +655,7 @@
             </div>
           </div>
           <div>
-            <label class="admin-label" for="f-logo-url">Logo Navbar &amp; Favicon (URL atau Upload Kompresi ke Drive)</label>
+            <label class="admin-label" for="f-logo-url">Logo Splash, Navbar &amp; Favicon (URL atau Upload Kompresi ke Drive)</label>
             <div class="flex gap-2">
               <input id="f-logo-url" type="text" class="admin-input" data-field="logoUrl" placeholder="https://... atau upload logo">
               <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer shrink-0 transition">
@@ -830,6 +882,19 @@
     lucide.createIcons();
 
     /* ==========================================================================
+       SPLASH SCREEN
+       ========================================================================== */
+    function hideSplashScreen() {
+      const splash = document.getElementById('splash-screen');
+      if (splash) splash.classList.add('hide');
+    }
+
+    window.addEventListener('load', () => {
+      setTimeout(hideSplashScreen, 1200);
+    });
+    setTimeout(hideSplashScreen, 2500);
+
+    /* ==========================================================================
        KONFIGURASI WEB APP GOOGLE APPS SCRIPT
        ========================================================================== */
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxWlCQHUT77OdPLVaC9UMXrFTvfWRta63HwtZ1jV9slC1TNB5lXNaPt7NrUTCpKaUxiLA/exec';
@@ -955,7 +1020,7 @@
           if (action === 'login') runner.apiLogin(payload.username, payload.password);
           else if (action === 'getPortfolio') runner.apiGetPortfolio();
           else if (action === 'savePortfolio') runner.apiSavePortfolio(payload.data, payload.authToken);
-          else if (action === 'changePin') runner.apiChangePin(payload.username, payload.oldPin, payload.newPin, payload.authToken);
+          else if (action === 'changeCredentials') runner.apiChangeCredentials(payload.currentUsername, payload.oldPassword, payload.newUsername, payload.newPassword, payload.authToken);
           else if (action === 'uploadFile') runner.apiUploadFile(payload);
           else reject(new Error('Unknown action'));
         });
@@ -1047,7 +1112,10 @@
             evidence: evList
           };
         }) : [],
-        organizations: Array.isArray(p.organizations) ? p.organizations : [],
+        organizations: Array.isArray(p.organizations) ? p.organizations.map((org) => ({
+          ...org,
+          docUrl: String(org.docUrl ?? org.url ?? '').trim()
+        })) : [],
         achievements: Array.isArray(p.achievements) ? p.achievements : [],
         educations: Array.isArray(p.educations) ? p.educations : [],
         certifications: Array.isArray(p.certifications) ? p.certifications : [],
@@ -1221,14 +1289,30 @@
     function renderOrganizations(orgs) {
       const list = document.getElementById('organization-list');
       if (!list) return;
-      list.innerHTML = orgs.map((org) => `
-        <div class="border-l-2 border-teal-500 pl-6">
-          <p class="text-teal-400 text-sm font-medium">${escapeHtml(org.period)}</p>
-          <h3 class="font-bold text-xl mt-1 text-slate-100">${escapeHtml(org.title)}</h3>
-          ${org.role ? `<p class="text-sm text-teal-300 mt-1.5 font-semibold">${escapeHtml(org.role)}</p>` : ''}
-          <p class="text-sm text-slate-400 mt-2 leading-relaxed">${escapeHtml(org.desc)}</p>
-        </div>
-      `).join('');
+      list.innerHTML = orgs.map((org, idx) => {
+        const docUrl = String(org.docUrl ?? org.url ?? '').trim();
+        const hasDoc = Boolean(docUrl);
+        return `
+          <div class="border-l-2 border-teal-500 pl-6">
+            <p class="text-teal-400 text-sm font-medium">${escapeHtml(org.period)}</p>
+            <h3 class="font-bold text-xl mt-1 text-slate-100">${escapeHtml(org.title)}</h3>
+            ${org.role ? `<p class="text-sm text-teal-300 mt-1.5 font-semibold">${escapeHtml(org.role)}</p>` : ''}
+            <p class="text-sm text-slate-400 mt-2 leading-relaxed">${escapeHtml(org.desc)}</p>
+            ${hasDoc ? `
+              <div class="mt-3.5 flex flex-wrap items-center gap-2">
+                <button type="button" data-modal-org-idx="${idx}" class="inline-flex items-center gap-1.5 rounded-lg border border-teal-500/40 bg-teal-500/10 text-teal-300 hover:bg-teal-500/20 px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer">
+                  <i data-lucide="file-image" class="w-3.5 h-3.5"></i>
+                  <span>Lihat Bukti / Dokumentasi</span>
+                </button>
+                <a href="${escapeHtml(docUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-slate-700 text-slate-300 hover:border-teal-400 hover:text-teal-300 px-3 py-1.5 text-xs font-semibold transition">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                  <span>Tab Baru</span>
+                </a>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
     }
 
     function renderAchievements(achievements) {
@@ -1359,12 +1443,17 @@
       const heroNameEl = document.getElementById('hero-name-display');
       if (heroNameEl) heroNameEl.classList.remove('skeleton-pulse');
 
-      setText('navbar-brand-label', data.brandLabel || 'PORTFOLIO');
+      const brandTitle = data.brandLabel || 'PORTFOLIO';
+      setText('navbar-brand-label', brandTitle);
+      setText('splash-brand-label', brandTitle);
+
       const logoImg = document.getElementById('navbar-logo-img');
+      const splashLogoImg = document.getElementById('splash-logo-img');
       const faviconLink = document.getElementById('favicon-link');
       const appleIconLink = document.getElementById('apple-touch-icon-link');
       const cleanLogo = normalizeImageUrl(data.logoUrl) || DEFAULT_LOGO_PATH;
-      if (logoImg) logoImg.src = cleanLogo;
+      if (logoImg) { logoImg.style.display = ''; logoImg.src = cleanLogo; }
+      if (splashLogoImg) { splashLogoImg.style.display = ''; splashLogoImg.src = cleanLogo; }
       if (faviconLink) faviconLink.href = cleanLogo;
       if (appleIconLink) appleIconLink.href = cleanLogo;
 
@@ -1496,30 +1585,30 @@
     }
 
     /* ==========================================================================
-       CERTIFICATE VIEWER & MOBILE NAVIGATION
+       CERTIFICATE & ORGANIZATION DOCUMENT VIEWER + MOBILE NAVIGATION
        ========================================================================== */
     const certViewerModal = document.getElementById('cert-viewer-modal');
     const certViewerBody = document.getElementById('cert-viewer-body');
     const certViewerClose = document.getElementById('cert-viewer-close');
 
-    function openCertViewerModal(cert) {
-      if (!cert || !cert.url) return;
-      const info = buildDocumentEmbedInfo(cert.url);
-      setText('cert-viewer-title', cert.title || 'Dokumen Sertifikat');
-      setText('cert-viewer-number', cert.number ? `No. Sertifikat: ${cert.number}` : '');
+    function openDocumentViewerModal({ title, subtitle = '', url }) {
+      if (!url) return;
+      const info = buildDocumentEmbedInfo(url);
+      setText('cert-viewer-title', title || 'Dokumen');
+      setText('cert-viewer-number', subtitle);
       setAttr('cert-viewer-external', 'href', info.externalUrl);
 
       if (info.type === 'drive') {
         certViewerBody.innerHTML = `
           <div class="space-y-3">
-            <img src="${escapeHtml(info.imageSrc)}" alt="${escapeHtml(cert.title)}" class="w-full max-h-[68vh] object-contain rounded-xl bg-slate-950" onerror="this.classList.add('hidden'); document.getElementById('cert-drive-iframe').classList.remove('hidden');">
-            <iframe id="cert-drive-iframe" src="${escapeHtml(info.previewSrc)}" title="${escapeHtml(cert.title)}" class="hidden w-full h-[68vh] rounded-xl border border-slate-800 bg-slate-950"></iframe>
+            <img src="${escapeHtml(info.imageSrc)}" alt="${escapeHtml(title)}" class="w-full max-h-[68vh] object-contain rounded-xl bg-slate-950" onerror="this.classList.add('hidden'); document.getElementById('cert-drive-iframe').classList.remove('hidden');">
+            <iframe id="cert-drive-iframe" src="${escapeHtml(info.previewSrc)}" title="${escapeHtml(title)}" class="hidden w-full h-[68vh] rounded-xl border border-slate-800 bg-slate-950"></iframe>
           </div>
         `;
       } else if (info.type === 'image') {
-        certViewerBody.innerHTML = `<img src="${escapeHtml(info.imageSrc)}" alt="${escapeHtml(cert.title)}" class="w-full max-h-[68vh] object-contain rounded-xl bg-slate-950">`;
+        certViewerBody.innerHTML = `<img src="${escapeHtml(info.imageSrc)}" alt="${escapeHtml(title)}" class="w-full max-h-[68vh] object-contain rounded-xl bg-slate-950">`;
       } else {
-        certViewerBody.innerHTML = `<iframe src="${escapeHtml(info.previewSrc)}" title="Dokumen ${escapeHtml(cert.title)}" class="w-full h-[68vh] rounded-xl border border-slate-800 bg-slate-950"></iframe>`;
+        certViewerBody.innerHTML = `<iframe src="${escapeHtml(info.previewSrc)}" title="Dokumen ${escapeHtml(title)}" class="w-full h-[68vh] rounded-xl border border-slate-800 bg-slate-950"></iframe>`;
       }
 
       certViewerModal.classList.remove('hidden');
@@ -1528,11 +1617,35 @@
       lucide.createIcons();
     }
 
+    function openCertViewerModal(cert) {
+      if (!cert || !cert.url) return;
+      openDocumentViewerModal({
+        title: cert.title || 'Dokumen Sertifikat',
+        subtitle: cert.number ? `No. Sertifikat: ${cert.number}` : '',
+        url: cert.url
+      });
+    }
+
     function closeCertViewerModal() {
       certViewerModal.classList.add('hidden');
       certViewerModal.classList.remove('flex');
       certViewerBody.innerHTML = '';
     }
+
+    document.getElementById('organization-list').addEventListener('click', (e) => {
+      const modalBtn = e.target.closest('[data-modal-org-idx]');
+      if (modalBtn) {
+        const org = portfolioData.organizations[Number(modalBtn.dataset.modalOrgIdx)];
+        const docUrl = String(org?.docUrl ?? org?.url ?? '').trim();
+        if (org && docUrl) {
+          openDocumentViewerModal({
+            title: org.title || 'Dokumentasi Organisasi',
+            subtitle: [org.role, org.period].filter(Boolean).join(' • '),
+            url: docUrl
+          });
+        }
+      }
+    });
 
     document.getElementById('certifications-grid').addEventListener('click', (e) => {
       const inlineBtn = e.target.closest('[data-inline-cert-idx]');
@@ -1779,69 +1892,81 @@
     loginModal.addEventListener('click', (e) => { if (e.target === loginModal) closeLoginModal(); });
 
     /* ==========================================================================
-       MODAL UBAH PIN ADMIN
+       MODAL UBAH USERNAME & PASSWORD LOGIN ADMIN
        ========================================================================== */
-    const changePinModal = document.getElementById('change-pin-modal');
-    const changePinForm = document.getElementById('change-pin-form');
-    const openChangePinBtn = document.getElementById('open-change-pin-btn');
-    const pinModalClose = document.getElementById('pin-modal-close');
-    const pinCancelBtn = document.getElementById('pin-cancel-btn');
-    const pinStatusMsg = document.getElementById('pin-status-msg');
-    const pinSubmitBtn = document.getElementById('pin-submit-btn');
+    const changeCredModal = document.getElementById('change-cred-modal');
+    const changeCredForm = document.getElementById('change-cred-form');
+    const openChangeCredBtn = document.getElementById('open-change-cred-btn');
+    const credModalClose = document.getElementById('cred-modal-close');
+    const credCancelBtn = document.getElementById('cred-cancel-btn');
+    const credStatusMsg = document.getElementById('cred-status-msg');
+    const credSubmitBtn = document.getElementById('cred-submit-btn');
 
-    function openChangePinModal() {
-      changePinForm.reset();
-      pinStatusMsg.classList.add('hidden');
-      changePinModal.classList.remove('hidden');
-      changePinModal.classList.add('flex');
-      document.getElementById('old-pin-input').focus();
+    function openChangeCredModal() {
+      changeCredForm.reset();
+      document.getElementById('new-username-input').value = adminUsername || '';
+      credStatusMsg.classList.add('hidden');
+      changeCredModal.classList.remove('hidden');
+      changeCredModal.classList.add('flex');
+      document.getElementById('old-password-input').focus();
     }
 
-    function closeChangePinModal() {
-      changePinModal.classList.add('hidden');
-      changePinModal.classList.remove('flex');
+    function closeChangeCredModal() {
+      changeCredModal.classList.add('hidden');
+      changeCredModal.classList.remove('flex');
     }
 
-    openChangePinBtn.addEventListener('click', openChangePinModal);
-    pinModalClose.addEventListener('click', closeChangePinModal);
-    pinCancelBtn.addEventListener('click', closeChangePinModal);
+    openChangeCredBtn.addEventListener('click', openChangeCredModal);
+    credModalClose.addEventListener('click', closeChangeCredModal);
+    credCancelBtn.addEventListener('click', closeChangeCredModal);
+    changeCredModal.addEventListener('click', (e) => { if (e.target === changeCredModal) closeChangeCredModal(); });
 
-    changePinForm.addEventListener('submit', async (e) => {
+    changeCredForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const oldPin = document.getElementById('old-pin-input').value.trim();
-      const newPin = document.getElementById('new-pin-input').value.trim();
-      const confirmPin = document.getElementById('confirm-pin-input').value.trim();
+      const oldPassword = document.getElementById('old-password-input').value;
+      const newUsername = document.getElementById('new-username-input').value.trim();
+      const newPassword = document.getElementById('new-password-input').value;
+      const confirmPassword = document.getElementById('confirm-password-input').value;
 
-      if (newPin !== confirmPin) {
-        pinStatusMsg.textContent = 'Konfirmasi PIN baru tidak cocok.';
-        pinStatusMsg.className = 'text-xs text-rose-400';
+      if (!newUsername) {
+        credStatusMsg.textContent = 'Username baru tidak boleh kosong.';
+        credStatusMsg.className = 'text-xs text-rose-400';
         return;
       }
 
-      pinSubmitBtn.disabled = true;
-      pinSubmitBtn.textContent = 'Menyimpan...';
+      if (newPassword !== confirmPassword) {
+        credStatusMsg.textContent = 'Konfirmasi password baru tidak cocok.';
+        credStatusMsg.className = 'text-xs text-rose-400';
+        return;
+      }
+
+      credSubmitBtn.disabled = true;
+      credSubmitBtn.textContent = 'Menyimpan...';
 
       try {
-        const res = await callAppsScript('changePin', {
-          username: adminUsername,
-          oldPin,
-          newPin,
+        const res = await callAppsScript('changeCredentials', {
+          currentUsername: adminUsername,
+          oldPassword,
+          newUsername,
+          newPassword,
           authToken: adminAuthToken
         });
         if (res && res.ok) {
-          pinStatusMsg.textContent = res.message || 'PIN berhasil diperbarui.';
-          pinStatusMsg.className = 'text-xs text-emerald-400';
-          setTimeout(closeChangePinModal, 900);
+          adminUsername = res.username || newUsername;
+          if (res.authToken) adminAuthToken = res.authToken;
+          credStatusMsg.textContent = res.message || 'Username & Password berhasil diperbarui.';
+          credStatusMsg.className = 'text-xs text-emerald-400';
+          setTimeout(closeChangeCredModal, 1000);
         } else {
-          pinStatusMsg.textContent = res?.message || 'Gagal mengubah PIN.';
-          pinStatusMsg.className = 'text-xs text-rose-400';
+          credStatusMsg.textContent = res?.message || 'Gagal mengubah Username & Password.';
+          credStatusMsg.className = 'text-xs text-rose-400';
         }
       } catch (_) {
-        pinStatusMsg.textContent = 'Koneksi ke Google Spreadsheet gagal.';
-        pinStatusMsg.className = 'text-xs text-rose-400';
+        credStatusMsg.textContent = 'Koneksi ke Google Spreadsheet gagal.';
+        credStatusMsg.className = 'text-xs text-rose-400';
       } finally {
-        pinSubmitBtn.disabled = false;
-        pinSubmitBtn.textContent = 'Simpan PIN';
+        credSubmitBtn.disabled = false;
+        credSubmitBtn.textContent = 'Simpan Perubahan';
       }
     });
 
@@ -2026,9 +2151,22 @@
               <input type="text" class="admin-input" data-list="organizations" data-idx="${i}" data-prop="role" value="${escapeHtml(org.role)}">
             </div>
           </div>
-          <div>
-            <label class="admin-label">Nama Organisasi</label>
-            <input type="text" class="admin-input" data-list="organizations" data-idx="${i}" data-prop="title" value="${escapeHtml(org.title)}">
+          <div class="grid md:grid-cols-2 gap-3">
+            <div>
+              <label class="admin-label">Nama Organisasi</label>
+              <input type="text" class="admin-input" data-list="organizations" data-idx="${i}" data-prop="title" value="${escapeHtml(org.title)}">
+            </div>
+            <div>
+              <label class="admin-label">Foto / Dokumen Bukti (URL atau Upload ke Drive)</label>
+              <div class="flex gap-2">
+                <input type="text" class="admin-input" data-list="organizations" data-idx="${i}" data-prop="docUrl" value="${escapeHtml(org.docUrl ?? org.url ?? '')}" placeholder="https://drive.google.com/...">
+                <label class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer shrink-0 transition">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                  <span>Drive</span>
+                  <input type="file" accept="image/*,.pdf,.doc,.docx" class="hidden" data-upload-org-idx="${i}">
+                </label>
+              </div>
+            </div>
           </div>
           <div>
             <label class="admin-label">Deskripsi</label>
@@ -2327,7 +2465,7 @@
       refreshAllAdminLists();
     });
     document.getElementById('add-org-btn').addEventListener('click', () => {
-      draft.organizations.push({ period: '', title: '', role: '', desc: '' });
+      draft.organizations.push({ period: '', title: '', role: '', docUrl: '', desc: '' });
       refreshAllAdminLists();
     });
     document.getElementById('add-achieve-btn').addEventListener('click', () => {
@@ -2377,7 +2515,7 @@
       }
     });
 
-    /* Upload File Kompresi ke Drive untuk Experience, Projects, dan Certifications */
+    /* Upload File Kompresi ke Drive untuk Experience, Projects, Organization, dan Certifications */
     adminForm.addEventListener('change', async (e) => {
       const t = e.target;
       if (t.dataset.list === 'publications' && t.dataset.prop === 'kind') {
@@ -2393,6 +2531,28 @@
         const idx = Number(t.dataset.idx);
         draft[t.dataset.list][idx].img = normalizeImageUrl(t.value);
         t.value = draft[t.dataset.list][idx].img;
+        return;
+      }
+
+      const orgUpload = t.closest('[data-upload-org-idx]');
+      if (orgUpload && orgUpload.files?.length) {
+        const idx = Number(orgUpload.dataset.uploadOrgIdx);
+        const span = orgUpload.closest('label')?.querySelector('span');
+        const prev = span ? span.textContent : 'Drive';
+        orgUpload.disabled = true;
+        if (span) span.textContent = '...';
+        try {
+          const url = await uploadAssetToGoogleDrive(orgUpload.files[0], draft.organizations[idx]?.title || 'organization', 1280);
+          draft.organizations[idx].docUrl = url;
+          renderAdminOrganizations();
+          lucide.createIcons();
+        } catch (err) {
+          alert(err.message);
+        } finally {
+          orgUpload.disabled = false;
+          orgUpload.value = '';
+          if (span) span.textContent = prev;
+        }
         return;
       }
 
@@ -2548,7 +2708,10 @@
         img: normalizeImageUrl(p.img),
         evidence: (p.evidence || []).map((ev) => ({ ...ev, url: normalizeImageUrl(ev.url) }))
       }));
-      updated.organizations = structuredClone(draft.organizations);
+      updated.organizations = structuredClone(draft.organizations).map((org) => ({
+        ...org,
+        docUrl: String(org.docUrl ?? org.url ?? '').trim()
+      }));
       updated.achievements = structuredClone(draft.achievements);
       updated.educations = structuredClone(draft.educations);
       updated.certifications = structuredClone(draft.certifications);
@@ -2763,7 +2926,7 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        if (!changePinModal.classList.contains('hidden')) closeChangePinModal();
+        if (!changeCredModal.classList.contains('hidden')) closeChangeCredModal();
         else if (!loginModal.classList.contains('hidden')) closeLoginModal();
         else if (!certViewerModal.classList.contains('hidden')) closeCertViewerModal();
         else if (!adminModal.classList.contains('hidden')) closeAdminModal();
