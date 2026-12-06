@@ -10,11 +10,11 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link id="dynamic-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Portfolio%20App%22%2C%22short_name%22%3A%22Portfolio%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%7D">
+  <link id="dynamic-manifest-link" rel="manifest" href="./manifest.json">
 
   <!-- Favicon & Apple Touch Icon (Logo Tab Browser) -->
-  <link id="favicon-link" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M16 44V20l16 14 16-14v24' fill='none' stroke='%2314b8a6' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link id="apple-touch-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M16 44V20l16 14 16-14v24' fill='none' stroke='%2314b8a6' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link id="favicon-link" rel="icon" type="image/png" href="./logo-mwr.png">
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" href="./logo-mwr.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -150,7 +150,7 @@
         >
           <img
             id="navbar-logo-img"
-            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M16 44V20l16 14 16-14v24' fill='none' stroke='%2314b8a6' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+            src="./logo-mwr.png"
             alt="Logo Portfolio"
             class="h-8 w-8 rounded-lg object-contain bg-slate-900/70 p-0.5 border border-teal-500/30 shrink-0"
           >
@@ -832,68 +832,19 @@
     /* ==========================================================================
        KONFIGURASI WEB APP GOOGLE APPS SCRIPT
        ========================================================================== */
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxLju_pOFxmTS3y9hflZ_ju64kOeYX2McHL17bahtnRyHMGv2tARwYdnO-mN3eBzOXgAg/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxWlCQHUT77OdPLVaC9UMXrFTvfWRta63HwtZ1jV9slC1TNB5lXNaPt7NrUTCpKaUxiLA/exec';
 
     /* ==========================================================================
-       PWA MANIFEST & SERVICE WORKER (TERINTEGRASI DALAM 1 FILE HTML)
+       PWA & SERVICE WORKER
        ========================================================================== */
-        if ('serviceWorker' in navigator) {
+    if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
+
     let deferredInstallPrompt = null;
     const installPwaBtn = document.getElementById('install-pwa-btn');
-
-    function updateManifestLogo(logoUrl) {
-      const manifestLink = document.getElementById('dynamic-manifest-link');
-      const faviconLink = document.getElementById('favicon-link');
-      const appleIconLink = document.getElementById('apple-touch-icon-link');
-      if (logoUrl) {
-        if (faviconLink) faviconLink.href = logoUrl;
-        if (appleIconLink) appleIconLink.href = logoUrl;
-      }
-      if (!manifestLink) return;
-      const manifestObj = {
-        name: document.title || 'Portfolio App',
-        short_name: (portfolioData.brandLabel || 'Portfolio').slice(0, 12),
-        start_url: window.location.pathname || './',
-        display: 'standalone',
-        background_color: '#0f172a',
-        theme_color: '#0f172a',
-        icons: logoUrl ? [
-          { src: logoUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-          { src: logoUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-        ] : []
-      };
-      const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-      manifestLink.href = URL.createObjectURL(blob);
-    }
-
-    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      const swCode = `
-        const CACHE_NAME = 'portfolio-single-file-v1';
-        self.addEventListener('install', (e) => {
-          self.skipWaiting();
-        });
-        self.addEventListener('activate', (e) => {
-          e.waitUntil(
-            caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
-          );
-          self.clients.claim();
-        });
-        self.addEventListener('fetch', (event) => {
-          const url = new URL(event.request.url);
-          if (event.request.method !== 'GET' || url.hostname.includes('script.google.com')) return;
-          event.respondWith(
-            fetch(event.request).catch(() => caches.match(event.request))
-          );
-        });
-      `;
-      const swBlob = new Blob([swCode], { type: 'application/javascript' });
-      const swUrl = URL.createObjectURL(swBlob);
-      navigator.serviceWorker.register(swUrl).catch(() => {});
-    }
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -945,10 +896,12 @@
     let lockoutInterval = null;
     const LOCKOUT_DURATION_MS = 5 * 60 * 1000;
 
+    const DEFAULT_LOGO_PATH = './logo-mwr.png';
+
     const EMPTY_PORTFOLIO_STRUCTURE = {
       heroName: '',
       brandLabel: 'PORTFOLIO',
-      logoUrl: '',
+      logoUrl: DEFAULT_LOGO_PATH,
       heroTitle: '',
       heroLocation: '',
       aboutHeading: 'About Me',
@@ -1076,7 +1029,7 @@
         ...structuredClone(EMPTY_PORTFOLIO_STRUCTURE),
         ...p,
         brandLabel: p.brandLabel || 'PORTFOLIO',
-        logoUrl: normalizeImageUrl(p.logoUrl || ''),
+        logoUrl: normalizeImageUrl(p.logoUrl) || DEFAULT_LOGO_PATH,
         aboutImg: normalizeImageUrl(p.aboutImg || EMPTY_PORTFOLIO_STRUCTURE.aboutImg),
         skills: Array.isArray(p.skills) ? p.skills : [],
         experiences: Array.isArray(p.experiences) ? p.experiences.map((e) => ({ ...e, img: normalizeImageUrl(e.img) })) : [],
@@ -1408,11 +1361,12 @@
 
       setText('navbar-brand-label', data.brandLabel || 'PORTFOLIO');
       const logoImg = document.getElementById('navbar-logo-img');
-      const cleanLogo = normalizeImageUrl(data.logoUrl);
-      if (logoImg && cleanLogo) {
-        logoImg.src = cleanLogo;
-      }
-      updateManifestLogo(cleanLogo);
+      const faviconLink = document.getElementById('favicon-link');
+      const appleIconLink = document.getElementById('apple-touch-icon-link');
+      const cleanLogo = normalizeImageUrl(data.logoUrl) || DEFAULT_LOGO_PATH;
+      if (logoImg) logoImg.src = cleanLogo;
+      if (faviconLink) faviconLink.href = cleanLogo;
+      if (appleIconLink) appleIconLink.href = cleanLogo;
 
       setText('hero-name-display', data.heroName || 'Portfolio');
       setText('hero-title-display', data.heroTitle || '');
@@ -1565,7 +1519,7 @@
       } else if (info.type === 'image') {
         certViewerBody.innerHTML = `<img src="${escapeHtml(info.imageSrc)}" alt="${escapeHtml(cert.title)}" class="w-full max-h-[68vh] object-contain rounded-xl bg-slate-950">`;
       } else {
-        certViewerBody.innerHTML = `<iframe src="${escapeHtml(info.previewSrc)}" title="${escapeHtml(cert.title)}" class="w-full h-[68vh] rounded-xl border border-slate-800 bg-slate-950"></iframe>`;
+        certViewerBody.innerHTML = `<iframe src="${escapeHtml(info.previewSrc)}" title="Dokumen ${escapeHtml(cert.title)}" class="w-full h-[68vh] rounded-xl border border-slate-800 bg-slate-950"></iframe>`;
       }
 
       certViewerModal.classList.remove('hidden');
@@ -2578,8 +2532,10 @@
 
       adminForm.querySelectorAll('[data-field]').forEach((input) => {
         const k = input.dataset.field;
-        if (k === 'aboutImg' || k === 'logoUrl') {
+        if (k === 'aboutImg') {
           updated[k] = normalizeImageUrl(input.value);
+        } else if (k === 'logoUrl') {
+          updated[k] = normalizeImageUrl(input.value) || DEFAULT_LOGO_PATH;
         } else {
           updated[k] = input.value;
         }
