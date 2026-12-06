@@ -837,6 +837,11 @@
     /* ==========================================================================
        PWA MANIFEST & SERVICE WORKER (TERINTEGRASI DALAM 1 FILE HTML)
        ========================================================================== */
+        if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
     let deferredInstallPrompt = null;
     const installPwaBtn = document.getElementById('install-pwa-btn');
 
