@@ -3,9 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Muhammad Wahyu Ramadhan — Mechatronics & Industrial Automation Portfolio</title>
+  <title>Engineering &amp; Industrial Automation Portfolio</title>
+
+  <!-- PWA & Theme Meta -->
+  <meta name="theme-color" content="#0f172a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link id="dynamic-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Portfolio%20App%22%2C%22short_name%22%3A%22Portfolio%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%7D">
+
+  <!-- Favicon & Apple Touch Icon (Logo Tab Browser) -->
+  <link id="favicon-link" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M16 44V20l16 14 16-14v24' fill='none' stroke='%2314b8a6' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M16 44V20l16 14 16-14v24' fill='none' stroke='%2314b8a6' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://script.google.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fira+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
@@ -35,34 +48,20 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    html.light-mode body {
-      color: #0f172a;
-    }
-
-    h1, h2, h3 {
-      font-family: 'Fira Sans', sans-serif;
-    }
-
-    #about-text-display {
-      text-align: justify;
-      text-justify: inter-word;
-    }
+    html.light-mode body { color: #0f172a; }
+    h1, h2, h3 { font-family: 'Fira Sans', sans-serif; }
+    #about-text-display { text-align: justify; text-justify: inter-word; }
 
     .fade-in {
       opacity: 0;
       transform: translateY(18px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
-    .fade-in.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
 
     .hero-overlay {
       background: linear-gradient(125deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.88) 55%, rgba(15, 23, 42, 0.94) 100%);
-      transition: background 0.25s ease;
     }
-
     html.light-mode .hero-overlay {
       background: linear-gradient(125deg, rgba(248, 250, 252, 0.94) 0%, rgba(241, 245, 249, 0.88) 55%, rgba(248, 250, 252, 0.95) 100%);
     }
@@ -77,10 +76,7 @@
       border-color: rgba(20, 184, 166, 0.45);
       box-shadow: 0 12px 30px rgba(2, 6, 23, 0.5);
     }
-
-    html.light-mode .work-card:hover {
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
-    }
+    html.light-mode .work-card:hover { box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08); }
 
     .section-divider {
       height: 1px;
@@ -90,110 +86,32 @@
     .stat-box {
       background-color: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     /* Light Mode Overrides */
-    html.light-mode nav {
-      background-color: rgba(255, 255, 255, 0.92) !important;
-      border-bottom-color: rgba(203, 213, 225, 0.85) !important;
-    }
+    html.light-mode nav { background-color: rgba(255, 255, 255, 0.92) !important; border-bottom-color: rgba(203, 213, 225, 0.85) !important; }
+    html.light-mode #mobile-menu { background-color: rgba(255, 255, 255, 0.98) !important; border-top-color: rgba(203, 213, 225, 0.85) !important; }
+    html.light-mode .text-slate-100, html.light-mode .text-slate-200 { color: #0f172a !important; }
+    html.light-mode .text-slate-300 { color: #334155 !important; }
+    html.light-mode .text-slate-400 { color: #475569 !important; }
+    html.light-mode .text-slate-500 { color: #64748b !important; }
+    html.light-mode .text-teal-400 { color: #0d9488 !important; }
+    html.light-mode .text-teal-300 { color: #0f766e !important; }
+    html.light-mode .bg-\[\#1e293b\], html.light-mode .bg-\[\#1e293b\]\/80 { background-color: #ffffff !important; }
+    html.light-mode .bg-\[\#0f172a\], html.light-mode .bg-\[\#0f172a\]\/85 { background-color: #f1f5f9 !important; }
+    html.light-mode .bg-\[\#162032\] { background-color: #e2e8f0 !important; }
+    html.light-mode .border-slate-800, html.light-mode .border-slate-800\/90, html.light-mode .border-slate-800\/80, html.light-mode .border-slate-700\/80, html.light-mode .border-slate-700\/70, html.light-mode .border-slate-700\/60, html.light-mode .border-slate-700 { border-color: rgba(203, 213, 225, 0.9) !important; }
+    html.light-mode .bg-slate-800 { background-color: #e2e8f0 !important; color: #1e293b !important; }
+    html.light-mode .bg-slate-900 { background-color: #e2e8f0 !important; }
+    html.light-mode .bg-teal-600.text-white, html.light-mode .bg-teal-600 .text-white, html.light-mode .bg-slate-700.text-white, html.light-mode #admin-save-btn, html.light-mode #login-submit-btn:not(:disabled) { color: #ffffff !important; }
+    html.light-mode .admin-input { background-color: #ffffff; color: #0f172a; border-color: rgba(148, 163, 184, 0.6); }
+    html.light-mode .admin-label { color: #334155; }
 
-    html.light-mode #mobile-menu {
-      background-color: rgba(255, 255, 255, 0.98) !important;
-      border-top-color: rgba(203, 213, 225, 0.85) !important;
-    }
+    .project-lightbox { background: rgba(2, 6, 23, 0.92); }
+    .gallery-main { touch-action: pan-y; overflow: hidden; }
+    .gallery-photo { transition: opacity 0.22s ease, transform 0.22s ease; }
+    .gallery-photo.gallery-switching { opacity: 0.25; transform: scale(0.985); }
 
-    html.light-mode .text-slate-100,
-    html.light-mode .text-slate-200 {
-      color: #0f172a !important;
-    }
-
-    html.light-mode .text-slate-300 {
-      color: #334155 !important;
-    }
-
-    html.light-mode .text-slate-400 {
-      color: #475569 !important;
-    }
-
-    html.light-mode .text-slate-500 {
-      color: #64748b !important;
-    }
-
-    html.light-mode .text-teal-400 {
-      color: #0d9488 !important;
-    }
-
-    html.light-mode .text-teal-300 {
-      color: #0f766e !important;
-    }
-
-    html.light-mode .bg-\[\#1e293b\],
-    html.light-mode .bg-\[\#1e293b\]\/80 {
-      background-color: #ffffff !important;
-    }
-
-    html.light-mode .bg-\[\#0f172a\],
-    html.light-mode .bg-\[\#0f172a\]\/85 {
-      background-color: #f1f5f9 !important;
-    }
-
-    html.light-mode .bg-\[\#162032\] {
-      background-color: #e2e8f0 !important;
-    }
-
-    html.light-mode .border-slate-800,
-    html.light-mode .border-slate-800\/90,
-    html.light-mode .border-slate-800\/80,
-    html.light-mode .border-slate-700\/80,
-    html.light-mode .border-slate-700\/70,
-    html.light-mode .border-slate-700\/60,
-    html.light-mode .border-slate-700 {
-      border-color: rgba(203, 213, 225, 0.9) !important;
-    }
-
-    html.light-mode .bg-slate-800 {
-      background-color: #e2e8f0 !important;
-      color: #1e293b !important;
-    }
-
-    html.light-mode .bg-slate-900 {
-      background-color: #e2e8f0 !important;
-    }
-
-    html.light-mode .bg-teal-600.text-white,
-    html.light-mode .bg-teal-600 .text-white,
-    html.light-mode .bg-slate-700.text-white,
-    html.light-mode #admin-save-btn,
-    html.light-mode #login-submit-btn:not(:disabled) {
-      color: #ffffff !important;
-    }
-
-    html.light-mode .admin-input {
-      background-color: #ffffff;
-      color: #0f172a;
-      border-color: rgba(148, 163, 184, 0.6);
-    }
-
-    html.light-mode .admin-label {
-      color: #334155;
-    }
-
-    .project-lightbox {
-      background: rgba(2, 6, 23, 0.92);
-    }
-    .gallery-main {
-      touch-action: pan-y;
-      overflow: hidden;
-    }
-    .gallery-photo {
-      transition: opacity 0.22s ease, transform 0.22s ease;
-    }
-    .gallery-photo.gallery-switching {
-      opacity: 0.25;
-      transform: scale(0.985);
-    }
     .admin-input {
       width: 100%;
       border-radius: 0.5rem;
@@ -209,42 +127,40 @@
       border-color: #14b8a6;
       box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.22);
     }
-    .admin-input:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-    .admin-textarea {
-      min-height: 5.25rem;
-      resize: vertical;
-    }
-    .admin-label {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: #cbd5e1;
-      margin-bottom: 0.3rem;
-    }
+    .admin-input:disabled { opacity: 0.45; cursor: not-allowed; }
+    .admin-textarea { min-height: 5rem; resize: vertical; }
+    .admin-label { display: block; font-size: 0.75rem; font-weight: 600; color: #cbd5e1; margin-bottom: 0.3rem; }
+
+    .skeleton-pulse { animation: pulse 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
   </style>
 </head>
 <body id="top" class="w-full antialiased selection:bg-teal-500/30 selection:text-teal-200">
+
   <!-- Navigation -->
   <nav class="fixed top-0 w-full z-40 bg-[#0f172a]/92 backdrop-blur-md border-b border-slate-800/90">
     <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-      <!-- Brand + Dark/Light Mode Toggle -->
       <div class="flex items-center gap-3">
+        <!-- Logo + Brand Trigger (Klik 3x atau Tahan untuk Login Admin) -->
         <button
           type="button"
           id="brand-admin-trigger"
-          title="Click to scroll top • Triple-click or hold for Login Admin"
-          class="font-bold text-lg tracking-wider text-slate-100 hover:text-teal-400 transition select-none cursor-pointer"
+          title="Klik untuk ke atas • Klik 3x atau tahan untuk Login Admin"
+          class="inline-flex items-center gap-2.5 text-slate-100 hover:text-teal-400 transition select-none cursor-pointer"
         >
-          MWR
+          <img
+            id="navbar-logo-img"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M16 44V20l16 14 16-14v24' fill='none' stroke='%2314b8a6' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+            alt="Logo Portfolio"
+            class="h-8 w-8 rounded-lg object-contain bg-slate-900/70 p-0.5 border border-teal-500/30"
+          >
+          <span id="navbar-brand-label" class="font-bold text-base tracking-wider">PORTFOLIO</span>
         </button>
 
         <button
           type="button"
           id="theme-toggle-btn"
-          title="Ganti ke Mode Terang"
+          title="Ganti Tema"
           aria-label="Toggle Dark or Light Mode"
           class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-700/80 bg-slate-800/60 text-slate-300 hover:border-teal-400 hover:text-teal-400 transition text-xs font-medium cursor-pointer"
         >
@@ -252,6 +168,21 @@
           <i data-lucide="moon" id="theme-icon-moon" class="w-4 h-4 text-teal-600 hidden"></i>
           <span id="theme-toggle-label" class="hidden sm:inline">Light</span>
         </button>
+
+        <button
+          type="button"
+          id="install-pwa-btn"
+          class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-teal-500/40 bg-teal-500/15 text-teal-300 hover:bg-teal-500/25 transition text-xs font-semibold cursor-pointer"
+          title="Install sebagai aplikasi di Chrome"
+        >
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span class="hidden md:inline">Install App</span>
+        </button>
+
+        <span id="cloud-sync-pill" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse"></span>
+          <span id="cloud-sync-text">Syncing Cloud...</span>
+        </span>
       </div>
 
       <!-- Desktop Navigation -->
@@ -268,7 +199,7 @@
         <a href="#contact" class="hover:text-teal-400 transition">Contact</a>
       </div>
 
-      <!-- Mobile / Tablet Menu Button -->
+      <!-- Mobile Menu Button -->
       <button
         type="button"
         id="mobile-menu-toggle"
@@ -303,25 +234,24 @@
   <header class="relative w-full min-h-screen flex items-center overflow-hidden">
     <img
       class="absolute inset-0 w-full h-full object-cover"
-      loading="lazy"
       src="https://images.pexels.com/photos/8438865/pexels-photo-8438865.jpeg?auto=compress&cs=tinysrgb&w=1920"
-      alt="Close-up of a mechanical robotic arm against a dark background"
+      alt="Industrial Automation Background"
     >
     <div class="hero-overlay absolute inset-0"></div>
 
     <div class="relative z-10 w-full max-w-6xl mx-auto px-6 py-32">
       <p class="text-teal-400 font-semibold mb-3 tracking-wide uppercase text-xs md:text-sm">Hello, I'm</p>
-      <h1 id="hero-name-display" class="text-2xl sm:text-4xl lg:text-5xl xl:text-[3.35rem] sm:whitespace-nowrap font-extrabold mb-4 tracking-tight leading-tight text-slate-100">
-        MUHAMMAD WAHYU RAMADHAN
+      <h1 id="hero-name-display" class="text-2xl sm:text-4xl lg:text-5xl xl:text-[3.35rem] sm:whitespace-nowrap font-extrabold mb-4 tracking-tight leading-tight text-slate-100 skeleton-pulse">
+        Loading Portfolio...
       </h1>
       <p id="hero-title-display" class="text-lg md:text-2xl text-slate-300 mb-6 max-w-2xl leading-relaxed">
-        Mechatronics Engineering Technology Graduate — Ready to contribute in Industrial Automation, Preventive Maintenance, Control Systems, Reliability &amp; HSE/OHS Compliance.
+        Memuat profil profesional langsung dari Google Spreadsheet...
       </p>
 
       <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-400 mb-8">
         <span class="flex items-center gap-1.5">
           <i data-lucide="map-pin" class="w-4 h-4 text-teal-400"></i>
-          <span id="hero-location-display">Batam, Indonesia</span>
+          <span id="hero-location-display">—</span>
         </span>
         <span id="hero-quick-contacts" class="contents"></span>
       </div>
@@ -344,34 +274,34 @@
         <div class="md:col-span-2">
           <img
             id="about-img-display"
-            class="w-full rounded-2xl shadow-2xl object-cover aspect-[3/4] border border-slate-700/70"
+            class="w-full rounded-2xl shadow-2xl object-cover aspect-[3/4] border border-slate-700/70 bg-slate-900"
             loading="lazy"
             src="https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=900"
-            alt="Portrait of Muhammad Wahyu Ramadhan"
+            alt="Profile Portrait"
           >
         </div>
 
         <div class="md:col-span-3">
           <h2 id="about-heading-display" class="text-3xl font-bold mb-6 text-slate-100">About Me</h2>
           <p id="about-text-display" class="text-slate-300 leading-relaxed mb-8 text-base text-justify">
-            Fresh graduate with a Bachelor's Degree in Applied Mechatronics Engineering (D4) from Politeknik Negeri Batam, bringing hands-on experience in industrial automation, control systems, equipment maintenance, mechatronic product development, and technical documentation. Completed a 6-month industrial internship at PT Epson Batam in Facility &amp; Safety Management—covering chiller energy/utility monitoring via HMI/IoT, preventive maintenance (PM) planning, Safety Data Sheet (SDS) management, and Occupational Safety &amp; Health (OSH / ISO 45001) compliance. Proficient in PLC programming (GX-Works3, CX-Programmer), 2D/3D CAD &amp; electrical design (SolidWorks, AutoCAD, SolidWorks Electrical), Festo FluidSIM, Minitab, and Microsoft Office.
+            Memuat deskripsi profil dari Google Spreadsheet...
           </p>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <div class="stat-box text-center p-4 rounded-xl">
-              <div id="stat-gpa-display" class="text-2xl font-bold text-teal-400">3.75</div>
+              <div id="stat-gpa-display" class="text-2xl font-bold text-teal-400">—</div>
               <div class="text-xs text-slate-400 mt-1">GPA / 4.00</div>
             </div>
             <div class="stat-box text-center p-4 rounded-xl">
-              <div id="stat-projects-display" class="text-2xl font-bold text-teal-400">6+</div>
+              <div id="stat-projects-display" class="text-2xl font-bold text-teal-400">—</div>
               <div class="text-xs text-slate-400 mt-1">Engineering Projects</div>
             </div>
             <div class="stat-box text-center p-4 rounded-xl">
-              <div id="stat-awards-display" class="text-2xl font-bold text-teal-400">2</div>
+              <div id="stat-awards-display" class="text-2xl font-bold text-teal-400">—</div>
               <div class="text-xs text-slate-400 mt-1">National / Expo Awards</div>
             </div>
             <div class="stat-box text-center p-4 rounded-xl">
-              <div id="stat-intern-display" class="text-2xl font-bold text-teal-400">6 mo</div>
+              <div id="stat-intern-display" class="text-2xl font-bold text-teal-400">—</div>
               <div class="text-xs text-slate-400 mt-1">Industrial Internship</div>
             </div>
           </div>
@@ -468,9 +398,7 @@
     <section id="contact" class="py-24 px-6">
       <div class="max-w-4xl mx-auto text-center fade-in">
         <h2 id="contact-heading-display" class="text-3xl font-bold mb-6 text-slate-100">Let's Connect</h2>
-        <p id="contact-text-display" class="text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed">
-          Ready to contribute technical expertise in automation, maintenance, and safety compliance to improve operational reliability in industrial and mining operations. Let’s discuss potential opportunities.
-        </p>
+        <p id="contact-text-display" class="text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed"></p>
         <div id="contact-links-grid" class="flex flex-wrap justify-center gap-4"></div>
       </div>
     </section>
@@ -489,7 +417,7 @@
             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
             <span>Buka Tab Baru</span>
           </a>
-          <button type="button" id="cert-viewer-close" class="p-1.5 rounded-lg text-slate-400 hover:text-teal-300 hover:bg-slate-800 transition" aria-label="Tutup dokumen sertifikat">
+          <button type="button" id="cert-viewer-close" class="p-1.5 rounded-lg text-slate-400 hover:text-teal-300 hover:bg-slate-800 transition" aria-label="Tutup">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
@@ -498,7 +426,7 @@
     </div>
   </div>
 
-  <!-- Project Gallery Lightbox (Dynamic Evidence Photos) -->
+  <!-- Project Gallery Lightbox -->
   <div id="project-lightbox" class="project-lightbox fixed inset-0 z-[60] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="gallery-heading">
     <div class="relative w-full max-w-4xl rounded-2xl bg-[#1e293b] border border-teal-500/30 p-5 md:p-6 shadow-2xl">
       <button type="button" id="gallery-close" class="absolute right-4 top-4 p-1.5 rounded-lg text-slate-300 hover:text-teal-300 hover:bg-slate-800 transition" aria-label="Close gallery">
@@ -537,7 +465,7 @@
     <div class="w-full max-w-md rounded-2xl bg-[#1e293b] border border-teal-500/40 shadow-2xl overflow-hidden">
       <div class="px-6 py-4 bg-[#0f172a] border-b border-slate-800 flex items-center justify-between">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-teal-500/20 text-teal-300">Akses Terbatas</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-teal-500/20 text-teal-300">Cloud Auth</span>
           <h2 id="login-modal-title" class="text-xl font-bold text-slate-100 mt-1">Login Admin</h2>
         </div>
         <button type="button" id="login-close-x" class="p-1.5 rounded-lg text-slate-400 hover:text-teal-300 hover:bg-slate-800 transition" aria-label="Tutup Login Admin">
@@ -547,43 +475,32 @@
 
       <form id="login-form" class="p-6 space-y-4">
         <p class="text-xs text-slate-400 leading-relaxed">
-          Masukkan username dan password (8 karakter huruf &amp; angka) sesuai data akun <strong class="text-slate-200">Aktif</strong> di sheet.
+          Verifikasi akun Admin berstatus <strong class="text-slate-200">Aktif</strong> langsung melalui Google Spreadsheet.
         </p>
 
         <div id="login-lockout-box" class="hidden rounded-xl border border-amber-500/50 bg-amber-500/10 p-4 text-center space-y-1.5">
           <div class="inline-flex items-center justify-center gap-1.5 text-sm font-bold text-amber-300">
             <i data-lucide="clock" class="w-4 h-4 shrink-0"></i>
-            <span>Login dikunci sementara karena salah username/password</span>
+            <span>Akses login dikunci sementara (5 Menit)</span>
           </div>
-          <p class="text-xs text-slate-300">Silakan tunggu hingga waktu selesai untuk mencoba kembali:</p>
-          <div id="login-countdown-timer" class="font-mono text-2xl font-extrabold tracking-widest text-amber-300 py-1">
-            10:00
-          </div>
+          <p class="text-xs text-slate-300">Gagal 3x berturut-turut. Tunggu hitung mundur selesai:</p>
+          <div id="login-countdown-timer" class="font-mono text-2xl font-extrabold tracking-widest text-amber-300 py-1">05:00</div>
         </div>
 
         <p id="login-attempt-msg" class="text-xs text-rose-400 hidden"></p>
 
         <div id="login-ready-banner" class="hidden rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-300">
-          Waktu tunggu selesai. Silakan masukkan kembali username dan password yang benar.
+          Waktu tunggu selesai. Silakan masukkan kembali kredensial Admin Anda.
         </div>
 
         <div>
           <label class="admin-label" for="login-username">Username</label>
-          <input id="login-username" type="text" autocomplete="username" placeholder="Masukkan username terdaftar" class="admin-input" required>
+          <input id="login-username" type="text" autocomplete="username" placeholder="Masukkan username admin" class="admin-input" required>
         </div>
 
         <div>
-          <label class="admin-label" for="login-password">Password </label>
-          <input
-            id="login-password"
-            type="password"
-            autocomplete="current-password"
-            maxlength="8"
-            pattern="[A-Za-z0-9]{8}"
-            placeholder="8 karakter huruf & angka"
-            class="admin-input"
-            required
-          >
+          <label class="admin-label" for="login-password">Password</label>
+          <input id="login-password" type="password" autocomplete="current-password" placeholder="Masukkan password admin" class="admin-input" required>
         </div>
 
         <div class="pt-2 flex flex-col sm:flex-row gap-3">
@@ -600,19 +517,58 @@
     </div>
   </div>
 
-  <!-- Admin CMS Modal (Accessed after Login) -->
+  <!-- Ubah PIN Modal -->
+  <div id="change-pin-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-slate-950/90 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="change-pin-title">
+    <div class="w-full max-w-md rounded-2xl bg-[#1e293b] border border-teal-500/40 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-[#0f172a] border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300">Keamanan Admin</span>
+          <h3 id="change-pin-title" class="text-lg font-bold text-slate-100 mt-1">Ubah PIN Admin</h3>
+        </div>
+        <button type="button" id="pin-modal-close" class="p-1.5 rounded-lg text-slate-400 hover:text-teal-300 hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="change-pin-form" class="p-6 space-y-4">
+        <p class="text-xs text-slate-400">PIN baru diperbarui langsung ke sheet <strong class="text-slate-200">Accounts</strong> di Google Spreadsheet.</p>
+        <p id="pin-status-msg" class="text-xs hidden"></p>
+        <div>
+          <label class="admin-label" for="old-pin-input">PIN Lama (kosongkan jika belum diatur)</label>
+          <input id="old-pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="PIN saat ini" class="admin-input">
+        </div>
+        <div>
+          <label class="admin-label" for="new-pin-input">PIN Baru (4–8 digit angka)</label>
+          <input id="new-pin-input" type="password" inputmode="numeric" pattern="\d{4,8}" maxlength="8" placeholder="Contoh: 123456" class="admin-input" required>
+        </div>
+        <div>
+          <label class="admin-label" for="confirm-pin-input">Konfirmasi PIN Baru</label>
+          <input id="confirm-pin-input" type="password" inputmode="numeric" pattern="\d{4,8}" maxlength="8" placeholder="Ulangi PIN baru" class="admin-input" required>
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" id="pin-cancel-btn" class="px-4 py-2 rounded-lg border border-slate-700 text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">Batal</button>
+          <button type="submit" id="pin-submit-btn" class="px-5 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">Simpan PIN</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin CMS Modal (10 Menu, Tanpa Menu Accounts) -->
   <div id="admin-modal" class="fixed inset-0 z-[70] hidden bg-slate-950/85 backdrop-blur-sm p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
     <div class="max-w-5xl mx-auto my-6 rounded-2xl bg-[#1e293b] border border-teal-500/40 shadow-2xl overflow-hidden">
       <div class="px-6 py-4 bg-[#0f172a] border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-teal-500/20 text-teal-300">MWR Admin Studio</span>
-          <h2 id="admin-modal-title" class="text-xl font-bold text-slate-100 mt-1">Homepage Content Manager</h2>
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-teal-500/20 text-teal-300">Cloud Admin Studio</span>
+          <h2 id="admin-modal-title" class="text-xl font-bold text-slate-100 mt-1">Portfolio Content Manager</h2>
         </div>
-        <div class="flex items-center gap-2">
-          <span id="admin-status-badge" class="text-xs text-emerald-400 hidden">Saved</span>
-          <button type="button" id="admin-logout-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-rose-500/50 bg-rose-500/10 text-xs font-semibold text-rose-300 hover:bg-rose-500/20 hover:border-rose-400 transition" title="Keluar dari sesi Admin">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="admin-status-badge" class="text-xs text-emerald-400 hidden">Tersimpan</span>
+          <button type="button" id="open-change-pin-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-amber-500/50 bg-amber-500/10 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 transition">
+            <i data-lucide="key-round" class="w-4 h-4"></i>
+            <span>Ubah PIN</span>
+          </button>
+          <button type="button" id="admin-logout-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-rose-500/50 bg-rose-500/10 text-xs font-semibold text-rose-300 hover:bg-rose-500/20 transition">
             <i data-lucide="log-out" class="w-4 h-4"></i>
-            <span>Keluar Admin</span>
+            <span>Keluar</span>
           </button>
           <button type="button" id="admin-close-btn" class="p-2 rounded-lg border border-slate-700 text-slate-300 hover:border-teal-400 hover:text-teal-400 transition" aria-label="Close Admin Panel">
             <i data-lucide="x" class="w-5 h-5"></i>
@@ -620,6 +576,7 @@
         </div>
       </div>
 
+      <!-- 10 Menu Tabs -->
       <div id="admin-tabs" class="px-6 py-3 bg-[#162032] border-b border-slate-800 flex gap-2 overflow-x-auto text-xs font-semibold">
         <button type="button" data-admin-tab="about" class="admin-tab-btn px-3 py-1.5 rounded-lg bg-teal-600 text-white shrink-0">About</button>
         <button type="button" data-admin-tab="skills" class="admin-tab-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Skills</button>
@@ -631,19 +588,34 @@
         <button type="button" data-admin-tab="certifications" class="admin-tab-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Certifications</button>
         <button type="button" data-admin-tab="publications" class="admin-tab-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Publications</button>
         <button type="button" data-admin-tab="contact" class="admin-tab-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Contact</button>
-        <button type="button" data-admin-tab="accounts" class="admin-tab-btn px-3 py-1.5 rounded-lg bg-slate-800 text-teal-300 border border-teal-500/30 hover:bg-slate-700 shrink-0">Accounts</button>
       </div>
 
       <form id="admin-form" class="p-6 space-y-6 max-h-[68vh] overflow-y-auto">
+        <!-- 1. About + Logo Brand -->
         <div data-admin-panel="about" class="admin-panel space-y-4">
-          <div class="grid md:grid-cols-2 gap-4">
+          <div class="grid md:grid-cols-3 gap-4">
             <div>
               <label class="admin-label" for="f-hero-name">Hero Name</label>
               <input id="f-hero-name" type="text" class="admin-input" data-field="heroName">
             </div>
             <div>
+              <label class="admin-label" for="f-brand-label">Label Navbar</label>
+              <input id="f-brand-label" type="text" class="admin-input" data-field="brandLabel" placeholder="PORTFOLIO">
+            </div>
+            <div>
               <label class="admin-label" for="f-hero-location">Location</label>
               <input id="f-hero-location" type="text" class="admin-input" data-field="heroLocation">
+            </div>
+          </div>
+          <div>
+            <label class="admin-label" for="f-logo-url">Logo Navbar &amp; Favicon (URL atau Upload Kompresi ke Drive)</label>
+            <div class="flex gap-2">
+              <input id="f-logo-url" type="text" class="admin-input" data-field="logoUrl" placeholder="https://... atau upload logo">
+              <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer shrink-0 transition">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                <span>Upload Logo</span>
+                <input type="file" accept="image/*" class="hidden" id="upload-logo-img-input">
+              </label>
             </div>
           </div>
           <div>
@@ -656,12 +628,12 @@
               <input id="f-about-heading" type="text" class="admin-input" data-field="aboutHeading">
             </div>
             <div>
-              <label class="admin-label" for="f-about-img">About Photo URL atau Upload ke Google Drive</label>
+              <label class="admin-label" for="f-about-img">Foto Profil About (URL atau Upload Kompresi ke Drive)</label>
               <div class="flex gap-2">
-                <input id="f-about-img" type="text" class="admin-input" data-field="aboutImg" placeholder="https://... atau link Google Drive">
+                <input id="f-about-img" type="text" class="admin-input" data-field="aboutImg" placeholder="https://...">
                 <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer shrink-0 transition">
                   <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                  <span>Upload Drive</span>
+                  <span>Upload</span>
                   <input type="file" accept="image/*" class="hidden" id="upload-about-img-input">
                 </label>
               </div>
@@ -691,6 +663,7 @@
           </div>
         </div>
 
+        <!-- 2. Skills -->
         <div data-admin-panel="skills" class="admin-panel hidden space-y-4">
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div class="flex-1 min-w-[220px]">
@@ -705,6 +678,7 @@
           <div id="admin-skills-list" class="grid md:grid-cols-2 gap-4"></div>
         </div>
 
+        <!-- 3. Experience -->
         <div data-admin-panel="experience" class="admin-panel hidden space-y-4">
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div class="flex-1 min-w-[220px]">
@@ -719,6 +693,7 @@
           <div id="admin-exp-list" class="space-y-4"></div>
         </div>
 
+        <!-- 4. Projects -->
         <div data-admin-panel="projects" class="admin-panel hidden space-y-4">
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div class="flex-1 min-w-[220px]">
@@ -730,10 +705,10 @@
               <span>Tambah Proyek</span>
             </button>
           </div>
-          <p class="text-xs text-slate-400">Kelola proyek dan tambahkan foto bukti lewat URL (termasuk link Google Drive) atau tombol Upload ke Google Drive.</p>
           <div id="admin-projects-list" class="space-y-5"></div>
         </div>
 
+        <!-- 5. Organization -->
         <div data-admin-panel="organization" class="admin-panel hidden space-y-4">
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div class="flex-1 min-w-[220px]">
@@ -748,6 +723,7 @@
           <div id="admin-org-list" class="space-y-4"></div>
         </div>
 
+        <!-- 6. Achievements -->
         <div data-admin-panel="achievements" class="admin-panel hidden space-y-4">
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div class="flex-1 min-w-[220px]">
@@ -762,6 +738,7 @@
           <div id="admin-achieve-list" class="grid md:grid-cols-2 gap-4"></div>
         </div>
 
+        <!-- 7. Education -->
         <div data-admin-panel="education" class="admin-panel hidden space-y-4">
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div class="flex-1 min-w-[220px]">
@@ -776,6 +753,7 @@
           <div id="admin-edu-list" class="space-y-4"></div>
         </div>
 
+        <!-- 8. Certifications -->
         <div data-admin-panel="certifications" class="admin-panel hidden space-y-4">
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div class="flex-1 min-w-[220px]">
@@ -790,6 +768,7 @@
           <div id="admin-certs-list" class="space-y-3"></div>
         </div>
 
+        <!-- 9. Publications -->
         <div data-admin-panel="publications" class="admin-panel hidden space-y-4">
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div class="flex-1 min-w-[220px]">
@@ -804,6 +783,7 @@
           <div id="admin-pub-list" class="grid md:grid-cols-2 gap-4"></div>
         </div>
 
+        <!-- 10. Contact -->
         <div data-admin-panel="contact" class="admin-panel hidden space-y-4">
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div class="flex-1 min-w-[220px]">
@@ -821,29 +801,10 @@
           </div>
           <div id="admin-contact-list" class="space-y-3"></div>
         </div>
-
-        <div data-admin-panel="accounts" class="admin-panel hidden space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 class="text-sm font-bold text-slate-100">Manajemen Akun Login (Sinkron ke Sheet Accounts)</h3>
-              <p class="text-xs text-slate-400 mt-0.5">
-                Hanya akun dengan <strong class="text-slate-200">Status Akun = Aktif</strong> dan password <strong class="text-slate-200">8 karakter huruf &amp; angka</strong> yang dapat masuk. Mendukung <strong class="text-slate-200">Plain</strong> maupun <strong class="text-slate-200">SHA-256 Hash</strong> (64 hex chars).
-              </p>
-            </div>
-            <button type="button" id="add-account-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
-              <i data-lucide="user-plus" class="w-4 h-4"></i>
-              <span>Tambah Akun</span>
-            </button>
-          </div>
-          <div id="admin-accounts-list" class="space-y-3"></div>
-        </div>
       </form>
 
       <div class="px-6 py-4 bg-[#0f172a] border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap gap-2">
-          <button type="button" id="admin-reset-btn" class="px-4 py-2 rounded-lg border border-slate-700 text-xs font-semibold text-slate-300 hover:border-rose-400 hover:text-rose-300 transition">
-            Reset Default
-          </button>
           <button type="button" id="admin-export-btn" class="px-4 py-2 rounded-lg border border-slate-700 text-xs font-semibold text-slate-300 hover:border-teal-400 hover:text-teal-300 transition">
             Export JSON
           </button>
@@ -856,8 +817,9 @@
           <button type="button" id="admin-cancel-btn" class="px-4 py-2 rounded-lg border border-slate-700 text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">
             Kembali ke Beranda
           </button>
-          <button type="submit" form="admin-form" id="admin-save-btn" class="px-5 py-2 rounded-lg bg-teal-600 text-xs font-semibold text-white hover:bg-teal-500 transition">
-            Save &amp; Apply Changes
+          <button type="submit" form="admin-form" id="admin-save-btn" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-teal-600 text-xs font-semibold text-white hover:bg-teal-500 transition">
+            <i data-lucide="save" class="w-4 h-4"></i>
+            <span>Simpan Semua</span>
           </button>
         </div>
       </div>
@@ -866,14 +828,94 @@
 
   <!-- Footer -->
   <footer class="border-t border-slate-800/80 py-8 px-6 text-center">
-    <p class="text-sm text-slate-500">&copy; 2026 Muhammad Wahyu Ramadhan. All rights reserved.</p>
+    <p id="footer-copy-display" class="text-sm text-slate-500">&copy; 2026 Portfolio. Powered by Google Cloud &amp; Spreadsheet.</p>
   </footer>
 
   <script>
     lucide.createIcons();
 
-    // Theme Toggle (Dark Mode & Light Mode)
-    const THEME_STORAGE_KEY = 'mwr_portfolio_theme';
+    /* ==========================================================================
+       KONFIGURASI WEB APP GOOGLE APPS SCRIPT
+       ========================================================================== */
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxWlCQHUT77OdPLVaC9UMXrFTvfWRta63HwtZ1jV9slC1TNB5lXNaPt7NrUTCpKaUxiLA/exec';
+
+    /* ==========================================================================
+       PWA MANIFEST & SERVICE WORKER (TERINTEGRASI DALAM 1 FILE HTML)
+       ========================================================================== */
+    let deferredInstallPrompt = null;
+    const installPwaBtn = document.getElementById('install-pwa-btn');
+
+    function updateManifestLogo(logoUrl) {
+      const manifestLink = document.getElementById('dynamic-manifest-link');
+      const faviconLink = document.getElementById('favicon-link');
+      const appleIconLink = document.getElementById('apple-touch-icon-link');
+      if (logoUrl) {
+        if (faviconLink) faviconLink.href = logoUrl;
+        if (appleIconLink) appleIconLink.href = logoUrl;
+      }
+      if (!manifestLink) return;
+      const manifestObj = {
+        name: document.title || 'Portfolio App',
+        short_name: (portfolioData.brandLabel || 'Portfolio').slice(0, 12),
+        start_url: window.location.pathname || './',
+        display: 'standalone',
+        background_color: '#0f172a',
+        theme_color: '#0f172a',
+        icons: logoUrl ? [
+          { src: logoUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+          { src: logoUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+        ] : []
+      };
+      const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+      manifestLink.href = URL.createObjectURL(blob);
+    }
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      const swCode = `
+        const CACHE_NAME = 'portfolio-single-file-v1';
+        self.addEventListener('install', (e) => {
+          self.skipWaiting();
+        });
+        self.addEventListener('activate', (e) => {
+          e.waitUntil(
+            caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+          );
+          self.clients.claim();
+        });
+        self.addEventListener('fetch', (event) => {
+          const url = new URL(event.request.url);
+          if (event.request.method !== 'GET' || url.hostname.includes('script.google.com')) return;
+          event.respondWith(
+            fetch(event.request).catch(() => caches.match(event.request))
+          );
+        });
+      `;
+      const swBlob = new Blob([swCode], { type: 'application/javascript' });
+      const swUrl = URL.createObjectURL(swBlob);
+      navigator.serviceWorker.register(swUrl).catch(() => {});
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (installPwaBtn) {
+        installPwaBtn.classList.remove('hidden');
+        installPwaBtn.classList.add('inline-flex');
+      }
+    });
+
+    installPwaBtn.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      installPwaBtn.classList.add('hidden');
+      installPwaBtn.classList.remove('inline-flex');
+    });
+
+    /* ==========================================================================
+       TEMA GELAP / TERANG
+       ========================================================================== */
     const themeToggleBtn = document.getElementById('theme-toggle-btn');
     const themeIconSun = document.getElementById('theme-icon-sun');
     const themeIconMoon = document.getElementById('theme-icon-moon');
@@ -885,361 +927,102 @@
       themeIconSun.classList.toggle('hidden', isLight);
       themeIconMoon.classList.toggle('hidden', !isLight);
       themeToggleLabel.textContent = isLight ? 'Dark' : 'Light';
-      themeToggleBtn.setAttribute('title', isLight ? 'Ganti ke Mode Gelap' : 'Ganti ke Mode Terang');
-      themeToggleBtn.setAttribute('aria-pressed', String(isLight));
-      try {
-        localStorage.setItem(THEME_STORAGE_KEY, isLight ? 'light' : 'dark');
-      } catch (_) {}
     }
-
-    (function initTheme() {
-      let savedTheme = 'dark';
-      try {
-        savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || 'dark';
-      } catch (_) {}
-      applyTheme(savedTheme);
-    })();
 
     themeToggleBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      const currentlyLight = document.documentElement.classList.contains('light-mode');
-      applyTheme(currentlyLight ? 'dark' : 'light');
+      const isLight = document.documentElement.classList.contains('light-mode');
+      applyTheme(isLight ? 'dark' : 'light');
     });
 
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxLju_pOFxmTS3y9hflZ_ju64kOeYX2McHL17bahtnRyHMGv2tARwYdnO-mN3eBzOXgAg/exec';
-    const STORAGE_KEY = 'mwr_portfolio_admin_v4';
-    const LOCKOUT_KEY = 'mwr_admin_lockout_until';
-    const FAILED_ATTEMPTS_KEY = 'mwr_admin_failed_attempts';
-    const MAX_FAILED_ATTEMPTS = 3;
-    const LOCKOUT_DURATION_MS = 10 * 60 * 1000;
-    const PASSWORD_8_ALNUM_REGEX = /^[A-Za-z0-9]{8}$/;
-
-    let isAdminAuthenticated = false;
+    /* ==========================================================================
+       STATE IN-MEMORY (100% REAL-TIME CLOUD SPREADSHEET, TANPA HARDCODE SENSITIF)
+       ========================================================================== */
+    let adminAuthToken = '';
+    let adminUsername = '';
+    let lockoutUntilMs = 0;
+    let failedAttemptsCount = 0;
     let lockoutInterval = null;
+    const LOCKOUT_DURATION_MS = 5 * 60 * 1000;
 
-    const DEFAULT_ACCOUNTS = [
-      {
-        username: 'admin',
-        password: '',
-        passwordHash: '03b14979bf501577743bd15d4649fbff25e3fd727a929e7bfef540aa759337ea',
-        status: 'Aktif'
-      },
-      {
-        username: 'admin',
-        password: '',
-        passwordHash: '6604103ae8a6f672947f717a55f6e86b4201f37345cb25f913d76d09fd535629',
-        status: 'Non-Aktif'
-      },
-      {
-        username: 'wahyu',
-        password: '',
-        passwordHash: '858d46767a2f6f0ea99fb3274f825b3782c61cb262d3d9209f029443e5d7041c',
-        status: 'Aktif'
-      }
-    ];
-
-    const DEFAULT_DATA = {
-      heroName: 'MUHAMMAD WAHYU RAMADHAN',
-      heroTitle: 'Mechatronics Engineering Technology Graduate — Ready to contribute in Industrial Automation, Preventive Maintenance, Control Systems, Reliability & HSE/OHS Compliance.',
-      heroLocation: 'Batam, Indonesia',
+    const EMPTY_PORTFOLIO_STRUCTURE = {
+      heroName: '',
+      brandLabel: 'PORTFOLIO',
+      logoUrl: '',
+      heroTitle: '',
+      heroLocation: '',
       aboutHeading: 'About Me',
       aboutImg: 'https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=900',
-      aboutText: "Fresh graduate with a Bachelor's Degree in Applied Mechatronics Engineering (D4) from Politeknik Negeri Batam, bringing hands-on experience in industrial automation, control systems, equipment maintenance, mechatronic product development, and technical documentation. Completed a 6-month industrial internship at PT Epson Batam in Facility & Safety Management—covering chiller energy/utility monitoring via HMI/IoT, preventive maintenance (PM) planning, Safety Data Sheet (SDS) management, and Occupational Safety & Health (OSH / ISO 45001) compliance. Proficient in PLC programming (GX-Works3, CX-Programmer), 2D/3D CAD & electrical design (SolidWorks, AutoCAD, SolidWorks Electrical), Festo FluidSIM, Minitab, and Microsoft Office.",
-      statGpa: '3.75',
-      statProjects: '6+',
-      statAwards: '2',
-      statIntern: '6 mo',
-
+      aboutText: '',
+      statGpa: '',
+      statProjects: '',
+      statAwards: '',
+      statIntern: '',
       skillsHeading: 'Technical Skills',
-      skills: [
-        {
-          icon: '⚡',
-          title: 'Control & Automation',
-          desc: 'PLC Programming (GX-Works3, CX-Programmer), Sensor & Actuator Integration, Industrial Controllers, HMI & IoT Monitoring.'
-        },
-        {
-          icon: '🔧',
-          title: 'Electrical & Mechanical',
-          desc: 'Control Panel Wiring, Electrical Installation, Preventive Maintenance, Pneumatic & Electro-Pneumatic Systems (Festo FluidSIM).'
-        },
-        {
-          icon: '💻',
-          title: 'Software & Engineering Tools',
-          desc: 'SolidWorks, AutoCAD 2D/3D, SolidWorks Electrical, Minitab Statistical Analysis, Microsoft Office (Excel & Technical Reporting).'
-        },
-        {
-          icon: '📋',
-          title: 'Maintenance, Safety & PM',
-          desc: 'Preventive Maintenance Scheduling, SDS & OHS/K3 Compliance (ISO 45001), Risk Management (ISO 31000), Troubleshooting & Team Coordination.'
-        }
-      ],
-
+      skills: [],
       expHeading: 'Industrial Experience',
-      experiences: [
-        {
-          period: 'Jan 2026 – Jun 2026',
-          title: 'PT Epson Batam — Facility & Safety Management',
-          role: 'Internship Student — Facility System Monitoring, Preventive Maintenance, Documentation & Operations',
-          img: 'https://images.pexels.com/photos/37913513/pexels-photo-37913513.jpeg',
-          bullets: [
-            'MEP & Utility Monitoring: Designed control panel wiring (power sockets and distribution panels), performed real-time HMI monitoring for the Power Saving Chiller system, and maintained daily logs for kWh meters, transformers, and water consumption in MS Excel.',
-            'Preventive Maintenance & Spares: Assisted in preventive maintenance planning, spare parts inventory tracking, and equipment maintenance history documentation.',
-            'OHS & Safety Compliance: Managed Safety Data Sheet (SDS) documentation for industrial chemicals to support OSH/K3 standards and facility regulatory compliance.'
-          ]
-        }
-      ],
-
+      experiences: [],
       projectsHeading: 'Projects',
-      projects: [
-        {
-          id: 1,
-          title: 'Smart Bolt Sorting System (IoT)',
-          img: 'https://images.pexels.com/photos/16647824/pexels-photo-16647824.jpeg?auto=compress&cs=tinysrgb&w=800',
-          desc: 'Final Year Project — IoT-enabled automated bolt sorting system integrating sensors, actuators, microcontroller control, real-time monitoring, team coordination, and technical documentation.',
-          evidence: [
-            { url: 'https://images.pexels.com/photos/16647824/pexels-photo-16647824.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Conveyor & Sorting Mechanism Setup' },
-            { url: 'https://images.pexels.com/photos/163125/board-printed-circuit-board-computer-electronics-163125.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Microcontroller & Sensor Interface Circuit' },
-            { url: 'https://images.pexels.com/photos/21050460/pexels-photo-21050460.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Industrial Bolt Specimens Tested' }
-          ]
-        },
-        {
-          id: 2,
-          title: 'Smart Bowl Feeder System',
-          img: 'https://images.pexels.com/photos/34221993/pexels-photo-34221993.jpeg?auto=compress&cs=tinysrgb&w=800',
-          desc: 'PBL Sem. 6 — Project Coordinator for an IoT-based smart bowl feeder sorting small industrial components, focusing on sensor and actuator integration.',
-          evidence: [
-            { url: 'https://images.pexels.com/photos/34221993/pexels-photo-34221993.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Automated Bowl Feeder Assembly' },
-            { url: 'https://images.pexels.com/photos/4225118/pexels-photo-4225118.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Component Orientation Track' },
-            { url: 'https://images.pexels.com/photos/11765539/pexels-photo-11765539.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Actuator & Sensor Calibration' }
-          ]
-        },
-        {
-          id: 3,
-          title: 'VR Simulation — PLC Wiring Trainer',
-          img: 'https://images.pexels.com/photos/8097890/pexels-photo-8097890.jpeg?auto=compress&cs=tinysrgb&w=800',
-          desc: 'PBL Sem. 3–5 — Interactive Virtual Reality training environment for PLC wiring kit simulations, including 3D object design and interactive controls.',
-          evidence: [
-            { url: 'https://images.pexels.com/photos/8097890/pexels-photo-8097890.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'VR Headset Simulation Testing' },
-            { url: 'https://images.pexels.com/photos/17630214/pexels-photo-17630214.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'PLC Panel Wiring Reference' },
-            { url: 'https://images.pexels.com/photos/7864616/pexels-photo-7864616.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Interactive Training Module' }
-          ]
-        },
-        {
-          id: 4,
-          title: 'Smart Agricultural IoT System',
-          img: 'https://images.pexels.com/photos/5005518/pexels-photo-5005518.jpeg?auto=compress&cs=tinysrgb&w=800',
-          desc: 'PKM Competition — Automated IoT irrigation and sensor monitoring system designed for efficient water delivery and periodic sensor data validation.',
-          evidence: [
-            { url: 'https://images.pexels.com/photos/5005518/pexels-photo-5005518.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Field Sensor & Irrigation Deployment' },
-            { url: 'https://images.pexels.com/photos/14823388/pexels-photo-14823388.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Automated Valve Watering Test' },
-            { url: 'https://images.pexels.com/photos/10606633/pexels-photo-10606633.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Soil Moisture Telemetry Validation' }
-          ]
-        },
-        {
-          id: 5,
-          title: 'Mini CIM (Computer Integrated Manufacturing)',
-          img: 'https://images.pexels.com/photos/18471543/pexels-photo-18471543.jpeg?auto=compress&cs=tinysrgb&w=800',
-          desc: 'PBL Sem. 2 — Wiring installation, sensor layout, and industrial actuator integration for a small-scale Computer Integrated Manufacturing prototype.',
-          evidence: [
-            { url: 'https://images.pexels.com/photos/18471543/pexels-photo-18471543.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Mini CIM Production Line Prototype' },
-            { url: 'https://images.pexels.com/photos/16442679/pexels-photo-16442679.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Control Panel Relay & I/O Wiring' },
-            { url: 'https://images.pexels.com/photos/31985602/pexels-photo-31985602.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Pneumatic & Conveyor Integration' }
-          ]
-        },
-        {
-          id: 6,
-          title: 'Arduino-Based Robotic Arm',
-          img: 'https://images.pexels.com/photos/35652465/pexels-photo-35652465.jpeg?auto=compress&cs=tinysrgb&w=800',
-          desc: 'PBL Sem. 1 — Electrical and mechanical assembly of an Arduino UNO robotic arm, covering motor driver and servo wiring as well as motion calibration.',
-          evidence: [
-            { url: 'https://images.pexels.com/photos/35652465/pexels-photo-35652465.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Servo Actuator & Mechanical Assembly' },
-            { url: 'https://images.pexels.com/photos/15470540/pexels-photo-15470540.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Arduino UNO & Driver Wiring' },
-            { url: 'https://images.pexels.com/photos/16544054/pexels-photo-16544054.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Pick-and-Place Motion Calibration' }
-          ]
-        }
-      ],
-
+      projects: [],
       orgHeading: 'Organizational Experience',
-      organizations: [
-        {
-          period: 'Jan 2023 – Dec 2023',
-          title: 'Electrical Engineering Student Association (HME) — Politeknik Negeri Batam',
-          role: 'Staff of Entrepreneurship Division',
-          desc: 'Supported business development initiatives, managed official merchandise operations and digital promotion, and coordinated with vendors and external partners. Languages: Indonesian (Native/Fluent) • English (Technical Proficiency).'
-        }
-      ],
-
+      organizations: [],
       achievementsHeading: 'Achievements',
-      achievements: [
-        {
-          icon: '🏆',
-          title: '1st Winner — Automation System Category, PBL Expo',
-          desc: 'Politeknik Negeri Batam, August 2024. Recognized for designing and building the top automation system in the Automation category at PBL Expo.'
-        },
-        {
-          icon: '🎓',
-          title: 'National Grant Recipient — PKM-KI',
-          desc: 'Directorate General of Higher Education, Research, and Technology, November 2024. Co-developed an IoT-based automated sensor system for smart agricultural monitoring.'
-        }
-      ],
-
+      achievements: [],
       eduHeading: 'Education',
-      educations: [
-        {
-          period: 'Aug 2022 – Jul 2026',
-          title: 'Politeknik Negeri Batam — Bachelor of Applied Science (D4) in Mechatronics Engineering',
-          desc: 'GPA 3.75/4.00 • 1st Winner PBL Expo (Automation Category) • 2024 National PKM Grant Recipient • Capstone Project: IoT-Based Smart Bolt Sorting System.'
-        },
-        {
-          period: 'Jul 2019 – Jun 2022',
-          title: 'SMKN 1 Pariaman — Electrical Power Installation Engineering',
-          desc: 'Score 85.35/100 • Residential & commercial electrical installation competencies • Competency assessment in electrical circuit design and installation.'
-        }
-      ],
-
+      educations: [],
       certHeading: 'Certifications',
-      certifications: [
-        {
-          period: 'October 2026 – October 2027',
-          title: 'ISO 31000 Risk Management',
-          issuer: 'National Standardization Agency of Indonesia (BSN)',
-          number: 'ELSDS/BSN/24317/XXVI',
-          focus: 'Risk management principles, framework, and mitigation processes aligned with national and international standards.',
-          url: 'https://drive.google.com/file/d/1uPPacXbRoLoYBfdVG684INZB73eIvjhw/view?usp=drive_link',
-          accent: 'slate'
-        },
-        {
-          period: 'October 2026 – October 2027',
-          title: 'SNI ISO 37001:2016 Anti-Bribery Management System',
-          issuer: 'National Standardization Agency of Indonesia (BSN)',
-          number: 'ELSDS/BSN/24350/XXVI',
-          focus: 'Implementation of prevention policies, bribery risk control, and anti-bribery compliance evaluation.',
-          url: 'https://drive.google.com/file/d/1-3PZPWTKHHu4Ovg1dka2W5hB0NNt5C0R/view?usp=drive_link',
-          accent: 'slate'
-        },
-        {
-          period: 'October 2026 – October 2027',
-          title: 'SNI ISO 45001:2018 Occupational Health & Safety Management System',
-          issuer: 'National Standardization Agency of Indonesia (BSN)',
-          number: 'ELSDS/BSN/23988/XXVI',
-          focus: 'Hazard identification, occupational safety risk assessment, and implementation of workplace safety procedures.',
-          url: 'https://drive.google.com/file/d/1QIzfUB89Kz2KRytkaIx_jHB4XNugZKPC/view?usp=drive_link',
-          accent: 'slate'
-        },
-        {
-          period: 'January 2026 – June 2026',
-          title: 'Internship Certificate (Facility & Safety Management)',
-          issuer: 'PT Epson Batam',
-          number: '0578/HR-DIV/PEB/VI/2026',
-          focus: 'Facility and safety management (FSM), preventive maintenance, utility monitoring, and industrial operations.',
-          url: 'https://drive.google.com/file/d/1s8ygd9fwDzNneXz4j1wIhKeWu6Nub69p/view?usp=drive_link',
-          accent: 'teal'
-        },
-        {
-          period: '12 August 2025',
-          title: 'Project-Based Learning (PBL) — Smart Bolt IoT',
-          issuer: 'Politeknik Negeri Batam',
-          number: 'PBL-2025-SBOT',
-          focus: 'Implementation of IoT systems and automation for sorting industrial components.',
-          url: 'https://drive.google.com/file/d/1Xq1lT2Ct-wSifoK-e2w9rvKzauAGKpg-/view?usp=drive_link',
-          accent: 'teal'
-        },
-        {
-          period: '12 August 2025',
-          title: 'Project-Based Learning (PBL) — VR Development',
-          issuer: 'Politeknik Negeri Batam',
-          number: 'PBL-2025-VRDEV',
-          focus: 'Development of Virtual Reality (VR) simulation environments for technical training media.',
-          url: 'https://drive.google.com/file/d/117gPca7FRzKlczkafNvKOyyalslr6SN1/view?usp=drive_link',
-          accent: 'teal'
-        },
-        {
-          period: '19 July 2024',
-          title: 'Networking Essentials',
-          issuer: 'Cisco Networking Academy',
-          number: 'CISCO-NET-2024',
-          focus: 'Computer networking fundamentals, routers, switches, and communication protocols.',
-          url: 'https://drive.google.com/file/d/1YjwjlzBE3d_gkILExgY4ctv_La8WQvva/view?usp=drive_link',
-          accent: 'teal'
-        },
-        {
-          period: '5–7 August 2024',
-          title: '1st Winner — Automation Systems Category (PBL Expo)',
-          issuer: 'Politeknik Negeri Batam',
-          number: 'PBL-EXPO-2024',
-          focus: 'First-place recognition for Project-Based Learning achievement in the automation systems category.',
-          url: 'https://drive.google.com/file/d/1E6HBxHEEq8g08CjYzFPHp3ZI5asCSBHi/view?usp=drive_link',
-          accent: 'teal'
-        },
-        {
-          period: 'Year 2024',
-          title: 'Student Creativity Program (PKM) — PKM-KI',
-          issuer: 'Directorate of Learning and Student Affairs (Belmawa)',
-          number: '539/D4/DV.01.05/2024',
-          focus: 'Design and prototyping of an IoT-based automated sensor and irrigation system for smart agriculture.',
-          url: 'https://drive.google.com/file/d/1aK85jwlUQITlDDuzxEfCcHerjHaOHAun/view?usp=drive_link',
-          accent: 'teal'
-        }
-      ],
-
+      certifications: [],
       pubHeading: 'Scientific Publications & Intellectual Property',
-      publications: [
-        {
-          kind: 'writing',
-          badge: 'Scientific Writing',
-          title: 'Scientific Publication',
-          subtitle: '',
-          desc: 'Research documentation and scientific writing for the Capstone Project: IoT-Based Smart Bolt Sorting System. Covers automated component sorting integrating proximity sensors, an ESP32 microcontroller, an OLED display, and real-time web monitoring for bolt counting and measurement in manufacturing.',
-          institution: 'Politeknik Negeri Batam',
-          category: 'Capstone / Final Year Project',
-          year: '2025',
-          hkiTitle: '',
-          appNum: '',
-          filingDate: '',
-          holder: '',
-          status: '',
-          link: ''
-        },
-        {
-          kind: 'hki',
-          badge: 'Intellectual Property',
-          title: 'Intellectual Property Rights (HKI)',
-          subtitle: 'Utility Model / Simple Patent (Paten Sederhana)',
-          desc: '',
-          institution: '',
-          category: '',
-          year: '',
-          hkiTitle: 'IoT-Based Smart Bolt Sorting System (Sistem Penyortiran Baut Pintar Berbasis IoT)',
-          appNum: 'S00202510501',
-          filingDate: '17 October 2025',
-          holder: 'Politeknik Negeri Batam',
-          status: 'Simple Patent Application',
-          link: 'https://pdki-indonesia.dgip.go.id/detail/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
-        }
-      ],
-
+      publications: [],
       contactHeading: "Let's Connect",
-      contactText: 'Ready to contribute technical expertise in automation, maintenance, and safety compliance to improve operational reliability in industrial and mining operations. Let’s discuss potential opportunities.',
-      contacts: [
-        {
-          type: 'email',
-          label: 'muhammadwahyuramadhan95@gmail.com',
-          value: 'mailto:muhammadwahyuramadhan95@gmail.com'
-        },
-        {
-          type: 'linkedin',
-          label: 'LinkedIn Profile',
-          value: 'https://linkedin.com/in/muhammadwahyuramadhan'
-        },
-        {
-          type: 'phone',
-          label: '+62 819-5870-1441',
-          value: 'tel:+6281958701441'
-        }
-      ],
-
-      accounts: structuredClone(DEFAULT_ACCOUNTS)
+      contactText: '',
+      contacts: []
     };
+
+    let portfolioData = structuredClone(EMPTY_PORTFOLIO_STRUCTURE);
+    let draft = structuredClone(EMPTY_PORTFOLIO_STRUCTURE);
+
+    /* ==========================================================================
+       KOMUNIKASI KE GOOGLE APPS SCRIPT
+       ========================================================================== */
+    function hasGoogleScriptRuntime() {
+      return typeof window !== 'undefined'
+        && typeof window.google !== 'undefined'
+        && window.google.script
+        && window.google.script.run;
+    }
+
+    function callAppsScript(action, payload = {}) {
+      if (hasGoogleScriptRuntime()) {
+        return new Promise((resolve, reject) => {
+          const runner = window.google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler(reject);
+
+          if (action === 'login') runner.apiLogin(payload.username, payload.password);
+          else if (action === 'getPortfolio') runner.apiGetPortfolio();
+          else if (action === 'savePortfolio') runner.apiSavePortfolio(payload.data, payload.authToken);
+          else if (action === 'changePin') runner.apiChangePin(payload.username, payload.oldPin, payload.newPin, payload.authToken);
+          else if (action === 'uploadFile') runner.apiUploadFile(payload);
+          else reject(new Error('Unknown action'));
+        });
+      }
+
+      if (action === 'getPortfolio') {
+        return fetch(`${APPS_SCRIPT_URL}?action=getPortfolio&_t=${Date.now()}`, {
+          method: 'GET',
+          redirect: 'follow',
+          cache: 'no-store'
+        }).then((r) => r.json());
+      }
+
+      return fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, ...payload })
+      }).then((r) => r.json());
+    }
 
     function extractGoogleDriveId(rawUrl) {
       const url = String(rawUrl ?? '').trim();
@@ -1255,10 +1038,7 @@
       const url = String(rawUrl ?? '').trim();
       if (!url) return '';
       const driveId = extractGoogleDriveId(url);
-      if (driveId) {
-        return `https://lh3.googleusercontent.com/d/${driveId}`;
-      }
-      return url;
+      return driveId ? `https://lh3.googleusercontent.com/d/${driveId}` : url;
     }
 
     function buildDocumentEmbedInfo(rawUrl) {
@@ -1273,58 +1053,13 @@
           externalUrl: url
         };
       }
-      const isDirectImage = /\.(png|jpe?g|webp|gif)(\?.*)?$/i.test(url) || url.startsWith('data:image/');
+      const isDirectImage = /\.(png|jpe?g|webp|gif)(\?.*)?$/i.test(url);
       return {
         type: isDirectImage ? 'image' : 'iframe',
         imageSrc: url,
         previewSrc: url,
         externalUrl: url
       };
-    }
-
-    function hasGoogleScriptRuntime() {
-      return typeof window !== 'undefined'
-        && typeof window.google !== 'undefined'
-        && window.google.script
-        && window.google.script.run;
-    }
-
-    function callAppsScript(action, payload = {}) {
-      if (hasGoogleScriptRuntime()) {
-        return new Promise((resolve, reject) => {
-          const runner = window.google.script.run
-            .withSuccessHandler(resolve)
-            .withFailureHandler(reject);
-
-          if (action === 'login') {
-            runner.apiLogin(payload.username, payload.password);
-          } else if (action === 'getPortfolio') {
-            runner.apiGetPortfolio();
-          } else if (action === 'savePortfolio') {
-            runner.apiSavePortfolio(payload.data);
-          } else if (action === 'uploadImage') {
-            runner.apiUploadImage(payload);
-          } else {
-            reject(new Error('Unknown action'));
-          }
-        });
-      }
-
-      if (action === 'getPortfolio') {
-        return fetch(`${APPS_SCRIPT_URL}?action=getPortfolio`, {
-          method: 'GET',
-          redirect: 'follow'
-        }).then((r) => r.json());
-      }
-
-      return fetch(APPS_SCRIPT_URL, {
-        method: 'POST',
-        redirect: 'follow',
-        headers: {
-          'Content-Type': 'text/plain;charset=utf-8'
-        },
-        body: JSON.stringify({ action, ...payload })
-      }).then((r) => r.json());
     }
 
     function escapeHtml(str) {
@@ -1335,253 +1070,52 @@
         .replace(/"/g, '&quot;');
     }
 
-    function normalizeAccounts(rawAccounts) {
-      const sourceList = Array.isArray(rawAccounts) && rawAccounts.length
-        ? rawAccounts
-        : DEFAULT_ACCOUNTS;
-
-      const normalized = sourceList
-        .map((acc) => {
-          if (!acc || typeof acc !== 'object') return null;
-          const username = String(
-            acc.username ?? acc.Username ?? acc.user ?? ''
-          ).trim();
-          const rawSecret = String(
-            acc.password ??
-            acc['Password (Plain / Hash)'] ??
-            acc.passwordPlainHash ??
-            acc.passwordHash ??
-            acc.hash ??
-            ''
-          ).trim();
-          const rawStatus = String(
-            acc.status ?? acc['Status Akun'] ?? acc.accountStatus ?? ''
-          ).trim();
-
-          if (!username || !rawSecret) return null;
-
-          const isSha256Hex = /^[a-f0-9]{64}$/i.test(rawSecret);
-
-          return {
-            username,
-            password: isSha256Hex ? '' : rawSecret,
-            passwordHash: isSha256Hex ? rawSecret.toLowerCase() : String(acc.passwordHash || '').trim().toLowerCase(),
-            status: rawStatus || 'Aktif'
-          };
-        })
-        .filter(Boolean);
-
-      return normalized.length ? normalized : structuredClone(DEFAULT_ACCOUNTS);
-    }
-
-    function isAccountActive(statusVal) {
-      const normalized = String(statusVal ?? '').trim().toLowerCase().replace(/[\s_-]+/g, '');
-      return ['aktif', 'active', 'enabled', 'enable', '1', 'true', 'ya', 'yes'].includes(normalized);
-    }
-
-    function isValidEightCharAlphanumeric(str) {
-      return PASSWORD_8_ALNUM_REGEX.test(String(str ?? ''));
-    }
-
-    async function sha256Hex(plainText) {
-      if (window.crypto && window.crypto.subtle) {
-        const enc = new TextEncoder();
-        const buf = await window.crypto.subtle.digest('SHA-256', enc.encode(plainText));
-        return Array.from(new Uint8Array(buf))
-          .map((b) => b.toString(16).padStart(2, '0'))
-          .join('');
-      }
-      let h1 = 0x811c9dc5;
-      for (let i = 0; i < plainText.length; i++) {
-        h1 ^= plainText.charCodeAt(i);
-        h1 = Math.imul(h1, 0x01000193);
-      }
-      return (h1 >>> 0).toString(16);
-    }
-
-    async function verifyRegisteredAccountLocal(inputUsername, inputPassword, accountsList) {
-      const uClean = String(inputUsername ?? '').trim().toLowerCase();
-      if (!uClean || !isValidEightCharAlphanumeric(inputPassword)) {
-        return false;
-      }
-
-      const accounts = normalizeAccounts(accountsList);
-      const digest = await sha256Hex(inputPassword);
-
-      return accounts.some((acc) => {
-        if (acc.username.toLowerCase() !== uClean) return false;
-        if (!isAccountActive(acc.status)) return false;
-
-        if (acc.password) {
-          return isValidEightCharAlphanumeric(acc.password) && inputPassword === acc.password;
-        }
-
-        const candidateHash = acc.passwordHash || '';
-        return candidateHash.length === 64 && digest === candidateHash;
-      });
-    }
-
-    function normalizeProjects(projects) {
-      if (!Array.isArray(projects)) return structuredClone(DEFAULT_DATA.projects);
-      return projects.map((proj, idx) => {
-        const fallback = DEFAULT_DATA.projects[idx] || DEFAULT_DATA.projects[0];
-        const cleanCover = normalizeImageUrl(proj.img);
-        const evidenceList = Array.isArray(proj.evidence) && proj.evidence.length
-          ? proj.evidence.map((ev, evIdx) => {
-              const rawEvUrl = typeof ev === 'string' ? ev : (ev.url || cleanCover || fallback.img);
-              return {
-                url: normalizeImageUrl(rawEvUrl),
-                caption: typeof ev === 'string' ? `Dokumentasi #${evIdx + 1}` : (ev.caption || '')
-              };
-            }).filter((ev) => ev.url)
-          : (cleanCover ? [{ url: cleanCover, caption: 'Dokumentasi Proyek' }] : []);
-
-        return {
-          id: proj.id || idx + 1,
-          title: proj.title ?? 'Untitled Project',
-          img: cleanCover || evidenceList[0]?.url || 'https://images.pexels.com/photos/16647824/pexels-photo-16647824.jpeg?auto=compress&cs=tinysrgb&w=800',
-          desc: proj.desc ?? '',
-          evidence: evidenceList
-        };
-      });
-    }
-
-    function sanitizeLoadedData(p) {
-      const skills = Array.isArray(p.skills) ? p.skills : [
-        { icon: '⚡', title: p.skill1Title || 'Control & Automation', desc: p.skill1Desc || '' },
-        { icon: '🔧', title: p.skill2Title || 'Electrical & Mechanical', desc: p.skill2Desc || '' },
-        { icon: '💻', title: p.skill3Title || 'Software & Engineering Tools', desc: p.skill3Desc || '' },
-        { icon: '📋', title: p.skill4Title || 'Maintenance, Safety & PM', desc: p.skill4Desc || '' }
-      ].filter((s) => s.title || s.desc);
-
-      const rawExperiences = Array.isArray(p.experiences) ? p.experiences : [
-        {
-          period: p.expPeriod || 'Jan 2026 – Jun 2026',
-          title: p.expTitle || 'PT Epson Batam — Facility & Safety Management',
-          role: p.expRole || '',
-          img: p.expImg || 'https://images.pexels.com/photos/37913513/pexels-photo-37913513.jpeg',
-          bullets: [p.expBullet1, p.expBullet2, p.expBullet3].filter(Boolean)
-        }
-      ];
-
-      const experiences = rawExperiences.map((exp) => ({
-        ...exp,
-        img: normalizeImageUrl(exp.img)
-      }));
-
-      const organizations = Array.isArray(p.organizations) ? p.organizations : [
-        {
-          period: p.orgPeriod || '',
-          title: p.orgTitle || '',
-          role: p.orgRole || '',
-          desc: p.orgDesc || ''
-        }
-      ].filter((o) => o.title || o.desc);
-
-      const achievements = Array.isArray(p.achievements) ? p.achievements : [
-        { icon: '🏆', title: p.achieve1Title || '', desc: p.achieve1Desc || '' },
-        { icon: '🎓', title: p.achieve2Title || '', desc: p.achieve2Desc || '' }
-      ].filter((a) => a.title || a.desc);
-
-      const educations = Array.isArray(p.educations) ? p.educations : [
-        { period: p.edu1Period || '', title: p.edu1Title || '', desc: p.edu1Desc || '' },
-        { period: p.edu2Period || '', title: p.edu2Title || '', desc: p.edu2Desc || '' }
-      ].filter((e) => e.title || e.desc);
-
-      const publications = Array.isArray(p.publications) ? p.publications : [
-        {
-          kind: 'writing',
-          badge: 'Scientific Writing',
-          title: p.pub1Title || 'Scientific Publication',
-          subtitle: '',
-          desc: p.pub1Desc || '',
-          institution: p.pub1Inst || '',
-          category: p.pub1Cat || '',
-          year: p.pub1Year || '',
-          hkiTitle: '',
-          appNum: '',
-          filingDate: '',
-          holder: '',
-          status: '',
-          link: ''
-        },
-        {
-          kind: 'hki',
-          badge: 'Intellectual Property',
-          title: 'Intellectual Property Rights (HKI)',
-          subtitle: 'Utility Model / Simple Patent (Paten Sederhana)',
-          desc: '',
-          institution: '',
-          category: '',
-          year: '',
-          hkiTitle: p.pub2HkiTitle || '',
-          appNum: p.pub2AppNum || '',
-          filingDate: p.pub2Date || '',
-          holder: p.pub2Holder || '',
-          status: p.pub2Status || '',
-          link: p.pub2Link || ''
-        }
-      ];
-
-      const contacts = Array.isArray(p.contacts) ? p.contacts : [
-        ...(p.contactEmail ? [{ type: 'email', label: p.contactEmail, value: `mailto:${p.contactEmail}` }] : []),
-        ...(p.contactLinkedin ? [{ type: 'linkedin', label: 'LinkedIn Profile', value: p.contactLinkedin }] : []),
-        ...(p.contactPhone ? [{ type: 'phone', label: p.contactPhone, value: `tel:${String(p.contactPhone).replace(/[^+\d]/g, '')}` }] : [])
-      ];
-
-      return {
-        ...structuredClone(DEFAULT_DATA),
+    function sanitizeLoadedData(raw) {
+      const p = raw && typeof raw === 'object' ? raw : {};
+      const clean = {
+        ...structuredClone(EMPTY_PORTFOLIO_STRUCTURE),
         ...p,
-        aboutImg: normalizeImageUrl(p.aboutImg || DEFAULT_DATA.aboutImg),
-        skills,
-        experiences,
-        projects: normalizeProjects(p.projects),
-        organizations,
-        achievements,
-        educations,
-        certifications: Array.isArray(p.certifications) ? p.certifications : structuredClone(DEFAULT_DATA.certifications),
-        publications,
-        contacts,
-        accounts: normalizeAccounts(p.accounts)
+        brandLabel: p.brandLabel || 'PORTFOLIO',
+        logoUrl: normalizeImageUrl(p.logoUrl || ''),
+        aboutImg: normalizeImageUrl(p.aboutImg || EMPTY_PORTFOLIO_STRUCTURE.aboutImg),
+        skills: Array.isArray(p.skills) ? p.skills : [],
+        experiences: Array.isArray(p.experiences) ? p.experiences.map((e) => ({ ...e, img: normalizeImageUrl(e.img) })) : [],
+        projects: Array.isArray(p.projects) ? p.projects.map((proj, idx) => {
+          const cover = normalizeImageUrl(proj.img);
+          const evList = Array.isArray(proj.evidence) ? proj.evidence.map((ev, evIdx) => ({
+            url: normalizeImageUrl(typeof ev === 'string' ? ev : ev.url),
+            caption: typeof ev === 'string' ? `Dokumentasi #${evIdx + 1}` : (ev.caption || '')
+          })).filter((ev) => ev.url) : [];
+          return {
+            id: proj.id || idx + 1,
+            title: proj.title || '',
+            img: cover || evList[0]?.url || '',
+            desc: proj.desc || '',
+            evidence: evList
+          };
+        }) : [],
+        organizations: Array.isArray(p.organizations) ? p.organizations : [],
+        achievements: Array.isArray(p.achievements) ? p.achievements : [],
+        educations: Array.isArray(p.educations) ? p.educations : [],
+        certifications: Array.isArray(p.certifications) ? p.certifications : [],
+        publications: Array.isArray(p.publications) ? p.publications : [],
+        contacts: Array.isArray(p.contacts) ? p.contacts : []
       };
+      delete clean.accounts;
+      return clean;
     }
 
-    function migrateAndLoadData() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY)
-          || localStorage.getItem('mwr_portfolio_admin_v3')
-          || localStorage.getItem('mwr_portfolio_admin_v2')
-          || localStorage.getItem('mwr_portfolio_admin_v1');
-        if (!raw) return structuredClone(DEFAULT_DATA);
-        return sanitizeLoadedData(JSON.parse(raw));
-      } catch (_) {
-        return structuredClone(DEFAULT_DATA);
-      }
-    }
-
-    let portfolioData = migrateAndLoadData();
-
-    let draft = {
-      skills: [],
-      experiences: [],
-      projects: [],
-      organizations: [],
-      achievements: [],
-      educations: [],
-      certifications: [],
-      publications: [],
-      contacts: [],
-      accounts: []
-    };
-
+    /* ==========================================================================
+       RENDER BERANDA WEBSITE
+       ========================================================================== */
     function setText(id, value) {
       const el = document.getElementById(id);
-      if (el) el.textContent = value;
+      if (el) el.textContent = value ?? '';
     }
 
     function setAttr(id, attr, value) {
       const el = document.getElementById(id);
-      if (el) el.setAttribute(attr, value);
+      if (el) el.setAttribute(attr, value ?? '');
     }
 
     function contactIconName(type) {
@@ -1609,18 +1143,16 @@
 
       const contactGrid = document.getElementById('contact-links-grid');
       if (contactGrid) {
-        contactGrid.innerHTML = contacts.length
-          ? contacts.map((c) => {
-              const isExternal = c.type === 'linkedin' || c.type === 'web' || String(c.value).startsWith('http');
-              const targetAttr = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
-              return `
-                <a href="${escapeHtml(c.value)}"${targetAttr} class="flex items-center gap-2 px-5 py-3 bg-[#1e293b] border border-slate-700/70 rounded-lg hover:border-teal-400 transition text-sm text-slate-200">
-                  <i data-lucide="${contactIconName(c.type)}" class="w-4 h-4 text-teal-400"></i>
-                  <span>${escapeHtml(c.label || c.value)}</span>
-                </a>
-              `;
-            }).join('')
-          : '<p class="text-sm text-slate-500">Belum ada kontak ditambahkan.</p>';
+        contactGrid.innerHTML = contacts.map((c) => {
+          const isExternal = c.type === 'linkedin' || c.type === 'web' || String(c.value).startsWith('http');
+          const targetAttr = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+          return `
+            <a href="${escapeHtml(c.value)}"${targetAttr} class="flex items-center gap-2 px-5 py-3 bg-[#1e293b] border border-slate-700/70 rounded-lg hover:border-teal-400 transition text-sm text-slate-200">
+              <i data-lucide="${contactIconName(c.type)}" class="w-4 h-4 text-teal-400"></i>
+              <span>${escapeHtml(c.label || c.value)}</span>
+            </a>
+          `;
+        }).join('');
       }
     }
 
@@ -1871,17 +1403,32 @@
     }
 
     function applyPortfolioData(data) {
-      setText('hero-name-display', data.heroName);
-      setText('hero-title-display', data.heroTitle);
-      setText('hero-location-display', data.heroLocation);
+      const heroNameEl = document.getElementById('hero-name-display');
+      if (heroNameEl) heroNameEl.classList.remove('skeleton-pulse');
+
+      setText('navbar-brand-label', data.brandLabel || 'PORTFOLIO');
+      const logoImg = document.getElementById('navbar-logo-img');
+      const cleanLogo = normalizeImageUrl(data.logoUrl);
+      if (logoImg && cleanLogo) {
+        logoImg.src = cleanLogo;
+      }
+      updateManifestLogo(cleanLogo);
+
+      setText('hero-name-display', data.heroName || 'Portfolio');
+      setText('hero-title-display', data.heroTitle || '');
+      setText('hero-location-display', data.heroLocation || '');
+      if (data.heroName) {
+        document.title = `${data.heroName} — Portfolio`;
+        setText('footer-copy-display', `© 2026 ${data.heroName}. All rights reserved.`);
+      }
 
       setText('about-heading-display', data.aboutHeading);
       setText('about-text-display', data.aboutText);
       setAttr('about-img-display', 'src', normalizeImageUrl(data.aboutImg));
-      setText('stat-gpa-display', data.statGpa);
-      setText('stat-projects-display', data.statProjects);
-      setText('stat-awards-display', data.statAwards);
-      setText('stat-intern-display', data.statIntern);
+      setText('stat-gpa-display', data.statGpa || '—');
+      setText('stat-projects-display', data.statProjects || '—');
+      setText('stat-awards-display', data.statAwards || '—');
+      setText('stat-intern-display', data.statIntern || '—');
 
       setText('skills-heading-display', data.skillsHeading);
       renderSkills(data.skills);
@@ -1914,95 +1461,29 @@
       lucide.createIcons();
     }
 
-    applyPortfolioData(portfolioData);
-
-    // Certificate Document Viewer Interactions
-    const certViewerModal = document.getElementById('cert-viewer-modal');
-    const certViewerBody = document.getElementById('cert-viewer-body');
-    const certViewerClose = document.getElementById('cert-viewer-close');
-
-    function openCertViewerModal(cert) {
-      if (!cert || !cert.url) return;
-      const info = buildDocumentEmbedInfo(cert.url);
-      setText('cert-viewer-title', cert.title || 'Dokumen Sertifikat');
-      setText('cert-viewer-number', cert.number ? `No. Sertifikat: ${cert.number}` : '');
-      setAttr('cert-viewer-external', 'href', info.externalUrl);
-
-      if (info.type === 'drive') {
-        certViewerBody.innerHTML = `
-          <div class="space-y-3">
-            <img src="${escapeHtml(info.imageSrc)}" alt="${escapeHtml(cert.title)}" class="w-full max-h-[68vh] object-contain rounded-xl bg-slate-950" onerror="this.classList.add('hidden'); document.getElementById('cert-drive-iframe').classList.remove('hidden');">
-            <iframe id="cert-drive-iframe" src="${escapeHtml(info.previewSrc)}" title="${escapeHtml(cert.title)}" class="hidden w-full h-[68vh] rounded-xl border border-slate-800 bg-slate-950"></iframe>
-          </div>
-        `;
-      } else if (info.type === 'image') {
-        certViewerBody.innerHTML = `
-          <img src="${escapeHtml(info.imageSrc)}" alt="${escapeHtml(cert.title)}" class="w-full max-h-[68vh] object-contain rounded-xl bg-slate-950">
-        `;
-      } else {
-        certViewerBody.innerHTML = `
-          <iframe src="${escapeHtml(info.previewSrc)}" title="${escapeHtml(cert.title)}" class="w-full h-[68vh] rounded-xl border border-slate-800 bg-slate-950"></iframe>
-        `;
-      }
-
-      certViewerModal.classList.remove('hidden');
-      certViewerModal.classList.add('flex');
-      certViewerClose.focus();
-      lucide.createIcons();
-    }
-
-    function closeCertViewerModal() {
-      certViewerModal.classList.add('hidden');
-      certViewerModal.classList.remove('flex');
-      certViewerBody.innerHTML = '';
-    }
-
-    document.getElementById('certifications-grid').addEventListener('click', (e) => {
-      const inlineBtn = e.target.closest('[data-inline-cert-idx]');
-      if (inlineBtn) {
-        const idx = Number(inlineBtn.dataset.inlineCertIdx);
-        const box = document.getElementById(`inline-cert-doc-${idx}`);
-        if (box) box.classList.toggle('hidden');
-        return;
-      }
-
-      const hideBtn = e.target.closest('[data-hide-cert-idx]');
-      if (hideBtn) {
-        const idx = Number(hideBtn.dataset.hideCertIdx);
-        const box = document.getElementById(`inline-cert-doc-${idx}`);
-        if (box) box.classList.add('hidden');
-        return;
-      }
-
-      const modalBtn = e.target.closest('[data-modal-cert-idx]');
-      if (modalBtn) {
-        const idx = Number(modalBtn.dataset.modalCertIdx);
-        const cert = portfolioData.certifications[idx];
-        if (cert) openCertViewerModal(cert);
-      }
-    });
-
-    certViewerClose.addEventListener('click', closeCertViewerModal);
-    certViewerModal.addEventListener('click', (e) => {
-      if (e.target === certViewerModal) closeCertViewerModal();
-    });
-
     async function syncLatestFromSheets() {
+      const t0 = performance.now();
       try {
         const res = await callAppsScript('getPortfolio');
+        const elapsed = Math.round(performance.now() - t0);
         if (res && res.ok && res.data) {
           portfolioData = sanitizeLoadedData(res.data);
-          try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolioData));
-          } catch (_) {}
           applyPortfolioData(portfolioData);
+          setText('cloud-sync-text', `Cloud Synced (${elapsed} ms)`);
+        } else {
+          setText('cloud-sync-text', 'Cloud Ready');
         }
-      } catch (_) {}
+      } catch (_) {
+        setText('cloud-sync-text', 'Offline / Periksa URL Script');
+      }
     }
 
     syncLatestFromSheets();
 
-    function compressImageFile(file, maxWidth = 1280, quality = 0.82) {
+    /* ==========================================================================
+       KOMPRESI GAMBAR OTOMATIS & UNGGAH FILE KE FOLDER GOOGLE DRIVE
+       ========================================================================== */
+    function compressImageFile(file, maxWidth = 1280, quality = 0.8) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onerror = () => reject(new Error('Gagal membaca file gambar'));
@@ -2024,49 +1505,136 @@
       });
     }
 
-    async function uploadSingleFileToGoogleDrive(file, prefixSlug = 'portfolio') {
-      const dataUrl = await compressImageFile(file, 1280, 0.82);
-      const base64Only = dataUrl.split(',')[1];
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Gagal membaca dokumen'));
+        reader.onload = (ev) => resolve(String(ev.target.result).split(',')[1]);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadAssetToGoogleDrive(file, prefixSlug = 'portfolio', maxWidth = 1280) {
       const safeSlug = String(prefixSlug || 'portfolio')
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-|-$/g, '')
         .slice(0, 32) || 'portfolio';
 
-      const res = await callAppsScript('uploadImage', {
+      const isImage = file.type && file.type.startsWith('image/');
+      let base64Only = '';
+      let mimeType = file.type || 'application/octet-stream';
+      let ext = (file.name.split('.').pop() || 'bin').toLowerCase();
+
+      if (isImage) {
+        const compressedDataUrl = await compressImageFile(file, maxWidth, 0.8);
+        base64Only = compressedDataUrl.split(',')[1];
+        mimeType = 'image/jpeg';
+        ext = 'jpg';
+      } else {
+        base64Only = await readFileAsBase64(file);
+      }
+
+      const res = await callAppsScript('uploadFile', {
+        authToken: adminAuthToken,
         base64: base64Only,
-        mimeType: 'image/jpeg',
-        fileName: `${safeSlug}-${Date.now()}.jpg`
+        mimeType: mimeType,
+        fileName: `${safeSlug}-${Date.now()}.${ext}`
       });
 
       if (!res || !res.ok || !res.url) {
-        throw new Error(res?.message || 'Gagal menyimpan file ke Google Drive.');
+        throw new Error(res?.message || 'Gagal mengunggah file ke folder Google Drive.');
       }
       return res.url;
     }
+
+    /* ==========================================================================
+       CERTIFICATE VIEWER & MOBILE NAVIGATION
+       ========================================================================== */
+    const certViewerModal = document.getElementById('cert-viewer-modal');
+    const certViewerBody = document.getElementById('cert-viewer-body');
+    const certViewerClose = document.getElementById('cert-viewer-close');
+
+    function openCertViewerModal(cert) {
+      if (!cert || !cert.url) return;
+      const info = buildDocumentEmbedInfo(cert.url);
+      setText('cert-viewer-title', cert.title || 'Dokumen Sertifikat');
+      setText('cert-viewer-number', cert.number ? `No. Sertifikat: ${cert.number}` : '');
+      setAttr('cert-viewer-external', 'href', info.externalUrl);
+
+      if (info.type === 'drive') {
+        certViewerBody.innerHTML = `
+          <div class="space-y-3">
+            <img src="${escapeHtml(info.imageSrc)}" alt="${escapeHtml(cert.title)}" class="w-full max-h-[68vh] object-contain rounded-xl bg-slate-950" onerror="this.classList.add('hidden'); document.getElementById('cert-drive-iframe').classList.remove('hidden');">
+            <iframe id="cert-drive-iframe" src="${escapeHtml(info.previewSrc)}" title="${escapeHtml(cert.title)}" class="hidden w-full h-[68vh] rounded-xl border border-slate-800 bg-slate-950"></iframe>
+          </div>
+        `;
+      } else if (info.type === 'image') {
+        certViewerBody.innerHTML = `<img src="${escapeHtml(info.imageSrc)}" alt="${escapeHtml(cert.title)}" class="w-full max-h-[68vh] object-contain rounded-xl bg-slate-950">`;
+      } else {
+        certViewerBody.innerHTML = `<iframe src="${escapeHtml(info.previewSrc)}" title="${escapeHtml(cert.title)}" class="w-full h-[68vh] rounded-xl border border-slate-800 bg-slate-950"></iframe>`;
+      }
+
+      certViewerModal.classList.remove('hidden');
+      certViewerModal.classList.add('flex');
+      certViewerClose.focus();
+      lucide.createIcons();
+    }
+
+    function closeCertViewerModal() {
+      certViewerModal.classList.add('hidden');
+      certViewerModal.classList.remove('flex');
+      certViewerBody.innerHTML = '';
+    }
+
+    document.getElementById('certifications-grid').addEventListener('click', (e) => {
+      const inlineBtn = e.target.closest('[data-inline-cert-idx]');
+      if (inlineBtn) {
+        const box = document.getElementById(`inline-cert-doc-${inlineBtn.dataset.inlineCertIdx}`);
+        if (box) box.classList.toggle('hidden');
+        return;
+      }
+      const hideBtn = e.target.closest('[data-hide-cert-idx]');
+      if (hideBtn) {
+        const box = document.getElementById(`inline-cert-doc-${hideBtn.dataset.hideCertIdx}`);
+        if (box) box.classList.add('hidden');
+        return;
+      }
+      const modalBtn = e.target.closest('[data-modal-cert-idx]');
+      if (modalBtn) {
+        const cert = portfolioData.certifications[Number(modalBtn.dataset.modalCertIdx)];
+        if (cert) openCertViewerModal(cert);
+      }
+    });
+
+    certViewerClose.addEventListener('click', closeCertViewerModal);
+    certViewerModal.addEventListener('click', (e) => { if (e.target === certViewerModal) closeCertViewerModal(); });
 
     const menuToggle = document.getElementById('mobile-menu-toggle');
     const mobileMenu = document.getElementById('mobile-menu');
     const iconOpen = document.getElementById('menu-icon-open');
     const iconClose = document.getElementById('menu-icon-close');
 
-    function setMobileMenu(open) {
+    menuToggle.addEventListener('click', () => {
+      const open = menuToggle.getAttribute('aria-expanded') !== 'true';
       mobileMenu.classList.toggle('hidden', !open);
       menuToggle.setAttribute('aria-expanded', String(open));
       iconOpen.classList.toggle('hidden', open);
       iconClose.classList.toggle('hidden', !open);
-    }
-
-    menuToggle.addEventListener('click', () => {
-      const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
-      setMobileMenu(!isExpanded);
     });
 
     document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-      link.addEventListener('click', () => setMobileMenu(false));
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
     });
 
-    // Login Admin & 3x Failed Attempt -> 10-Minute Lockout Countdown Logic
+    /* ==========================================================================
+       LOGIN ADMIN & LOCKOUT 5 MENIT
+       ========================================================================== */
     const loginModal = document.getElementById('login-modal');
     const loginForm = document.getElementById('login-form');
     const loginUsername = document.getElementById('login-username');
@@ -2086,37 +1654,13 @@
     const adminLogoutBtn = document.getElementById('admin-logout-btn');
     const adminCloseBtn = document.getElementById('admin-close-btn');
     const adminCancelBtn = document.getElementById('admin-cancel-btn');
-    const adminResetBtn = document.getElementById('admin-reset-btn');
     const adminExportBtn = document.getElementById('admin-export-btn');
     const adminImportInput = document.getElementById('admin-import-input');
     const adminStatusBadge = document.getElementById('admin-status-badge');
     const adminSaveBtn = document.getElementById('admin-save-btn');
 
-    function getFailedAttempts() {
-      try {
-        return Math.max(0, Number(localStorage.getItem(FAILED_ATTEMPTS_KEY) || 0));
-      } catch (_) {
-        return 0;
-      }
-    }
-
-    function setFailedAttempts(count) {
-      try {
-        if (count <= 0) {
-          localStorage.removeItem(FAILED_ATTEMPTS_KEY);
-        } else {
-          localStorage.setItem(FAILED_ATTEMPTS_KEY, String(count));
-        }
-      } catch (_) {}
-    }
-
     function getLockoutRemainingMs() {
-      try {
-        const until = Number(localStorage.getItem(LOCKOUT_KEY) || 0);
-        return Math.max(0, until - Date.now());
-      } catch (_) {
-        return 0;
-      }
+      return Math.max(0, lockoutUntilMs - Date.now());
     }
 
     function formatCountdown(ms) {
@@ -2130,7 +1674,7 @@
       loginUsername.disabled = disabled;
       loginPassword.disabled = disabled;
       loginSubmitBtn.disabled = disabled;
-      loginSubmitLabel.textContent = disabled ? 'Terkunci (10 Menit)' : 'Masuk';
+      loginSubmitLabel.textContent = disabled ? 'Terkunci (5 Menit)' : 'Masuk';
     }
 
     function stopLockoutCountdown() {
@@ -2154,14 +1698,12 @@
             const left = getLockoutRemainingMs();
             if (left <= 0) {
               stopLockoutCountdown();
-              try { localStorage.removeItem(LOCKOUT_KEY); } catch (_) {}
-              setFailedAttempts(0);
+              lockoutUntilMs = 0;
+              failedAttemptsCount = 0;
               loginLockoutBox.classList.add('hidden');
               loginReadyBanner.classList.remove('hidden');
               setLoginInputsDisabled(false);
-              if (!loginModal.classList.contains('hidden')) {
-                loginUsername.focus();
-              }
+              if (!loginModal.classList.contains('hidden')) loginUsername.focus();
             } else {
               loginCountdownTimer.textContent = formatCountdown(left);
             }
@@ -2169,17 +1711,13 @@
         }
       } else {
         stopLockoutCountdown();
-        try { localStorage.removeItem(LOCKOUT_KEY); } catch (_) {}
         loginLockoutBox.classList.add('hidden');
         setLoginInputsDisabled(false);
       }
     }
 
-    function triggerTenMinuteLockout(durationMs = LOCKOUT_DURATION_MS) {
-      const until = Date.now() + durationMs;
-      try {
-        localStorage.setItem(LOCKOUT_KEY, String(until));
-      } catch (_) {}
+    function triggerFiveMinuteLockout(durationMs = LOCKOUT_DURATION_MS) {
+      lockoutUntilMs = Date.now() + durationMs;
       loginUsername.value = '';
       loginPassword.value = '';
       syncLoginLockoutUI();
@@ -2187,22 +1725,13 @@
 
     function openLoginModal() {
       loginReadyBanner.classList.add('hidden');
-      const failed = getFailedAttempts();
-      if (failed > 0 && getLockoutRemainingMs() === 0) {
-        const sisa = Math.max(1, MAX_FAILED_ATTEMPTS - failed);
-        loginAttemptMsg.textContent = `Username atau password tidak sesuai/tidak aktif. Sisa ${sisa}x percobaan lagi sebelum dikunci 10 menit.`;
-        loginAttemptMsg.classList.remove('hidden');
-      } else {
-        loginAttemptMsg.classList.add('hidden');
-      }
+      loginAttemptMsg.classList.add('hidden');
       loginUsername.value = '';
       loginPassword.value = '';
       loginModal.classList.remove('hidden');
       loginModal.classList.add('flex');
       syncLoginLockoutUI();
-      if (getLockoutRemainingMs() === 0) {
-        loginUsername.focus();
-      }
+      if (getLockoutRemainingMs() === 0) loginUsername.focus();
     }
 
     function closeLoginModal() {
@@ -2223,40 +1752,19 @@
     }
 
     function logoutAdmin() {
-      isAdminAuthenticated = false;
+      adminAuthToken = '';
+      adminUsername = '';
       loginUsername.value = '';
       loginPassword.value = '';
       closeAdminModal();
     }
 
     async function handleAdminEntryTrigger() {
-      if (isAdminAuthenticated) {
+      if (adminAuthToken) {
         await syncLatestFromSheets();
         openAdminModal();
       } else {
         openLoginModal();
-      }
-    }
-
-    function recordFailedLoginAttempt(customMessage, explicitRemainingAttempts) {
-      const nextFailed = getFailedAttempts() + 1;
-      setFailedAttempts(nextFailed);
-      loginReadyBanner.classList.add('hidden');
-      loginSubmitBtn.disabled = false;
-      loginSubmitLabel.textContent = 'Masuk';
-
-      if (nextFailed >= MAX_FAILED_ATTEMPTS || explicitRemainingAttempts === 0) {
-        triggerTenMinuteLockout();
-      } else {
-        const sisa = typeof explicitRemainingAttempts === 'number'
-          ? explicitRemainingAttempts
-          : (MAX_FAILED_ATTEMPTS - nextFailed);
-        loginAttemptMsg.textContent = customMessage
-          ? (customMessage.includes('Sisa ') ? customMessage : `${customMessage} Sisa ${sisa}x percobaan lagi sebelum dikunci 10 menit.`)
-          : `Username atau password tidak sesuai. Sisa ${sisa}x percobaan lagi sebelum dikunci 10 menit.`;
-        loginAttemptMsg.classList.remove('hidden');
-        loginPassword.value = '';
-        loginPassword.focus();
       }
     }
 
@@ -2270,96 +1778,160 @@
       const u = loginUsername.value.trim();
       const p = loginPassword.value;
 
-      if (!u) {
-        recordFailedLoginAttempt('Username wajib diisi.');
-        return;
-      }
-
-      if (!isValidEightCharAlphanumeric(p)) {
-        recordFailedLoginAttempt('Password harus tepat 8 karakter huruf dan angka (A-Z, a-z, 0-9).');
-        return;
-      }
-
       loginSubmitBtn.disabled = true;
       loginSubmitLabel.textContent = 'Memverifikasi...';
 
       try {
-        const serverRes = await callAppsScript('login', { username: u, password: p });
+        const res = await callAppsScript('login', { username: u, password: p });
 
-        if (serverRes && typeof serverRes.ok === 'boolean') {
-          if (serverRes.ok) {
-            isAdminAuthenticated = true;
-            setFailedAttempts(0);
-            try { localStorage.removeItem(LOCKOUT_KEY); } catch (_) {}
-            loginAttemptMsg.classList.add('hidden');
-            await syncLatestFromSheets();
-            loginSubmitBtn.disabled = false;
-            loginSubmitLabel.textContent = 'Masuk';
-            closeLoginModal();
-            openAdminModal();
-            return;
-          }
-
-          if (serverRes.locked) {
-            const lockMs = Number(serverRes.remainingSeconds || 600) * 1000;
-            setFailedAttempts(MAX_FAILED_ATTEMPTS);
-            triggerTenMinuteLockout(lockMs);
-            return;
-          }
-
-          recordFailedLoginAttempt(
-            serverRes.message || 'Akun tidak terdaftar, berstatus Non-Aktif, atau password tidak cocok.',
-            serverRes.remainingAttempts
-          );
+        if (res && res.ok) {
+          adminAuthToken = res.authToken;
+          adminUsername = res.username || u;
+          failedAttemptsCount = 0;
+          lockoutUntilMs = 0;
+          loginAttemptMsg.classList.add('hidden');
+          loginSubmitBtn.disabled = false;
+          loginSubmitLabel.textContent = 'Masuk';
+          closeLoginModal();
+          openAdminModal();
           return;
         }
-      } catch (_) {}
 
-      await syncLatestFromSheets();
-      const isLocalVerified = await verifyRegisteredAccountLocal(u, p, portfolioData.accounts);
+        if (res && res.locked) {
+          triggerFiveMinuteLockout(Number(res.remainingSeconds || 300) * 1000);
+          return;
+        }
 
-      if (isLocalVerified) {
-        isAdminAuthenticated = true;
-        setFailedAttempts(0);
-        try { localStorage.removeItem(LOCKOUT_KEY); } catch (_) {}
-        loginAttemptMsg.classList.add('hidden');
+        failedAttemptsCount += 1;
         loginSubmitBtn.disabled = false;
         loginSubmitLabel.textContent = 'Masuk';
-        closeLoginModal();
-        openAdminModal();
-        return;
-      }
 
-      recordFailedLoginAttempt('Akun tidak terdaftar, berstatus Non-Aktif, atau password tidak cocok.');
+        if (failedAttemptsCount >= 3 || (res && res.remainingAttempts === 0)) {
+          triggerFiveMinuteLockout(LOCKOUT_DURATION_MS);
+        } else {
+          const sisa = (res && typeof res.remainingAttempts === 'number')
+            ? res.remainingAttempts
+            : (3 - failedAttemptsCount);
+          loginAttemptMsg.textContent = (res && res.message)
+            ? res.message
+            : `Login gagal. Sisa ${sisa}x percobaan lagi sebelum dikunci 5 menit.`;
+          loginAttemptMsg.classList.remove('hidden');
+          loginPassword.value = '';
+          loginPassword.focus();
+        }
+      } catch (_) {
+        loginSubmitBtn.disabled = false;
+        loginSubmitLabel.textContent = 'Masuk';
+        loginAttemptMsg.textContent = 'Gagal terhubung ke Google Spreadsheet. Periksa URL Web App Apps Script.';
+        loginAttemptMsg.classList.remove('hidden');
+      }
     });
 
     loginBackHomeBtn.addEventListener('click', closeLoginModal);
     loginCloseX.addEventListener('click', closeLoginModal);
-    loginModal.addEventListener('click', (e) => {
-      if (e.target === loginModal) closeLoginModal();
+    loginModal.addEventListener('click', (e) => { if (e.target === loginModal) closeLoginModal(); });
+
+    /* ==========================================================================
+       MODAL UBAH PIN ADMIN
+       ========================================================================== */
+    const changePinModal = document.getElementById('change-pin-modal');
+    const changePinForm = document.getElementById('change-pin-form');
+    const openChangePinBtn = document.getElementById('open-change-pin-btn');
+    const pinModalClose = document.getElementById('pin-modal-close');
+    const pinCancelBtn = document.getElementById('pin-cancel-btn');
+    const pinStatusMsg = document.getElementById('pin-status-msg');
+    const pinSubmitBtn = document.getElementById('pin-submit-btn');
+
+    function openChangePinModal() {
+      changePinForm.reset();
+      pinStatusMsg.classList.add('hidden');
+      changePinModal.classList.remove('hidden');
+      changePinModal.classList.add('flex');
+      document.getElementById('old-pin-input').focus();
+    }
+
+    function closeChangePinModal() {
+      changePinModal.classList.add('hidden');
+      changePinModal.classList.remove('flex');
+    }
+
+    openChangePinBtn.addEventListener('click', openChangePinModal);
+    pinModalClose.addEventListener('click', closeChangePinModal);
+    pinCancelBtn.addEventListener('click', closeChangePinModal);
+
+    changePinForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const oldPin = document.getElementById('old-pin-input').value.trim();
+      const newPin = document.getElementById('new-pin-input').value.trim();
+      const confirmPin = document.getElementById('confirm-pin-input').value.trim();
+
+      if (newPin !== confirmPin) {
+        pinStatusMsg.textContent = 'Konfirmasi PIN baru tidak cocok.';
+        pinStatusMsg.className = 'text-xs text-rose-400';
+        return;
+      }
+
+      pinSubmitBtn.disabled = true;
+      pinSubmitBtn.textContent = 'Menyimpan...';
+
+      try {
+        const res = await callAppsScript('changePin', {
+          username: adminUsername,
+          oldPin,
+          newPin,
+          authToken: adminAuthToken
+        });
+        if (res && res.ok) {
+          pinStatusMsg.textContent = res.message || 'PIN berhasil diperbarui.';
+          pinStatusMsg.className = 'text-xs text-emerald-400';
+          setTimeout(closeChangePinModal, 900);
+        } else {
+          pinStatusMsg.textContent = res?.message || 'Gagal mengubah PIN.';
+          pinStatusMsg.className = 'text-xs text-rose-400';
+        }
+      } catch (_) {
+        pinStatusMsg.textContent = 'Koneksi ke Google Spreadsheet gagal.';
+        pinStatusMsg.className = 'text-xs text-rose-400';
+      } finally {
+        pinSubmitBtn.disabled = false;
+        pinSubmitBtn.textContent = 'Simpan PIN';
+      }
     });
 
-    function removeBtnHtml(section, idx) {
+    /* ==========================================================================
+       TOMBOL AKSI ITEM ADMIN (EDIT & HAPUS) UNTUK SELURUH MENU
+       ========================================================================== */
+    function itemActionBtnsHtml(section, idx) {
       return `
-        <button
-          type="button"
-          data-remove-section="${section}"
-          data-remove-idx="${idx}"
-          class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-rose-500/40 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 text-xs font-semibold transition"
-        >
-          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-          <span>Hapus</span>
-        </button>
+        <div class="flex items-center gap-1.5">
+          <button
+            type="button"
+            data-edit-section="${section}"
+            data-edit-idx="${idx}"
+            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-teal-500/40 bg-teal-500/10 text-teal-300 hover:bg-teal-500/20 text-xs font-semibold transition"
+          >
+            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+            <span>Edit</span>
+          </button>
+          <button
+            type="button"
+            data-remove-section="${section}"
+            data-remove-idx="${idx}"
+            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-rose-500/40 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 text-xs font-semibold transition"
+          >
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            <span>Hapus</span>
+          </button>
+        </div>
       `;
     }
 
     function renderAdminSkills() {
-      const el = document.getElementById('admin-skills-list');
-      el.innerHTML = draft.skills.map((s, i) => `
-        <div class="p-4 rounded-xl bg-[#0f172a] border border-slate-800 space-y-3">
+      document.getElementById('admin-skills-list').innerHTML = draft.skills.map((s, i) => `
+        <div id="card-skills-${i}" class="p-4 rounded-xl bg-[#0f172a] border border-slate-800 space-y-3 transition">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-teal-400">Skill #${i + 1}</span>
-            ${removeBtnHtml('skills', i)}
+            ${itemActionBtnsHtml('skills', i)}
           </div>
           <div class="grid grid-cols-4 gap-2">
             <div>
@@ -2380,14 +1952,13 @@
     }
 
     function renderAdminExperiences() {
-      const el = document.getElementById('admin-exp-list');
-      el.innerHTML = draft.experiences.map((exp, i) => {
+      document.getElementById('admin-exp-list').innerHTML = draft.experiences.map((exp, i) => {
         const bulletsText = Array.isArray(exp.bullets) ? exp.bullets.join('\n') : '';
         return `
-          <div class="p-4 rounded-xl bg-[#0f172a] border border-slate-800 space-y-3">
+          <div id="card-experiences-${i}" class="p-4 rounded-xl bg-[#0f172a] border border-slate-800 space-y-3 transition">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-teal-400">Pengalaman #${i + 1}</span>
-              ${removeBtnHtml('experiences', i)}
+              ${itemActionBtnsHtml('experiences', i)}
             </div>
             <div class="grid md:grid-cols-2 gap-3">
               <div>
@@ -2405,9 +1976,9 @@
                 <input type="text" class="admin-input" data-list="experiences" data-idx="${i}" data-prop="role" value="${escapeHtml(exp.role)}">
               </div>
               <div>
-                <label class="admin-label">URL Foto Banner / Upload Drive</label>
+                <label class="admin-label">Foto Banner (URL / Upload Kompresi Drive)</label>
                 <div class="flex gap-2">
-                  <input type="text" class="admin-input" data-list="experiences" data-idx="${i}" data-prop="img" value="${escapeHtml(exp.img)}" placeholder="https://... atau link Google Drive">
+                  <input type="text" class="admin-input" data-list="experiences" data-idx="${i}" data-prop="img" value="${escapeHtml(exp.img)}">
                   <label class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer shrink-0 transition">
                     <i data-lucide="upload" class="w-3.5 h-3.5"></i>
                     <span>Drive</span>
@@ -2426,17 +1997,14 @@
     }
 
     function renderAdminProjects() {
-      const projContainer = document.getElementById('admin-projects-list');
-      projContainer.innerHTML = draft.projects.map((p, i) => `
-        <div class="p-4 md:p-5 rounded-xl bg-[#0f172a] border border-slate-800 space-y-4">
+      document.getElementById('admin-projects-list').innerHTML = draft.projects.map((p, i) => `
+        <div id="card-projects-${i}" class="p-4 md:p-5 rounded-xl bg-[#0f172a] border border-slate-800 space-y-4 transition">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
             <div class="flex items-center gap-2">
               <p class="text-sm font-bold text-teal-400">Proyek #${i + 1}: ${escapeHtml(p.title)}</p>
-              <span class="text-xs px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-300 font-semibold">
-                ${p.evidence.length} Foto Bukti
-              </span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-300 font-semibold">${p.evidence.length} Foto Bukti</span>
             </div>
-            ${removeBtnHtml('projects', i)}
+            ${itemActionBtnsHtml('projects', i)}
           </div>
 
           <div class="grid md:grid-cols-2 gap-3">
@@ -2460,14 +2028,14 @@
               <p class="text-xs font-bold uppercase tracking-wider text-slate-200">Dokumentasi / Foto Bukti Proyek</p>
               <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer transition">
                 <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                <span>Upload ke Google Drive</span>
+                <span>Upload &amp; Kompres ke Drive</span>
                 <input type="file" accept="image/*" multiple class="hidden" data-upload-evidence-idx="${i}">
               </label>
             </div>
 
             <div class="grid sm:grid-cols-12 gap-2">
-              <input type="text" placeholder="Tempel URL foto / link Google Drive (https://...)" class="admin-input sm:col-span-6 text-xs" id="new-ev-url-${i}">
-              <input type="text" placeholder="Keterangan foto (mis. Pengujian Sensor)" class="admin-input sm:col-span-4 text-xs" id="new-ev-cap-${i}">
+              <input type="text" placeholder="URL foto / link Google Drive" class="admin-input sm:col-span-6 text-xs" id="new-ev-url-${i}">
+              <input type="text" placeholder="Keterangan foto" class="admin-input sm:col-span-4 text-xs" id="new-ev-cap-${i}">
               <button type="button" data-add-evidence-idx="${i}" class="sm:col-span-2 px-3 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
                 + Tambah
               </button>
@@ -2478,11 +2046,11 @@
                 <div class="rounded-lg bg-[#0f172a] border border-slate-800 p-2 space-y-2">
                   <div class="relative h-24 rounded overflow-hidden bg-slate-900">
                     <img src="${escapeHtml(normalizeImageUrl(ev.url))}" alt="${escapeHtml(ev.caption || 'Bukti')}" class="w-full h-full object-cover">
-                    <button type="button" data-remove-ev-proj="${i}" data-remove-ev-idx="${evIdx}" title="Hapus foto bukti ini" class="absolute top-1.5 right-1.5 p-1 rounded bg-rose-600/90 hover:bg-rose-500 text-white transition">
+                    <button type="button" data-remove-ev-proj="${i}" data-remove-ev-idx="${evIdx}" title="Hapus foto" class="absolute top-1.5 right-1.5 p-1 rounded bg-rose-600/90 hover:bg-rose-500 text-white transition">
                       <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                     </button>
                   </div>
-                  <input type="text" value="${escapeHtml(ev.caption || '')}" placeholder="Keterangan foto..." data-ev-cap-proj="${i}" data-ev-cap-idx="${evIdx}" class="admin-input text-xs py-1 px-2">
+                  <input type="text" value="${escapeHtml(ev.caption || '')}" placeholder="Keterangan..." data-ev-cap-proj="${i}" data-ev-cap-idx="${evIdx}" class="admin-input text-xs py-1 px-2">
                   <button type="button" data-set-cover-proj="${i}" data-set-cover-idx="${evIdx}" class="w-full text-[11px] py-1 rounded border border-slate-700 text-slate-300 hover:border-teal-400 hover:text-teal-300 transition">
                     Jadikan Sampul Utama
                   </button>
@@ -2495,12 +2063,11 @@
     }
 
     function renderAdminOrganizations() {
-      const el = document.getElementById('admin-org-list');
-      el.innerHTML = draft.organizations.map((org, i) => `
-        <div class="p-4 rounded-xl bg-[#0f172a] border border-slate-800 space-y-3">
+      document.getElementById('admin-org-list').innerHTML = draft.organizations.map((org, i) => `
+        <div id="card-organizations-${i}" class="p-4 rounded-xl bg-[#0f172a] border border-slate-800 space-y-3 transition">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-teal-400">Organisasi #${i + 1}</span>
-            ${removeBtnHtml('organizations', i)}
+            ${itemActionBtnsHtml('organizations', i)}
           </div>
           <div class="grid md:grid-cols-2 gap-3">
             <div>
@@ -2525,12 +2092,11 @@
     }
 
     function renderAdminAchievements() {
-      const el = document.getElementById('admin-achieve-list');
-      el.innerHTML = draft.achievements.map((ach, i) => `
-        <div class="p-4 rounded-xl bg-[#0f172a] border border-slate-800 space-y-3">
+      document.getElementById('admin-achieve-list').innerHTML = draft.achievements.map((ach, i) => `
+        <div id="card-achievements-${i}" class="p-4 rounded-xl bg-[#0f172a] border border-slate-800 space-y-3 transition">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-teal-400">Prestasi #${i + 1}</span>
-            ${removeBtnHtml('achievements', i)}
+            ${itemActionBtnsHtml('achievements', i)}
           </div>
           <div class="grid grid-cols-4 gap-2">
             <div>
@@ -2551,12 +2117,11 @@
     }
 
     function renderAdminEducations() {
-      const el = document.getElementById('admin-edu-list');
-      el.innerHTML = draft.educations.map((edu, i) => `
-        <div class="p-4 rounded-xl bg-[#0f172a] border border-slate-800 space-y-3">
+      document.getElementById('admin-edu-list').innerHTML = draft.educations.map((edu, i) => `
+        <div id="card-educations-${i}" class="p-4 rounded-xl bg-[#0f172a] border border-slate-800 space-y-3 transition">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-teal-400">Pendidikan #${i + 1}</span>
-            ${removeBtnHtml('educations', i)}
+            ${itemActionBtnsHtml('educations', i)}
           </div>
           <div class="grid md:grid-cols-2 gap-3">
             <div>
@@ -2564,7 +2129,7 @@
               <input type="text" class="admin-input" data-list="educations" data-idx="${i}" data-prop="period" value="${escapeHtml(edu.period)}">
             </div>
             <div>
-              <label class="admin-label">Institusi &amp; Jenjang/Jurusan</label>
+              <label class="admin-label">Institusi &amp; Jurusan</label>
               <input type="text" class="admin-input" data-list="educations" data-idx="${i}" data-prop="title" value="${escapeHtml(edu.title)}">
             </div>
           </div>
@@ -2577,12 +2142,11 @@
     }
 
     function renderAdminCertifications() {
-      const el = document.getElementById('admin-certs-list');
-      el.innerHTML = draft.certifications.map((c, i) => `
-        <div class="p-4 rounded-xl bg-[#0f172a] border border-slate-800 grid sm:grid-cols-2 gap-3">
+      document.getElementById('admin-certs-list').innerHTML = draft.certifications.map((c, i) => `
+        <div id="card-certifications-${i}" class="p-4 rounded-xl bg-[#0f172a] border border-slate-800 grid sm:grid-cols-2 gap-3 transition">
           <div class="sm:col-span-2 flex items-center justify-between">
             <span class="text-xs font-bold text-teal-400">Sertifikasi #${i + 1}</span>
-            ${removeBtnHtml('certifications', i)}
+            ${itemActionBtnsHtml('certifications', i)}
           </div>
           <div>
             <label class="admin-label">Judul Sertifikat</label>
@@ -2605,13 +2169,13 @@
             <input type="text" class="admin-input" data-list="certifications" data-idx="${i}" data-prop="focus" value="${escapeHtml(c.focus)}">
           </div>
           <div>
-            <label class="admin-label">Dokumen Sertifikat (URL / Google Drive / Upload)</label>
+            <label class="admin-label">Dokumen / Foto Sertifikat (URL atau Unggah ke Drive)</label>
             <div class="flex gap-2">
               <input type="url" class="admin-input" data-list="certifications" data-idx="${i}" data-prop="url" value="${escapeHtml(c.url)}" placeholder="https://drive.google.com/...">
               <label class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer shrink-0 transition">
                 <i data-lucide="upload" class="w-3.5 h-3.5"></i>
                 <span>Drive</span>
-                <input type="file" accept="image/*" class="hidden" data-upload-cert-idx="${i}">
+                <input type="file" accept="image/*,.pdf" class="hidden" data-upload-cert-idx="${i}">
               </label>
             </div>
           </div>
@@ -2620,14 +2184,13 @@
     }
 
     function renderAdminPublications() {
-      const el = document.getElementById('admin-pub-list');
-      el.innerHTML = draft.publications.map((pub, i) => {
+      document.getElementById('admin-pub-list').innerHTML = draft.publications.map((pub, i) => {
         const isHki = pub.kind === 'hki';
         return `
-          <div class="p-4 rounded-xl bg-[#0f172a] border border-slate-800 space-y-3">
+          <div id="card-publications-${i}" class="p-4 rounded-xl bg-[#0f172a] border border-slate-800 space-y-3 transition">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-teal-400">Publikasi / HKI #${i + 1}</span>
-              ${removeBtnHtml('publications', i)}
+              ${itemActionBtnsHtml('publications', i)}
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div>
@@ -2672,7 +2235,7 @@
                 </div>
               </div>
               <div>
-                <label class="admin-label">URL PDKI</label>
+                <label class="admin-label">URL PDKI / Dokumen</label>
                 <input type="url" class="admin-input" data-list="publications" data-idx="${i}" data-prop="link" value="${escapeHtml(pub.link)}">
               </div>
             ` : `
@@ -2701,64 +2264,33 @@
     }
 
     function renderAdminContacts() {
-      const el = document.getElementById('admin-contact-list');
-      el.innerHTML = draft.contacts.map((c, i) => `
-        <div class="p-3.5 rounded-xl bg-[#0f172a] border border-slate-800 grid sm:grid-cols-12 gap-2.5 items-end">
-          <div class="sm:col-span-3">
-            <label class="admin-label">Jenis</label>
-            <select class="admin-input" data-list="contacts" data-idx="${i}" data-prop="type">
-              <option value="email" ${c.type === 'email' ? 'selected' : ''}>Email</option>
-              <option value="phone" ${c.type === 'phone' ? 'selected' : ''}>Phone / WhatsApp</option>
-              <option value="linkedin" ${c.type === 'linkedin' ? 'selected' : ''}>LinkedIn</option>
-              <option value="web" ${c.type === 'web' ? 'selected' : ''}>Website / Link</option>
-            </select>
+      document.getElementById('admin-contact-list').innerHTML = draft.contacts.map((c, i) => `
+        <div id="card-contacts-${i}" class="p-3.5 rounded-xl bg-[#0f172a] border border-slate-800 space-y-2.5 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-teal-400">Kontak #${i + 1}</span>
+            ${itemActionBtnsHtml('contacts', i)}
           </div>
-          <div class="sm:col-span-4">
-            <label class="admin-label">Label Tampilan</label>
-            <input type="text" class="admin-input" data-list="contacts" data-idx="${i}" data-prop="label" value="${escapeHtml(c.label)}">
-          </div>
-          <div class="sm:col-span-3">
-            <label class="admin-label">Link / mailto: / tel:</label>
-            <input type="text" class="admin-input" data-list="contacts" data-idx="${i}" data-prop="value" value="${escapeHtml(c.value)}">
-          </div>
-          <div class="sm:col-span-2 flex justify-end">
-            ${removeBtnHtml('contacts', i)}
+          <div class="grid sm:grid-cols-12 gap-2.5">
+            <div class="sm:col-span-3">
+              <label class="admin-label">Jenis</label>
+              <select class="admin-input" data-list="contacts" data-idx="${i}" data-prop="type">
+                <option value="email" ${c.type === 'email' ? 'selected' : ''}>Email</option>
+                <option value="phone" ${c.type === 'phone' ? 'selected' : ''}>Phone / WhatsApp</option>
+                <option value="linkedin" ${c.type === 'linkedin' ? 'selected' : ''}>LinkedIn</option>
+                <option value="web" ${c.type === 'web' ? 'selected' : ''}>Website / Link</option>
+              </select>
+            </div>
+            <div class="sm:col-span-4">
+              <label class="admin-label">Label Tampilan</label>
+              <input type="text" class="admin-input" data-list="contacts" data-idx="${i}" data-prop="label" value="${escapeHtml(c.label)}">
+            </div>
+            <div class="sm:col-span-5">
+              <label class="admin-label">URL / mailto: / tel:</label>
+              <input type="text" class="admin-input" data-list="contacts" data-idx="${i}" data-prop="value" value="${escapeHtml(c.value)}">
+            </div>
           </div>
         </div>
       `).join('');
-    }
-
-    function renderAdminAccounts() {
-      const el = document.getElementById('admin-accounts-list');
-      el.innerHTML = draft.accounts.map((acc, i) => {
-        const secretValue = acc.password || acc.passwordHash || '';
-        const isHash = /^[a-f0-9]{64}$/i.test(secretValue);
-        const active = isAccountActive(acc.status);
-        const plainLenValid = !isHash && isValidEightCharAlphanumeric(secretValue);
-        return `
-          <div class="p-4 rounded-xl bg-[#0f172a] border border-slate-800 grid sm:grid-cols-12 gap-3 items-end">
-            <div class="sm:col-span-3">
-              <label class="admin-label">Username</label>
-              <input type="text" class="admin-input" data-list="accounts" data-idx="${i}" data-prop="username" value="${escapeHtml(acc.username)}" placeholder="username">
-            </div>
-            <div class="sm:col-span-5">
-              <label class="admin-label">Password (Plain 8 Huruf+Angka / Hash)</label>
-              <input type="text" class="admin-input font-mono text-xs" data-list="accounts" data-idx="${i}" data-prop="secretInput" value="${escapeHtml(secretValue)}" placeholder="8 huruf & angka atau SHA-256 hash">
-            </div>
-            <div class="sm:col-span-2">
-              <label class="admin-label">Status Akun</label>
-              <select class="admin-input" data-list="accounts" data-idx="${i}" data-prop="status">
-                <option value="Aktif" ${active ? 'selected' : ''}>Aktif</option>
-                <option value="Non-Aktif" ${!active ? 'selected' : ''}>Non-Aktif</option>
-              </select>
-            </div>
-            <div class="sm:col-span-2 flex items-center justify-end gap-2">
-              <span class="text-[11px] px-2 py-1 rounded ${isHash ? 'bg-indigo-500/20 text-indigo-300' : (plainLenValid ? 'bg-teal-500/15 text-teal-300' : 'bg-amber-500/20 text-amber-300')}">${isHash ? 'Hash' : (plainLenValid ? '8 Alnum' : 'Cek Len')}</span>
-              ${draft.accounts.length > 1 ? removeBtnHtml('accounts', i) : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
     }
 
     function refreshAllAdminLists() {
@@ -2771,143 +2303,112 @@
       renderAdminCertifications();
       renderAdminPublications();
       renderAdminContacts();
-      renderAdminAccounts();
       lucide.createIcons();
     }
 
     function populateAdminForm(data) {
       adminForm.querySelectorAll('[data-field]').forEach((input) => {
         const key = input.dataset.field;
-        if (key in data) input.value = data[key];
+        if (key in data) input.value = data[key] ?? '';
       });
 
       draft = {
-        skills: structuredClone(data.skills),
-        experiences: structuredClone(data.experiences),
-        projects: structuredClone(data.projects),
-        organizations: structuredClone(data.organizations),
-        achievements: structuredClone(data.achievements),
-        educations: structuredClone(data.educations),
-        certifications: structuredClone(data.certifications),
-        publications: structuredClone(data.publications),
-        contacts: structuredClone(data.contacts),
-        accounts: normalizeAccounts(data.accounts)
+        skills: structuredClone(data.skills || []),
+        experiences: structuredClone(data.experiences || []),
+        projects: structuredClone(data.projects || []),
+        organizations: structuredClone(data.organizations || []),
+        achievements: structuredClone(data.achievements || []),
+        educations: structuredClone(data.educations || []),
+        certifications: structuredClone(data.certifications || []),
+        publications: structuredClone(data.publications || []),
+        contacts: structuredClone(data.contacts || [])
       };
 
       refreshAllAdminLists();
     }
 
-    document.getElementById('upload-about-img-input').addEventListener('change', async (e) => {
+    /* Handler Upload Logo & Foto Profil About */
+    document.getElementById('upload-logo-img-input').addEventListener('change', async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      const labelSpan = e.target.closest('label')?.querySelector('span');
-      const prevLabel = labelSpan ? labelSpan.textContent : 'Upload Drive';
+      const span = e.target.closest('label')?.querySelector('span');
+      const prev = span ? span.textContent : 'Upload Logo';
       e.target.disabled = true;
-      if (labelSpan) labelSpan.textContent = 'Mengunggah...';
+      if (span) span.textContent = 'Uploading...';
       try {
-        const driveUrl = await uploadSingleFileToGoogleDrive(file, 'about-profile');
-        document.getElementById('f-about-img').value = driveUrl;
+        const url = await uploadAssetToGoogleDrive(file, 'brand-logo', 512);
+        document.getElementById('f-logo-url').value = url;
       } catch (err) {
-        alert(err.message || 'Gagal upload foto About ke Google Drive.');
+        alert(err.message);
       } finally {
         e.target.disabled = false;
         e.target.value = '';
-        if (labelSpan) labelSpan.textContent = prevLabel;
+        if (span) span.textContent = prev;
       }
     });
 
+    document.getElementById('upload-about-img-input').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const span = e.target.closest('label')?.querySelector('span');
+      const prev = span ? span.textContent : 'Upload';
+      e.target.disabled = true;
+      if (span) span.textContent = 'Uploading...';
+      try {
+        const url = await uploadAssetToGoogleDrive(file, 'about-profile', 1280);
+        document.getElementById('f-about-img').value = url;
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        e.target.disabled = false;
+        e.target.value = '';
+        if (span) span.textContent = prev;
+      }
+    });
+
+    /* Tombol Tambah Item per Menu */
     document.getElementById('add-skill-btn').addEventListener('click', () => {
-      draft.skills.push({ icon: '⚙️', title: 'New Technical Skill', desc: 'Describe tool, standard, or engineering capability.' });
+      draft.skills.push({ icon: '⚙️', title: '', desc: '' });
       refreshAllAdminLists();
     });
-
     document.getElementById('add-exp-btn').addEventListener('click', () => {
-      draft.experiences.push({
-        period: '2026',
-        title: 'Company / Organization Name',
-        role: 'Role / Position',
-        img: 'https://images.pexels.com/photos/37913513/pexels-photo-37913513.jpeg',
-        bullets: ['Key responsibility or achievement']
-      });
+      draft.experiences.push({ period: '', title: '', role: '', img: '', bullets: [''] });
       refreshAllAdminLists();
     });
-
     document.getElementById('add-project-btn').addEventListener('click', () => {
-      draft.projects.push({
-        id: Date.now(),
-        title: 'New Engineering Project',
-        img: 'https://images.pexels.com/photos/16647824/pexels-photo-16647824.jpeg?auto=compress&cs=tinysrgb&w=800',
-        desc: 'Project overview, control system, and hardware/software integration.',
-        evidence: [
-          { url: 'https://images.pexels.com/photos/16647824/pexels-photo-16647824.jpeg?auto=compress&cs=tinysrgb&w=800', caption: 'Dokumentasi Utama' }
-        ]
-      });
+      draft.projects.push({ id: Date.now(), title: 'Proyek Baru', img: '', desc: '', evidence: [] });
       refreshAllAdminLists();
     });
-
     document.getElementById('add-org-btn').addEventListener('click', () => {
-      draft.organizations.push({ period: '2024', title: 'Organization Name', role: 'Member / Division', desc: 'Organizational responsibilities and activities.' });
+      draft.organizations.push({ period: '', title: '', role: '', desc: '' });
       refreshAllAdminLists();
     });
-
     document.getElementById('add-achieve-btn').addEventListener('click', () => {
-      draft.achievements.push({ icon: '🏅', title: 'Achievement / Award Title', desc: 'Event, institution, year, and accomplishment summary.' });
+      draft.achievements.push({ icon: '🏆', title: '', desc: '' });
       refreshAllAdminLists();
     });
-
     document.getElementById('add-edu-btn').addEventListener('click', () => {
-      draft.educations.push({ period: 'Year – Year', title: 'Institution — Degree / Major', desc: 'Academic highlights or GPA.' });
+      draft.educations.push({ period: '', title: '', desc: '' });
       refreshAllAdminLists();
     });
-
     document.getElementById('add-cert-btn').addEventListener('click', () => {
-      draft.certifications.push({
-        period: '2026',
-        title: 'Certification Title',
-        issuer: 'Issuing Body',
-        number: 'CERT-001',
-        focus: 'Competency focus area.',
-        url: 'https://drive.google.com',
-        accent: 'teal'
-      });
+      draft.certifications.push({ period: '', title: '', issuer: '', number: '', focus: '', url: '', accent: 'teal' });
       refreshAllAdminLists();
     });
-
     document.getElementById('add-pub-btn').addEventListener('click', () => {
       draft.publications.push({
-        kind: 'writing',
-        badge: 'Scientific Writing',
-        title: 'New Publication',
-        subtitle: '',
-        desc: 'Summary of research paper or technical documentation.',
-        institution: 'Politeknik Negeri Batam',
-        category: 'Research / Capstone',
-        year: '2026',
-        hkiTitle: '',
-        appNum: '',
-        filingDate: '',
-        holder: '',
-        status: '',
-        link: ''
+        kind: 'writing', badge: 'Scientific Writing', title: '', subtitle: '',
+        desc: '', institution: '', category: '', year: '',
+        hkiTitle: '', appNum: '', filingDate: '', holder: '', status: '', link: ''
       });
       refreshAllAdminLists();
     });
-
     document.getElementById('add-contact-btn').addEventListener('click', () => {
-      draft.contacts.push({ type: 'web', label: 'GitHub / Portfolio', value: 'https://github.com' });
+      draft.contacts.push({ type: 'email', label: '', value: '' });
       refreshAllAdminLists();
     });
 
-    document.getElementById('add-account-btn').addEventListener('click', () => {
-      draft.accounts.push({
-        username: '',
-        password: '',
-        passwordHash: '',
-        status: 'Aktif'
-      });
-      refreshAllAdminLists();
-    });
-
+    /* Input Binding Real-time */
     adminForm.addEventListener('input', (e) => {
       const t = e.target;
       if (t.dataset.list !== undefined && t.dataset.idx !== undefined && t.dataset.prop !== undefined) {
@@ -2916,16 +2417,7 @@
         const prop = t.dataset.prop;
         if (!arr || !arr[idx]) return;
         if (prop === 'bulletsText') {
-          arr[idx].bullets = t.value.split('\n').map((line) => line.trim()).filter(Boolean);
-        } else if (t.dataset.list === 'accounts' && prop === 'secretInput') {
-          const val = t.value.trim();
-          if (/^[a-f0-9]{64}$/i.test(val)) {
-            arr[idx].password = '';
-            arr[idx].passwordHash = val.toLowerCase();
-          } else {
-            arr[idx].password = val;
-            arr[idx].passwordHash = '';
-          }
+          arr[idx].bullets = t.value.split('\n').map((l) => l.trim()).filter(Boolean);
         } else {
           arr[idx][prop] = t.value;
         }
@@ -2938,137 +2430,114 @@
       }
     });
 
+    /* Upload File Kompresi ke Drive untuk Experience, Projects, dan Certifications */
     adminForm.addEventListener('change', async (e) => {
       const t = e.target;
       if (t.dataset.list === 'publications' && t.dataset.prop === 'kind') {
         const idx = Number(t.dataset.idx);
         draft.publications[idx].kind = t.value;
-        if (t.value === 'hki') {
-          draft.publications[idx].badge = draft.publications[idx].badge || 'Intellectual Property';
-          draft.publications[idx].subtitle = draft.publications[idx].subtitle || 'Utility Model / Simple Patent (Paten Sederhana)';
-        } else {
-          draft.publications[idx].badge = 'Scientific Writing';
-          draft.publications[idx].subtitle = '';
-        }
+        draft.publications[idx].badge = t.value === 'hki' ? 'Intellectual Property' : 'Scientific Writing';
         renderAdminPublications();
         lucide.createIcons();
         return;
       }
 
-      if (t.dataset.list !== undefined && t.dataset.idx !== undefined && t.dataset.prop !== undefined) {
-        const arr = draft[t.dataset.list];
+      if (t.dataset.prop === 'img' && t.dataset.list) {
         const idx = Number(t.dataset.idx);
-        if (arr && arr[idx]) {
-          if (t.dataset.list === 'accounts' && t.dataset.prop === 'secretInput') {
-            const val = t.value.trim();
-            if (/^[a-f0-9]{64}$/i.test(val)) {
-              arr[idx].password = '';
-              arr[idx].passwordHash = val.toLowerCase();
-            } else {
-              arr[idx].password = val;
-              arr[idx].passwordHash = '';
-            }
-            renderAdminAccounts();
-            lucide.createIcons();
-          } else if (t.dataset.prop === 'img') {
-            arr[idx].img = normalizeImageUrl(t.value);
-            t.value = arr[idx].img;
-            if (t.dataset.list === 'projects') {
-              renderAdminProjects();
-              lucide.createIcons();
-            }
-          } else {
-            arr[idx][t.dataset.prop] = t.value;
-          }
-        }
+        draft[t.dataset.list][idx].img = normalizeImageUrl(t.value);
+        t.value = draft[t.dataset.list][idx].img;
         return;
       }
 
-      const certUploadInput = t.closest('[data-upload-cert-idx]');
-      if (certUploadInput && certUploadInput.files?.length) {
-        const idx = Number(certUploadInput.dataset.uploadCertIdx);
-        const labelSpan = certUploadInput.closest('label')?.querySelector('span');
-        const prevLabel = labelSpan ? labelSpan.textContent : 'Drive';
-        certUploadInput.disabled = true;
-        if (labelSpan) labelSpan.textContent = '...';
+      const certUpload = t.closest('[data-upload-cert-idx]');
+      if (certUpload && certUpload.files?.length) {
+        const idx = Number(certUpload.dataset.uploadCertIdx);
+        const span = certUpload.closest('label')?.querySelector('span');
+        const prev = span ? span.textContent : 'Drive';
+        certUpload.disabled = true;
+        if (span) span.textContent = '...';
         try {
-          const driveUrl = await uploadSingleFileToGoogleDrive(certUploadInput.files[0], draft.certifications[idx]?.title || 'certificate');
-          draft.certifications[idx].url = driveUrl;
+          const url = await uploadAssetToGoogleDrive(certUpload.files[0], draft.certifications[idx]?.title || 'certificate', 1280);
+          draft.certifications[idx].url = url;
           renderAdminCertifications();
           lucide.createIcons();
         } catch (err) {
-          alert(err.message || 'Gagal upload dokumen sertifikat ke Google Drive.');
+          alert(err.message);
         } finally {
-          certUploadInput.disabled = false;
-          certUploadInput.value = '';
-          if (labelSpan) labelSpan.textContent = prevLabel;
+          certUpload.disabled = false;
+          certUpload.value = '';
+          if (span) span.textContent = prev;
         }
         return;
       }
 
-      const expUploadInput = t.closest('[data-upload-exp-idx]');
-      if (expUploadInput && expUploadInput.files?.length) {
-        const idx = Number(expUploadInput.dataset.uploadExpIdx);
-        const labelSpan = expUploadInput.closest('label')?.querySelector('span');
-        const prevLabel = labelSpan ? labelSpan.textContent : 'Drive';
-        expUploadInput.disabled = true;
-        if (labelSpan) labelSpan.textContent = '...';
+      const expUpload = t.closest('[data-upload-exp-idx]');
+      if (expUpload && expUpload.files?.length) {
+        const idx = Number(expUpload.dataset.uploadExpIdx);
+        const span = expUpload.closest('label')?.querySelector('span');
+        const prev = span ? span.textContent : 'Drive';
+        expUpload.disabled = true;
+        if (span) span.textContent = '...';
         try {
-          const driveUrl = await uploadSingleFileToGoogleDrive(expUploadInput.files[0], draft.experiences[idx]?.title || 'experience');
-          draft.experiences[idx].img = driveUrl;
+          const url = await uploadAssetToGoogleDrive(expUpload.files[0], draft.experiences[idx]?.title || 'experience', 1280);
+          draft.experiences[idx].img = url;
           renderAdminExperiences();
           lucide.createIcons();
         } catch (err) {
-          alert(err.message || 'Gagal upload foto Experience ke Google Drive.');
+          alert(err.message);
         } finally {
-          expUploadInput.disabled = false;
-          expUploadInput.value = '';
-          if (labelSpan) labelSpan.textContent = prevLabel;
+          expUpload.disabled = false;
+          expUpload.value = '';
+          if (span) span.textContent = prev;
         }
         return;
       }
 
-      const fileInput = t.closest('[data-upload-evidence-idx]');
-      if (fileInput && fileInput.files?.length) {
-        const idx = Number(fileInput.dataset.uploadEvidenceIdx);
-        const uploadLabel = fileInput.closest('label');
-        const labelSpan = uploadLabel ? uploadLabel.querySelector('span') : null;
-        const originalText = labelSpan ? labelSpan.textContent : 'Upload ke Google Drive';
-
-        fileInput.disabled = true;
-        if (labelSpan) labelSpan.textContent = 'Mengunggah ke Drive...';
-
+      const evUpload = t.closest('[data-upload-evidence-idx]');
+      if (evUpload && evUpload.files?.length) {
+        const idx = Number(evUpload.dataset.uploadEvidenceIdx);
+        const span = evUpload.closest('label')?.querySelector('span');
+        const prev = span ? span.textContent : 'Upload & Kompres ke Drive';
+        evUpload.disabled = true;
+        if (span) span.textContent = 'Mengunggah...';
         try {
-          for (const file of [...fileInput.files]) {
-            const driveUrl = await uploadSingleFileToGoogleDrive(file, draft.projects[idx]?.title || 'project-evidence');
-            const cleanName = file.name.replace(/\.[^.]+$/, '');
-            draft.projects[idx].evidence.push({
-              url: driveUrl,
-              caption: cleanName || `Bukti Dokumentasi #${draft.projects[idx].evidence.length + 1}`
-            });
-            if (!draft.projects[idx].img) {
-              draft.projects[idx].img = driveUrl;
-            }
+          for (const file of [...evUpload.files]) {
+            const url = await uploadAssetToGoogleDrive(file, draft.projects[idx]?.title || 'project', 1280);
+            const caption = file.name.replace(/\.[^.]+$/, '') || `Bukti #${draft.projects[idx].evidence.length + 1}`;
+            draft.projects[idx].evidence.push({ url, caption });
+            if (!draft.projects[idx].img) draft.projects[idx].img = url;
           }
         } catch (err) {
-          alert(err.message || 'Gagal mengunggah foto ke Google Drive.');
+          alert(err.message);
         } finally {
-          fileInput.disabled = false;
-          fileInput.value = '';
-          if (labelSpan) labelSpan.textContent = originalText;
+          evUpload.disabled = false;
+          evUpload.value = '';
+          if (span) span.textContent = prev;
           renderAdminProjects();
           lucide.createIcons();
         }
       }
     });
 
+    /* Klik Tombol Edit, Hapus, Tambah Bukti, Set Sampul */
     adminForm.addEventListener('click', (e) => {
-      const removeSecBtn = e.target.closest('[data-remove-section]');
-      if (removeSecBtn) {
-        const sec = removeSecBtn.dataset.removeSection;
-        const idx = Number(removeSecBtn.dataset.removeIdx);
+      const editBtn = e.target.closest('[data-edit-section]');
+      if (editBtn) {
+        const card = document.getElementById(`card-${editBtn.dataset.editSection}-${editBtn.dataset.editIdx}`);
+        if (card) {
+          card.classList.add('ring-2', 'ring-teal-400');
+          setTimeout(() => card.classList.remove('ring-2', 'ring-teal-400'), 1400);
+          const firstInput = card.querySelector('input, textarea, select');
+          if (firstInput) firstInput.focus();
+        }
+        return;
+      }
+
+      const removeBtn = e.target.closest('[data-remove-section]');
+      if (removeBtn) {
+        const sec = removeBtn.dataset.removeSection;
+        const idx = Number(removeBtn.dataset.removeIdx);
         if (Array.isArray(draft[sec])) {
-          if (sec === 'accounts' && draft.accounts.length <= 1) return;
           draft[sec].splice(idx, 1);
           refreshAllAdminLists();
         }
@@ -3078,17 +2547,12 @@
       const addEvBtn = e.target.closest('[data-add-evidence-idx]');
       if (addEvBtn) {
         const idx = Number(addEvBtn.dataset.addEvidenceIdx);
-        const rawUrlVal = document.getElementById(`new-ev-url-${idx}`)?.value.trim();
+        const urlVal = document.getElementById(`new-ev-url-${idx}`)?.value.trim();
         const capVal = document.getElementById(`new-ev-cap-${idx}`)?.value.trim();
-        if (!rawUrlVal) return;
-        const normalizedUrl = normalizeImageUrl(rawUrlVal);
-        draft.projects[idx].evidence.push({
-          url: normalizedUrl,
-          caption: capVal || `Bukti Dokumentasi #${draft.projects[idx].evidence.length + 1}`
-        });
-        if (!draft.projects[idx].img) {
-          draft.projects[idx].img = normalizedUrl;
-        }
+        if (!urlVal) return;
+        const normUrl = normalizeImageUrl(urlVal);
+        draft.projects[idx].evidence.push({ url: normUrl, caption: capVal || `Bukti #${draft.projects[idx].evidence.length + 1}` });
+        if (!draft.projects[idx].img) draft.projects[idx].img = normUrl;
         renderAdminProjects();
         lucide.createIcons();
         return;
@@ -3096,9 +2560,7 @@
 
       const removeEvBtn = e.target.closest('[data-remove-ev-proj]');
       if (removeEvBtn) {
-        const pIdx = Number(removeEvBtn.dataset.removeEvProj);
-        const eIdx = Number(removeEvBtn.dataset.removeEvIdx);
-        draft.projects[pIdx].evidence.splice(eIdx, 1);
+        draft.projects[Number(removeEvBtn.dataset.removeEvProj)].evidence.splice(Number(removeEvBtn.dataset.removeEvIdx), 1);
         renderAdminProjects();
         lucide.createIcons();
         return;
@@ -3107,8 +2569,7 @@
       const coverBtn = e.target.closest('[data-set-cover-proj]');
       if (coverBtn) {
         const pIdx = Number(coverBtn.dataset.setCoverProj);
-        const eIdx = Number(coverBtn.dataset.setCoverIdx);
-        const chosen = draft.projects[pIdx]?.evidence[eIdx];
+        const chosen = draft.projects[pIdx]?.evidence[Number(coverBtn.dataset.setCoverIdx)];
         if (chosen) {
           draft.projects[pIdx].img = normalizeImageUrl(chosen.url);
           renderAdminProjects();
@@ -3117,6 +2578,109 @@
       }
     });
 
+    /* Simpan Semua Langsung ke Google Spreadsheet & Perbarui Beranda */
+    adminForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const updated = structuredClone(portfolioData);
+
+      adminForm.querySelectorAll('[data-field]').forEach((input) => {
+        const k = input.dataset.field;
+        if (k === 'aboutImg' || k === 'logoUrl') {
+          updated[k] = normalizeImageUrl(input.value);
+        } else {
+          updated[k] = input.value;
+        }
+      });
+
+      updated.skills = structuredClone(draft.skills);
+      updated.experiences = structuredClone(draft.experiences).map((exp) => ({ ...exp, img: normalizeImageUrl(exp.img) }));
+      updated.projects = structuredClone(draft.projects).map((p) => ({
+        ...p,
+        img: normalizeImageUrl(p.img),
+        evidence: (p.evidence || []).map((ev) => ({ ...ev, url: normalizeImageUrl(ev.url) }))
+      }));
+      updated.organizations = structuredClone(draft.organizations);
+      updated.achievements = structuredClone(draft.achievements);
+      updated.educations = structuredClone(draft.educations);
+      updated.certifications = structuredClone(draft.certifications);
+      updated.publications = structuredClone(draft.publications);
+      updated.contacts = structuredClone(draft.contacts);
+
+      portfolioData = updated;
+      applyPortfolioData(portfolioData);
+
+      adminSaveBtn.disabled = true;
+      const saveSpan = adminSaveBtn.querySelector('span');
+      if (saveSpan) saveSpan.textContent = 'Menyimpan...';
+
+      const t0 = performance.now();
+      try {
+        const res = await callAppsScript('savePortfolio', { data: portfolioData, authToken: adminAuthToken });
+        const ms = Math.round(performance.now() - t0);
+        if (res && res.ok) {
+          adminStatusBadge.textContent = `Tersimpan ke Spreadsheet (${ms} ms)`;
+          adminStatusBadge.className = 'text-xs text-emerald-400';
+          setText('cloud-sync-text', `Cloud Synced (${ms} ms)`);
+        } else {
+          adminStatusBadge.textContent = res?.message || 'Gagal menyimpan ke Spreadsheet';
+          adminStatusBadge.className = 'text-xs text-rose-400';
+        }
+      } catch (_) {
+        adminStatusBadge.textContent = 'Gagal koneksi ke Google Spreadsheet';
+        adminStatusBadge.className = 'text-xs text-rose-400';
+      } finally {
+        adminSaveBtn.disabled = false;
+        if (saveSpan) saveSpan.textContent = 'Simpan Semua';
+        adminStatusBadge.classList.remove('hidden');
+      }
+    });
+
+    /* Navigasi Tab Admin */
+    document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.adminTab;
+        document.querySelectorAll('.admin-tab-btn').forEach((b) => {
+          const active = b.dataset.adminTab === target;
+          b.classList.toggle('bg-teal-600', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('bg-slate-800', !active);
+          b.classList.toggle('text-slate-300', !active);
+        });
+        document.querySelectorAll('.admin-panel').forEach((p) => {
+          p.classList.toggle('hidden', p.dataset.adminPanel !== target);
+        });
+      });
+    });
+
+    /* Export & Import JSON */
+    adminExportBtn.addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(portfolioData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'portfolio-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    adminImportInput.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        portfolioData = sanitizeLoadedData(parsed);
+        applyPortfolioData(portfolioData);
+        populateAdminForm(portfolioData);
+        adminStatusBadge.textContent = 'JSON dimuat — klik Simpan Semua untuk kirim ke Spreadsheet';
+        adminStatusBadge.className = 'text-xs text-amber-400';
+      } catch (_) {
+        adminStatusBadge.textContent = 'Format JSON tidak valid';
+        adminStatusBadge.className = 'text-xs text-rose-400';
+      }
+      e.target.value = '';
+    });
+
+    /* Trigger Akses Admin (Triple-click atau Hold pada Logo/Brand) */
     let clickChain = 0;
     let clickTimer = null;
     let longPressTimer = null;
@@ -3136,10 +2700,7 @@
     });
 
     brandTrigger.addEventListener('click', (e) => {
-      if (longPressTriggered) {
-        e.preventDefault();
-        return;
-      }
+      if (longPressTriggered) { e.preventDefault(); return; }
       clickChain += 1;
       clearTimeout(clickTimer);
       if (clickChain >= 3) {
@@ -3148,139 +2709,18 @@
         return;
       }
       clickTimer = setTimeout(() => {
-        if (clickChain === 1) {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        if (clickChain === 1) window.scrollTo({ top: 0, behavior: 'smooth' });
         clickChain = 0;
       }, 360);
-    });
-
-    document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const targetTab = btn.dataset.adminTab;
-        document.querySelectorAll('.admin-tab-btn').forEach((b) => {
-          const active = b.dataset.adminTab === targetTab;
-          b.classList.toggle('bg-teal-600', active);
-          b.classList.toggle('text-white', active);
-          b.classList.toggle('bg-slate-800', !active);
-          b.classList.toggle('text-slate-300', !active);
-        });
-        document.querySelectorAll('.admin-panel').forEach((panel) => {
-          panel.classList.toggle('hidden', panel.dataset.adminPanel !== targetTab);
-        });
-      });
-    });
-
-    adminForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const updated = structuredClone(portfolioData);
-
-      adminForm.querySelectorAll('[data-field]').forEach((input) => {
-        const fieldKey = input.dataset.field;
-        updated[fieldKey] = fieldKey === 'aboutImg'
-          ? normalizeImageUrl(input.value)
-          : input.value;
-      });
-
-      updated.skills = structuredClone(draft.skills);
-      updated.experiences = structuredClone(draft.experiences).map((exp) => ({
-        ...exp,
-        img: normalizeImageUrl(exp.img)
-      }));
-      updated.projects = normalizeProjects(draft.projects);
-      updated.organizations = structuredClone(draft.organizations);
-      updated.achievements = structuredClone(draft.achievements);
-      updated.educations = structuredClone(draft.educations);
-      updated.certifications = structuredClone(draft.certifications);
-      updated.publications = structuredClone(draft.publications);
-      updated.contacts = structuredClone(draft.contacts);
-      updated.accounts = normalizeAccounts(draft.accounts);
-
-      portfolioData = updated;
-      applyPortfolioData(portfolioData);
-
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolioData));
-      } catch (_) {}
-
-      adminSaveBtn.disabled = true;
-      adminSaveBtn.textContent = 'Saving to Sheets...';
-
-      try {
-        const res = await callAppsScript('savePortfolio', { data: portfolioData });
-        if (res && res.ok) {
-          adminStatusBadge.textContent = 'Saved to Google Sheets & homepage';
-          adminStatusBadge.classList.remove('text-amber-400');
-          adminStatusBadge.classList.add('text-emerald-400');
-        } else {
-          adminStatusBadge.textContent = 'Applied locally (Sheets: ' + (res?.message || 'gagal') + ')';
-          adminStatusBadge.classList.remove('text-emerald-400');
-          adminStatusBadge.classList.add('text-amber-400');
-        }
-      } catch (_) {
-        adminStatusBadge.textContent = 'Saved locally (offline mode)';
-        adminStatusBadge.classList.remove('text-emerald-400');
-        adminStatusBadge.classList.add('text-amber-400');
-      } finally {
-        adminSaveBtn.disabled = false;
-        adminSaveBtn.textContent = 'Save & Apply Changes';
-        adminStatusBadge.classList.remove('hidden');
-      }
-    });
-
-    adminResetBtn.addEventListener('click', () => {
-      portfolioData = structuredClone(DEFAULT_DATA);
-      try {
-        localStorage.removeItem(STORAGE_KEY);
-      } catch (_) {}
-      applyPortfolioData(portfolioData);
-      populateAdminForm(portfolioData);
-      adminStatusBadge.textContent = 'Reset to default';
-      adminStatusBadge.classList.remove('hidden');
-    });
-
-    adminExportBtn.addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(portfolioData, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'mwr-portfolio-content.json';
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    adminImportInput.addEventListener('change', async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        const text = await file.text();
-        const parsed = JSON.parse(text);
-        const mergedAccounts = Array.isArray(parsed.accounts) && parsed.accounts.length
-          ? parsed.accounts
-          : portfolioData.accounts;
-        portfolioData = sanitizeLoadedData({ ...parsed, accounts: mergedAccounts });
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolioData));
-        } catch (_) {}
-        applyPortfolioData(portfolioData);
-        populateAdminForm(portfolioData);
-        adminStatusBadge.textContent = 'Imported JSON & applied';
-        adminStatusBadge.classList.remove('text-amber-400');
-        adminStatusBadge.classList.add('text-emerald-400');
-        adminStatusBadge.classList.remove('hidden');
-      } catch (_) {
-        adminStatusBadge.textContent = 'Invalid JSON file';
-        adminStatusBadge.classList.remove('text-emerald-400');
-        adminStatusBadge.classList.add('text-amber-400');
-        adminStatusBadge.classList.remove('hidden');
-      }
-      e.target.value = '';
     });
 
     adminLogoutBtn.addEventListener('click', logoutAdmin);
     adminCloseBtn.addEventListener('click', closeAdminModal);
     adminCancelBtn.addEventListener('click', closeAdminModal);
 
+    /* ==========================================================================
+       PROJECT EVIDENCE LIGHTBOX GALLERY
+       ========================================================================== */
     const lightbox = document.getElementById('project-lightbox');
     const galleryMainPhoto = document.getElementById('gallery-main-photo');
     const galleryThumbsContainer = document.getElementById('gallery-thumbs-container');
@@ -3306,32 +2746,26 @@
       const evidence = getActiveEvidenceList();
       if (!evidence.length) {
         galleryMainPhoto.removeAttribute('src');
-        setText('gallery-caption', 'Belum ada foto bukti untuk proyek ini.');
+        setText('gallery-caption', 'Belum ada foto bukti.');
         galleryCounter.textContent = '0 / 0';
         return;
       }
-
       const safeIndex = ((index % evidence.length) + evidence.length) % evidence.length;
       const item = evidence[safeIndex];
-
       galleryMainPhoto.classList.add('gallery-switching');
       setTimeout(() => {
         galleryMainPhoto.src = normalizeImageUrl(item.url);
         galleryMainPhoto.alt = item.caption || 'Project evidence';
         galleryMainPhoto.classList.remove('gallery-switching');
       }, 110);
-
       setText('gallery-caption', item.caption || `Foto Bukti #${safeIndex + 1}`);
-
       galleryThumbsContainer.querySelectorAll('.gallery-thumb').forEach((btn, i) => {
         const active = i === safeIndex;
         btn.classList.toggle('ring-2', active);
         btn.classList.toggle('ring-teal-400', active);
         btn.classList.toggle('opacity-100', active);
         btn.classList.toggle('opacity-70', !active);
-        btn.setAttribute('aria-pressed', String(active));
       });
-
       photoIndex = safeIndex;
       galleryCounter.textContent = `${photoIndex + 1} / ${evidence.length}`;
     }
@@ -3341,22 +2775,14 @@
       activeProjectIdx = ((projIdx % portfolioData.projects.length) + portfolioData.projects.length) % portfolioData.projects.length;
       const proj = portfolioData.projects[activeProjectIdx];
       const evidence = getActiveEvidenceList();
-
       setText('lightbox-proj-title', proj.title);
       setText('lightbox-proj-desc', proj.desc);
       setText('gallery-badge', `${evidence.length} Foto Bukti`);
-
       galleryThumbsContainer.innerHTML = evidence.map((ev, idx) => `
-        <button
-          type="button"
-          class="gallery-thumb rounded-lg overflow-hidden opacity-70 hover:opacity-100 transition"
-          data-photo="${idx}"
-          aria-pressed="false"
-        >
+        <button type="button" class="gallery-thumb rounded-lg overflow-hidden opacity-70 hover:opacity-100 transition" data-photo="${idx}">
           <img class="w-20 h-14 object-cover" loading="lazy" src="${escapeHtml(normalizeImageUrl(ev.url))}" alt="${escapeHtml(ev.caption || proj.title)}">
         </button>
       `).join('');
-
       selectPhoto(0);
       lightbox.classList.remove('hidden');
       lightbox.classList.add('flex');
@@ -3372,38 +2798,27 @@
       const card = e.target.closest('[data-project-idx]');
       if (card) openGallery(Number(card.dataset.projectIdx));
     });
-
     galleryThumbsContainer.addEventListener('click', (e) => {
-      const thumbBtn = e.target.closest('.gallery-thumb');
-      if (thumbBtn) selectPhoto(Number(thumbBtn.dataset.photo));
+      const btn = e.target.closest('.gallery-thumb');
+      if (btn) selectPhoto(Number(btn.dataset.photo));
     });
 
     let swipeStartX = 0;
-    let swipeStartY = 0;
-
-    galleryStage.addEventListener('pointerdown', (e) => {
-      swipeStartX = e.clientX;
-      swipeStartY = e.clientY;
-    });
-
+    galleryStage.addEventListener('pointerdown', (e) => { swipeStartX = e.clientX; });
     galleryStage.addEventListener('pointerup', (e) => {
-      const deltaX = e.clientX - swipeStartX;
-      const deltaY = e.clientY - swipeStartY;
-      if (Math.abs(deltaX) < 45 || Math.abs(deltaX) < Math.abs(deltaY)) return;
-      selectPhoto(photoIndex + (deltaX < 0 ? 1 : -1));
+      const dx = e.clientX - swipeStartX;
+      if (Math.abs(dx) >= 45) selectPhoto(photoIndex + (dx < 0 ? 1 : -1));
     });
 
     galleryPrevBtn.addEventListener('click', () => selectPhoto(photoIndex - 1));
     galleryNextBtn.addEventListener('click', () => selectPhoto(photoIndex + 1));
     galleryCloseBtn.addEventListener('click', closeGallery);
-
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeGallery();
-    });
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeGallery(); });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        if (!loginModal.classList.contains('hidden')) closeLoginModal();
+        if (!changePinModal.classList.contains('hidden')) closeChangePinModal();
+        else if (!loginModal.classList.contains('hidden')) closeLoginModal();
         else if (!certViewerModal.classList.contains('hidden')) closeCertViewerModal();
         else if (!adminModal.classList.contains('hidden')) closeAdminModal();
         else if (!lightbox.classList.contains('hidden')) closeGallery();
@@ -3414,18 +2829,14 @@
       }
     });
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
     document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
   </script>
 </body>
