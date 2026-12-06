@@ -2,7 +2,7 @@
   "name": "Engineering Portfolio App",
   "short_name": "Portfolio",
   "description": "Mechatronics & Industrial Automation Portfolio & Admin Manager",
-  "start_url": "./",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
@@ -10,22 +10,16 @@
   "theme_color": "#0f172a",
   "icons": [
     {
-      "src": "./logo-mwr.png",
+      "src": "https://images.pexels.com/photos/8438865/pexels-photo-8438865.jpeg?auto=compress&cs=tinysrgb&w=192",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/jpeg",
+      "purpose": "any maskable"
     },
     {
-      "src": "./logo-mwr.png",
+      "src": "https://images.pexels.com/photos/8438865/pexels-photo-8438865.jpeg?auto=compress&cs=tinysrgb&w=512",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./logo-mwr.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "type": "image/jpeg",
+      "purpose": "any maskable"
     }
   ]
 }
