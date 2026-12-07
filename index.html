@@ -187,7 +187,7 @@
       background-color: #0f172a;
       color: #f8fafc;
       padding: 0.65rem 0.75rem;
-      font-size: 16px; /* Mencegah auto-zoom di iOS/HP saat mengetik */
+      font-size: 16px;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     @media (min-width: 768px) {
@@ -207,12 +207,6 @@
   </style>
 </head>
 <body id="top" class="w-full antialiased selection:bg-teal-500/30 selection:text-teal-200">
-
-  <!-- Toast Notification untuk Copy di HP -->
-  <div id="copy-toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[95] hidden items-center gap-2 px-4 py-2.5 rounded-full bg-teal-600 text-white text-xs font-semibold shadow-xl">
-    <i data-lucide="check" class="w-4 h-4"></i>
-    <span id="copy-toast-text">Tersalin ke clipboard</span>
-  </div>
 
   <!-- Splash Screen Logo -->
   <div id="splash-screen" aria-hidden="true">
@@ -474,7 +468,7 @@
 
     <div class="section-divider max-w-5xl mx-auto"></div>
 
-    <!-- 10. Contact (Dioptimalkan untuk HP & Anti-404) -->
+    <!-- 10. Contact (Satu Baris Rapi Tanpa Tombol Salin & Anti-404) -->
     <section id="contact" class="py-16 sm:py-24 px-4 sm:px-6">
       <div class="max-w-3xl mx-auto text-center fade-in">
         <h2 id="contact-heading-display" class="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6 text-slate-100">Let's Connect</h2>
@@ -928,46 +922,11 @@
 
   <!-- Footer -->
   <footer class="border-t border-slate-800/80 py-8 px-4 sm:px-6 text-center">
-    <p id="footer-copy-display" class="text-xs sm:text-sm text-slate-500">&copy; 2026 Portfolio. Powered by Google Cloud &amp; Spreadsheet.</p>
+    <p id="footer-copy-display" class="text-xs sm:text-sm text-slate-500">&copy; 2026 Portofolio All rights reserved.</p>
   </footer>
 
   <script>
     lucide.createIcons();
-
-    /* ==========================================================================
-       TOAST HELPER (COPY DI HP)
-       ========================================================================== */
-    let toastTimer = null;
-    function showToast(msg) {
-      const toast = document.getElementById('copy-toast');
-      const text = document.getElementById('copy-toast-text');
-      if (!toast || !text) return;
-      text.textContent = msg;
-      toast.classList.remove('hidden');
-      toast.classList.add('inline-flex');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('inline-flex');
-      }, 2200);
-    }
-
-    function copyTextToClipboard(text, label) {
-      if (!text) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast(`${label || 'Kontak'} disalin!`);
-        }).catch(() => {});
-      } else {
-        const tmp = document.createElement('textarea');
-        tmp.value = text;
-        document.body.appendChild(tmp);
-        tmp.select();
-        document.execCommand('copy');
-        document.body.removeChild(tmp);
-        showToast(`${label || 'Kontak'} disalin!`);
-      }
-    }
 
     /* ==========================================================================
        SPLASH SCREEN
@@ -1234,19 +1193,19 @@
       if (!rawVal) rawVal = rawLabel;
       if (!rawVal) return '#contact';
 
-      // 1. Jika sudah berformat valid (mailto:, tel:, http://, https://)
+      // 1. Jika sudah berformat URL/protokol valid (http://, https://, mailto:, tel:)
       if (/^(mailto:|tel:|https?:\/\/)/i.test(rawVal)) {
         return rawVal;
       }
 
-      // 2. Deteksi Email (mengandung @ dan domain, bukan handle sosmed @user)
-      if (type === 'email' || (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawVal))) {
+      // 2. Jika berisi email (misal: muhammadwahyuramadhan95@gmail.com)
+      if (type === 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawVal)) {
         return `mailto:${rawVal.replace(/^mailto:/i, '')}`;
       }
 
-      // 3. Deteksi Nomor HP / WhatsApp (misal: 081958701441 atau +62819...)
+      // 3. Jika berisi nomor HP (misal: 081958701441 -> https://wa.me/6281958701441)
       const digitsOnly = rawVal.replace(/[\s\-().+]/g, '');
-      if (type === 'phone' || (/^\d{8,15}$/.test(digitsOnly))) {
+      if (type === 'phone' || /^\d{8,15}$/.test(digitsOnly)) {
         let waNum = digitsOnly;
         if (waNum.startsWith('0')) {
           waNum = '62' + waNum.slice(1);
@@ -1254,43 +1213,36 @@
         return `https://wa.me/${waNum}`;
       }
 
-      // 4. Deteksi Instagram (label atau value mengarah ke Instagram)
-      const isIgLabel = /instagram/i.test(rawLabel) || /instagram/i.test(rawVal);
-      if (isIgLabel && !rawVal.includes('.')) {
-        const handle = rawVal.replace(/^@/, '').trim();
-        return `https://www.instagram.com/${handle}/`;
+      // 4. Jika berisi kata "Instagram" atau mengarah ke Instagram
+      const isIg = /instagram/i.test(rawLabel) || /instagram/i.test(rawVal);
+      if (isIg && !rawVal.includes('.')) {
+        if (/^instagram$/i.test(rawVal)) {
+          return 'https://www.instagram.com/';
+        }
+        const igUser = rawVal.replace(/^@/, '').trim();
+        return igUser ? `https://www.instagram.com/${igUser}/` : 'https://www.instagram.com/';
       }
 
-      // 5. Deteksi LinkedIn
-      if (type === 'linkedin' && !rawVal.includes('.')) {
-        const handle = rawVal.replace(/^@/, '').trim();
-        return `https://www.linkedin.com/in/${handle}/`;
-      }
-
-      // 6. URL tanpa protokol (misal: "instagram.com/user" atau "linkedin.com/in/user")
+      // 5. Jika URL tanpa protokol (misal: linkedin.com/in/... atau instagram.com/...)
       if (rawVal.includes('.')) {
         return `https://${rawVal.replace(/^\/+/, '')}`;
       }
 
-      // Fallback aman agar tidak pernah menghasilkan relative path 404
-      return `https://www.google.com/search?q=${encodeURIComponent(rawVal)}`;
-    }
+      // 6. Jika berisi username seperti muhammadwahyuramadhan (LinkedIn)
+      const username = rawVal.replace(/^@/, '').trim();
+      if (type === 'linkedin' || /^[a-zA-Z0-9._-]+$/.test(username)) {
+        return `https://www.linkedin.com/in/${username}/`;
+      }
 
-    function getRawCopyValue(contact) {
-      const val = String(contact?.value || '').trim();
-      const label = String(contact?.label || '').trim();
-      if (val.startsWith('mailto:')) return val.replace(/^mailto:/i, '');
-      if (val.startsWith('tel:')) return val.replace(/^tel:/i, '');
-      if (val.includes('wa.me/')) return label || val.replace(/^https?:\/\/wa\.me\//i, '+');
-      return label || val;
+      return `https://www.google.com/search?q=${encodeURIComponent(rawVal)}`;
     }
 
     function contactIconName(contact) {
       const type = String(contact?.type || '').toLowerCase();
       const text = `${contact?.label || ''} ${contact?.value || ''}`.toLowerCase();
       if (text.includes('instagram')) return 'instagram';
-      if (type === 'linkedin' || text.includes('linkedin')) return 'linkedin';
-      if (type === 'phone' || text.includes('wa.me') || /^\+?\d[\d\s-]{7,}$/.test(text.trim())) return 'phone';
+      if (type === 'linkedin' || text.includes('linkedin') || /^[a-z0-9._-]+$/.test(String(contact?.value || '').trim().toLowerCase())) return 'linkedin';
+      if (type === 'phone' || text.includes('wa.me') || /^\+?\d[\d\s-]{7,}$/.test(String(contact?.value || '').trim())) return 'phone';
       if (type === 'web' || text.startsWith('http')) return 'globe';
       return 'mail';
     }
@@ -1314,7 +1266,7 @@
       if (heroQuick) {
         heroQuick.innerHTML = contacts.map((c) => {
           const href = formatContactHref(c);
-          const isExternal = href.startsWith('http');
+          const isExternal = /^https?:\/\//i.test(href);
           const targetAttr = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
           return `
             <a href="${escapeHtml(href)}"${targetAttr} class="inline-flex items-center gap-2 py-1 hover:text-teal-400 transition break-all sm:break-normal">
@@ -1329,39 +1281,18 @@
       if (contactGrid) {
         contactGrid.innerHTML = contacts.map((c) => {
           const href = formatContactHref(c);
-          const isExternal = href.startsWith('http');
+          const isExternal = /^https?:\/\//i.test(href);
           const targetAttr = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
-          const copyText = getRawCopyValue(c);
           const displayLabel = c.label || c.value;
           return `
-            <div class="flex items-stretch w-full sm:w-auto rounded-xl bg-[#1e293b] border border-slate-700/70 hover:border-teal-400 transition overflow-hidden shadow-sm">
-              <a href="${escapeHtml(href)}"${targetAttr} class="flex-1 flex items-center justify-center sm:justify-start gap-2.5 px-4 sm:px-5 py-3.5 sm:py-3 min-h-[48px] text-sm font-medium text-slate-200 hover:text-teal-400 transition min-w-0">
-                <i data-lucide="${contactIconName(c)}" class="w-4 h-4 text-teal-400 shrink-0"></i>
-                <span class="truncate">${escapeHtml(displayLabel)}</span>
-              </a>
-              <button
-                type="button"
-                data-copy-val="${escapeHtml(copyText)}"
-                data-copy-label="${escapeHtml(displayLabel)}"
-                title="Salin ${escapeHtml(displayLabel)}"
-                aria-label="Salin ${escapeHtml(displayLabel)}"
-                class="px-3.5 border-l border-slate-700/70 text-slate-400 hover:text-teal-400 hover:bg-teal-500/10 flex items-center justify-center transition shrink-0 cursor-pointer"
-              >
-                <i data-lucide="copy" class="w-4 h-4"></i>
-              </button>
-            </div>
+            <a href="${escapeHtml(href)}"${targetAttr} class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-5 py-3.5 sm:py-3 min-h-[48px] rounded-xl bg-[#1e293b] border border-slate-700/70 hover:border-teal-400 text-sm font-medium text-slate-200 hover:text-teal-400 transition shadow-sm">
+              <i data-lucide="${contactIconName(c)}" class="w-4 h-4 text-teal-400 shrink-0"></i>
+              <span class="truncate">${escapeHtml(displayLabel)}</span>
+            </a>
           `;
         }).join('');
       }
     }
-
-    document.getElementById('contact-links-grid').addEventListener('click', (e) => {
-      const copyBtn = e.target.closest('[data-copy-val]');
-      if (copyBtn) {
-        e.preventDefault();
-        copyTextToClipboard(copyBtn.dataset.copyVal, copyBtn.dataset.copyLabel);
-      }
-    });
 
     function renderSkills(skills) {
       const grid = document.getElementById('skills-grid');
@@ -1651,8 +1582,8 @@
       setText('hero-location-display', data.heroLocation || '');
       if (data.heroName) {
         document.title = `${data.heroName} — Portfolio`;
-        setText('footer-copy-display', `© 2026 ${data.heroName}. All rights reserved.`);
       }
+      setText('footer-copy-display', '© 2026 Portofolio All rights reserved.');
 
       setText('about-heading-display', data.aboutHeading);
       setText('about-text-display', data.aboutText);
