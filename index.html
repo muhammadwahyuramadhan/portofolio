@@ -2,7 +2,7 @@
 <html lang="en" class="scroll-smooth light-mode">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>Engineering &amp; Industrial Automation Portfolio</title>
 
   <!-- PWA & Theme Meta -->
@@ -41,6 +41,15 @@
       --accent-hover: #0f766e;
     }
 
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      width: 100%;
+    }
+
     body {
       font-family: 'DM Sans', sans-serif;
       background-color: var(--bg-primary);
@@ -50,7 +59,10 @@
 
     html.light-mode body { color: #0f172a; }
     h1, h2, h3 { font-family: 'Fira Sans', sans-serif; }
-    #about-text-display { text-align: justify; text-justify: inter-word; }
+    #about-text-display { text-align: left; }
+    @media (min-width: 640px) {
+      #about-text-display { text-align: justify; text-justify: inter-word; }
+    }
 
     /* Splash Screen */
     #splash-screen {
@@ -69,8 +81,8 @@
       background: #f8fafc;
     }
     .splash-logo {
-      width: 110px;
-      height: 110px;
+      width: 96px;
+      height: 96px;
       object-fit: contain;
       padding: 8px;
       background: rgba(30, 41, 59, 0.7);
@@ -87,7 +99,7 @@
       font-family: 'Fira Sans', sans-serif;
       font-weight: 800;
       letter-spacing: 2.5px;
-      font-size: 16px;
+      font-size: 15px;
       margin: 0;
     }
     html.light-mode .splash-title {
@@ -111,10 +123,10 @@
     .fade-in.visible { opacity: 1; transform: translateY(0); }
 
     .hero-overlay {
-      background: linear-gradient(125deg, rgba(15, 23, 42, 0.90) 0%, rgba(30, 41, 59, 0.80) 55%, rgba(15, 23, 42, 0.88) 100%);
+      background: linear-gradient(125deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 41, 59, 0.84) 55%, rgba(15, 23, 42, 0.90) 100%);
     }
     html.light-mode .hero-overlay {
-      background: linear-gradient(125deg, rgba(248, 250, 252, 0.88) 0%, rgba(241, 245, 249, 0.78) 55%, rgba(248, 250, 252, 0.90) 100%);
+      background: linear-gradient(125deg, rgba(248, 250, 252, 0.90) 0%, rgba(241, 245, 249, 0.82) 55%, rgba(248, 250, 252, 0.92) 100%);
     }
 
     .work-card {
@@ -122,12 +134,17 @@
       border: 1px solid var(--border-subtle);
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
     }
-    .work-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(20, 184, 166, 0.45);
-      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.5);
+    @media (hover: hover) {
+      .work-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(20, 184, 166, 0.45);
+        box-shadow: 0 12px 30px rgba(2, 6, 23, 0.5);
+      }
+      html.light-mode .work-card:hover { box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08); }
     }
-    html.light-mode .work-card:hover { box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08); }
+    .work-card:active {
+      transform: scale(0.99);
+    }
 
     .section-divider {
       height: 1px;
@@ -140,7 +157,7 @@
     }
 
     /* Light Mode Overrides */
-    html.light-mode nav { background-color: rgba(255, 255, 255, 0.92) !important; border-bottom-color: rgba(203, 213, 225, 0.85) !important; }
+    html.light-mode nav { background-color: rgba(255, 255, 255, 0.94) !important; border-bottom-color: rgba(203, 213, 225, 0.85) !important; }
     html.light-mode #mobile-menu { background-color: rgba(255, 255, 255, 0.98) !important; border-top-color: rgba(203, 213, 225, 0.85) !important; }
     html.light-mode .text-slate-100, html.light-mode .text-slate-200 { color: #0f172a !important; }
     html.light-mode .text-slate-300 { color: #334155 !important; }
@@ -169,9 +186,12 @@
       border: 1px solid rgba(148, 163, 184, 0.25);
       background-color: #0f172a;
       color: #f8fafc;
-      padding: 0.55rem 0.75rem;
-      font-size: 0.875rem;
+      padding: 0.65rem 0.75rem;
+      font-size: 16px; /* Mencegah auto-zoom di iOS/HP saat mengetik */
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    @media (min-width: 768px) {
+      .admin-input { font-size: 0.875rem; padding: 0.55rem 0.75rem; }
     }
     .admin-input:focus {
       outline: none;
@@ -180,13 +200,19 @@
     }
     .admin-input:disabled { opacity: 0.45; cursor: not-allowed; }
     .admin-textarea { min-height: 5rem; resize: vertical; }
-    .admin-label { display: block; font-size: 0.75rem; font-weight: 600; color: #cbd5e1; margin-bottom: 0.3rem; }
+    .admin-label { display: block; font-size: 0.75rem; font-weight: 600; color: #cbd5e1; margin-bottom: 0.35rem; }
 
     .skeleton-pulse { animation: pulse 1.6s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
   </style>
 </head>
 <body id="top" class="w-full antialiased selection:bg-teal-500/30 selection:text-teal-200">
+
+  <!-- Toast Notification untuk Copy di HP -->
+  <div id="copy-toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[95] hidden items-center gap-2 px-4 py-2.5 rounded-full bg-teal-600 text-white text-xs font-semibold shadow-xl">
+    <i data-lucide="check" class="w-4 h-4"></i>
+    <span id="copy-toast-text">Tersalin ke clipboard</span>
+  </div>
 
   <!-- Splash Screen Logo -->
   <div id="splash-screen" aria-hidden="true">
@@ -196,14 +222,14 @@
 
   <!-- Navigation -->
   <nav class="fixed top-0 w-full z-40 bg-[#0f172a]/92 backdrop-blur-md border-b border-slate-800/90">
-    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center gap-6">
-      <div class="flex items-center gap-5 sm:gap-7 shrink-0">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex justify-between items-center gap-2 sm:gap-6">
+      <div class="flex items-center gap-2.5 sm:gap-5 shrink-0 min-w-0">
         <!-- Logo + Brand Trigger (Klik 3x atau Tahan untuk Login Admin) -->
         <button
           type="button"
           id="brand-admin-trigger"
           title="Klik untuk ke atas • Klik 3x atau tahan untuk Login Admin"
-          class="inline-flex items-center gap-2.5 text-slate-100 hover:text-teal-400 transition select-none cursor-pointer shrink-0"
+          class="inline-flex items-center gap-2 text-slate-100 hover:text-teal-400 transition select-none cursor-pointer shrink-0 min-h-[40px]"
         >
           <img
             id="navbar-logo-img"
@@ -212,7 +238,7 @@
             onerror="this.style.display='none'"
             class="h-8 w-8 rounded-lg object-contain bg-slate-900/70 p-0.5 border border-teal-500/30 shrink-0"
           >
-          <span id="navbar-brand-label" class="font-bold text-base tracking-wider whitespace-nowrap">PORTFOLIO</span>
+          <span id="navbar-brand-label" class="font-bold text-sm sm:text-base tracking-wider whitespace-nowrap">PORTFOLIO</span>
         </button>
 
         <button
@@ -220,7 +246,7 @@
           id="theme-toggle-btn"
           title="Ganti Tema Siang / Malam"
           aria-label="Toggle Dark or Light Mode"
-          class="ml-2 sm:ml-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700/80 bg-slate-800/60 text-slate-300 hover:border-teal-400 hover:text-teal-400 transition text-xs font-medium cursor-pointer shrink-0"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[38px] rounded-lg border border-slate-700/80 bg-slate-800/60 text-slate-300 hover:border-teal-400 hover:text-teal-400 transition text-xs font-medium cursor-pointer shrink-0"
         >
           <i data-lucide="sun" id="theme-icon-sun" class="w-4 h-4 text-amber-400 hidden shrink-0"></i>
           <i data-lucide="moon" id="theme-icon-moon" class="w-4 h-4 text-teal-600 shrink-0"></i>
@@ -230,8 +256,8 @@
         <button
           type="button"
           id="install-pwa-btn"
-          class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg border border-teal-500/40 bg-teal-500/15 text-teal-300 hover:bg-teal-500/25 transition text-xs font-semibold cursor-pointer shrink-0"
-          title="Install sebagai aplikasi di Chrome"
+          class="hidden items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[38px] rounded-lg border border-teal-500/40 bg-teal-500/15 text-teal-300 hover:bg-teal-500/25 transition text-xs font-semibold cursor-pointer shrink-0"
+          title="Install sebagai aplikasi"
         >
           <i data-lucide="download" class="w-3.5 h-3.5 shrink-0"></i>
           <span class="hidden md:inline whitespace-nowrap">Install App</span>
@@ -256,7 +282,7 @@
       <button
         type="button"
         id="mobile-menu-toggle"
-        class="xl:hidden p-2 rounded-lg border border-slate-700/80 text-slate-200 hover:border-teal-400 hover:text-teal-400 transition shrink-0"
+        class="xl:hidden p-2.5 min-w-[42px] min-h-[42px] flex items-center justify-center rounded-lg border border-slate-700/80 text-slate-200 hover:border-teal-400 hover:text-teal-400 transition shrink-0"
         aria-label="Toggle navigation menu"
         aria-expanded="false"
         aria-controls="mobile-menu"
@@ -267,24 +293,24 @@
     </div>
 
     <!-- Mobile Menu Drawer -->
-    <div id="mobile-menu" class="hidden xl:hidden border-t border-slate-800/80 bg-[#0f172a]/95 px-6 py-4">
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-sm text-slate-300">
-        <a href="#about" class="mobile-nav-link py-1 hover:text-teal-400 transition">About</a>
-        <a href="#skills" class="mobile-nav-link py-1 hover:text-teal-400 transition">Skills</a>
-        <a href="#experience" class="mobile-nav-link py-1 hover:text-teal-400 transition">Experience</a>
-        <a href="#projects" class="mobile-nav-link py-1 hover:text-teal-400 transition">Projects</a>
-        <a href="#organization" class="mobile-nav-link py-1 hover:text-teal-400 transition">Organization</a>
-        <a href="#achievements" class="mobile-nav-link py-1 hover:text-teal-400 transition">Achievements</a>
-        <a href="#education" class="mobile-nav-link py-1 hover:text-teal-400 transition">Education</a>
-        <a href="#certifications" class="mobile-nav-link py-1 hover:text-teal-400 transition">Certifications</a>
-        <a href="#publications" class="mobile-nav-link py-1 hover:text-teal-400 transition">Publications</a>
-        <a href="#contact" class="mobile-nav-link py-1 hover:text-teal-400 transition">Contact</a>
+    <div id="mobile-menu" class="hidden xl:hidden border-t border-slate-800/80 bg-[#0f172a]/98 px-4 sm:px-6 py-4 shadow-xl">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm font-medium text-slate-300">
+        <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-teal-500/10 hover:text-teal-400 transition">About</a>
+        <a href="#skills" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-teal-500/10 hover:text-teal-400 transition">Skills</a>
+        <a href="#experience" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-teal-500/10 hover:text-teal-400 transition">Experience</a>
+        <a href="#projects" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-teal-500/10 hover:text-teal-400 transition">Projects</a>
+        <a href="#organization" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-teal-500/10 hover:text-teal-400 transition">Organization</a>
+        <a href="#achievements" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-teal-500/10 hover:text-teal-400 transition">Achievements</a>
+        <a href="#education" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-teal-500/10 hover:text-teal-400 transition">Education</a>
+        <a href="#certifications" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-teal-500/10 hover:text-teal-400 transition">Certifications</a>
+        <a href="#publications" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-teal-500/10 hover:text-teal-400 transition">Publications</a>
+        <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-lg bg-teal-500/10 text-teal-400 font-semibold transition">Contact</a>
       </div>
     </div>
   </nav>
 
   <!-- Hero Section -->
-  <header class="relative w-full min-h-screen flex items-center overflow-hidden">
+  <header class="relative w-full min-h-[92vh] sm:min-h-screen flex items-center overflow-hidden">
     <img
       id="hero-bg-display"
       class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300"
@@ -293,28 +319,28 @@
     >
     <div class="hero-overlay absolute inset-0"></div>
 
-    <div class="relative z-10 w-full max-w-6xl mx-auto px-6 py-32">
-      <p class="text-teal-400 font-semibold mb-3 tracking-wide uppercase text-xs md:text-sm">Hello, I'm</p>
-      <h1 id="hero-name-display" class="text-2xl sm:text-4xl lg:text-5xl xl:text-[3.35rem] sm:whitespace-nowrap font-extrabold mb-4 tracking-tight leading-tight text-slate-100 skeleton-pulse">
+    <div class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-16 sm:py-32">
+      <p class="text-teal-400 font-semibold mb-2.5 tracking-wide uppercase text-xs md:text-sm">Hello, I'm</p>
+      <h1 id="hero-name-display" class="text-2xl sm:text-4xl lg:text-5xl xl:text-[3.35rem] break-words font-extrabold mb-3 sm:mb-4 tracking-tight leading-tight text-slate-100 skeleton-pulse">
         Loading Portfolio...
       </h1>
-      <p id="hero-title-display" class="text-lg md:text-2xl text-slate-300 mb-6 max-w-2xl leading-relaxed">
+      <p id="hero-title-display" class="text-base sm:text-lg md:text-2xl text-slate-300 mb-5 sm:mb-6 max-w-2xl leading-relaxed">
         Memuat profil profesional langsung dari Google Spreadsheet...
       </p>
 
-      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-400 mb-8">
-        <span class="flex items-center gap-1.5">
-          <i data-lucide="map-pin" class="w-4 h-4 text-teal-400"></i>
-          <span id="hero-location-display">—</span>
+      <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-x-5 sm:gap-y-2 text-xs sm:text-sm text-slate-400 mb-7 sm:mb-8">
+        <span class="flex items-center gap-2 py-0.5">
+          <i data-lucide="map-pin" class="w-4 h-4 text-teal-400 shrink-0"></i>
+          <span id="hero-location-display" class="break-words">—</span>
         </span>
         <span id="hero-quick-contacts" class="contents"></span>
       </div>
 
-      <div class="flex flex-wrap gap-4">
-        <a href="#projects" class="inline-flex items-center gap-2 px-7 py-3 rounded-lg font-semibold bg-teal-600 text-white hover:bg-teal-500 transition">
+      <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto">
+        <a href="#projects" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-3 rounded-xl sm:rounded-lg font-semibold bg-teal-600 text-white hover:bg-teal-500 transition text-sm sm:text-base min-h-[48px]">
           <span>View Projects</span>
         </a>
-        <a href="#contact" class="inline-flex items-center gap-2 px-7 py-3 rounded-lg font-medium border border-teal-400/75 text-teal-300 hover:bg-teal-400/10 transition">
+        <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-3 rounded-xl sm:rounded-lg font-medium border border-teal-400/75 text-teal-300 hover:bg-teal-400/10 transition text-sm sm:text-base min-h-[48px]">
           <span>Contact Me</span>
         </a>
       </div>
@@ -323,9 +349,9 @@
 
   <main>
     <!-- 1. About -->
-    <section id="about" class="py-24 px-6">
-      <div class="max-w-6xl mx-auto grid md:grid-cols-5 gap-12 items-center fade-in">
-        <div class="md:col-span-2">
+    <section id="about" class="py-16 sm:py-24 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-5 gap-8 sm:gap-12 items-center fade-in">
+        <div class="md:col-span-2 max-w-xs sm:max-w-sm md:max-w-none mx-auto w-full">
           <img
             id="about-img-display"
             class="w-full rounded-2xl shadow-2xl object-cover aspect-[3/4] border border-slate-700/70 bg-slate-900"
@@ -336,27 +362,27 @@
         </div>
 
         <div class="md:col-span-3">
-          <h2 id="about-heading-display" class="text-3xl font-bold mb-6 text-slate-100">About Me</h2>
-          <p id="about-text-display" class="text-slate-300 leading-relaxed mb-8 text-base text-justify">
+          <h2 id="about-heading-display" class="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6 text-slate-100">About Me</h2>
+          <p id="about-text-display" class="text-slate-300 leading-relaxed mb-7 sm:mb-8 text-sm sm:text-base">
             Memuat deskripsi profil dari Google Spreadsheet...
           </p>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div class="stat-box text-center p-4 rounded-xl">
-              <div id="stat-gpa-display" class="text-2xl font-bold text-teal-400">—</div>
-              <div class="text-xs text-slate-400 mt-1">GPA / 4.00</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            <div class="stat-box text-center p-3.5 sm:p-4 rounded-xl">
+              <div id="stat-gpa-display" class="text-xl sm:text-2xl font-bold text-teal-400">—</div>
+              <div class="text-[11px] sm:text-xs text-slate-400 mt-1">GPA / 4.00</div>
             </div>
-            <div class="stat-box text-center p-4 rounded-xl">
-              <div id="stat-projects-display" class="text-2xl font-bold text-teal-400">—</div>
-              <div class="text-xs text-slate-400 mt-1">Engineering Projects</div>
+            <div class="stat-box text-center p-3.5 sm:p-4 rounded-xl">
+              <div id="stat-projects-display" class="text-xl sm:text-2xl font-bold text-teal-400">—</div>
+              <div class="text-[11px] sm:text-xs text-slate-400 mt-1">Engineering Projects</div>
             </div>
-            <div class="stat-box text-center p-4 rounded-xl">
-              <div id="stat-awards-display" class="text-2xl font-bold text-teal-400">—</div>
-              <div class="text-xs text-slate-400 mt-1">National / Expo Awards</div>
+            <div class="stat-box text-center p-3.5 sm:p-4 rounded-xl">
+              <div id="stat-awards-display" class="text-xl sm:text-2xl font-bold text-teal-400">—</div>
+              <div class="text-[11px] sm:text-xs text-slate-400 mt-1">National / Expo Awards</div>
             </div>
-            <div class="stat-box text-center p-4 rounded-xl">
-              <div id="stat-intern-display" class="text-2xl font-bold text-teal-400">—</div>
-              <div class="text-xs text-slate-400 mt-1">Industrial Internship</div>
+            <div class="stat-box text-center p-3.5 sm:p-4 rounded-xl">
+              <div id="stat-intern-display" class="text-xl sm:text-2xl font-bold text-teal-400">—</div>
+              <div class="text-[11px] sm:text-xs text-slate-400 mt-1">Industrial Internship</div>
             </div>
           </div>
         </div>
@@ -366,42 +392,42 @@
     <div class="section-divider max-w-5xl mx-auto"></div>
 
     <!-- 2. Skills -->
-    <section id="skills" class="py-24 px-6">
+    <section id="skills" class="py-16 sm:py-24 px-4 sm:px-6">
       <div class="max-w-6xl mx-auto">
-        <h2 id="skills-heading-display" class="text-3xl font-bold text-center mb-16 text-slate-100 fade-in">Technical Skills</h2>
-        <div id="skills-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        <h2 id="skills-heading-display" class="text-2xl sm:text-3xl font-bold text-center mb-10 sm:mb-16 text-slate-100 fade-in">Technical Skills</h2>
+        <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"></div>
       </div>
     </section>
 
     <div class="section-divider max-w-5xl mx-auto"></div>
 
     <!-- 3. Experience -->
-    <section id="experience" class="py-24 px-6">
+    <section id="experience" class="py-16 sm:py-24 px-4 sm:px-6">
       <div class="max-w-4xl mx-auto">
-        <h2 id="exp-heading-display" class="text-3xl font-bold text-center mb-16 text-slate-100 fade-in">Industrial Experience</h2>
-        <div id="experience-list" class="space-y-12"></div>
+        <h2 id="exp-heading-display" class="text-2xl sm:text-3xl font-bold text-center mb-10 sm:mb-16 text-slate-100 fade-in">Industrial Experience</h2>
+        <div id="experience-list" class="space-y-10 sm:space-y-12"></div>
       </div>
     </section>
 
     <div class="section-divider max-w-5xl mx-auto"></div>
 
     <!-- 4. Projects -->
-    <section id="projects" class="py-24 px-6">
+    <section id="projects" class="py-16 sm:py-24 px-4 sm:px-6">
       <div class="max-w-6xl mx-auto">
-        <div class="text-center mb-16 fade-in">
-          <h2 id="projects-heading-display" class="text-3xl font-bold text-slate-100">Projects</h2>
-          <p class="text-sm text-slate-400 mt-2">Click any project card to inspect full documentation &amp; photo evidence.</p>
+        <div class="text-center mb-10 sm:mb-16 fade-in">
+          <h2 id="projects-heading-display" class="text-2xl sm:text-3xl font-bold text-slate-100">Projects</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-2">Tap any project card to inspect full documentation &amp; photo evidence.</p>
         </div>
-        <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
       </div>
     </section>
 
     <div class="section-divider max-w-5xl mx-auto"></div>
 
     <!-- 5. Organization -->
-    <section id="organization" class="py-24 px-6">
+    <section id="organization" class="py-16 sm:py-24 px-4 sm:px-6">
       <div class="max-w-4xl mx-auto">
-        <h2 id="org-heading-display" class="text-3xl font-bold text-center mb-12 text-slate-100 fade-in">Organizational Experience</h2>
+        <h2 id="org-heading-display" class="text-2xl sm:text-3xl font-bold text-center mb-10 sm:mb-12 text-slate-100 fade-in">Organizational Experience</h2>
         <div id="organization-list" class="space-y-8"></div>
       </div>
     </section>
@@ -409,19 +435,19 @@
     <div class="section-divider max-w-5xl mx-auto"></div>
 
     <!-- 6. Achievements -->
-    <section id="achievements" class="py-24 px-6">
+    <section id="achievements" class="py-16 sm:py-24 px-4 sm:px-6">
       <div class="max-w-4xl mx-auto">
-        <h2 id="achievements-heading-display" class="text-3xl font-bold text-center mb-12 text-slate-100 fade-in">Achievements</h2>
-        <div id="achievements-grid" class="grid md:grid-cols-2 gap-6"></div>
+        <h2 id="achievements-heading-display" class="text-2xl sm:text-3xl font-bold text-center mb-10 sm:mb-12 text-slate-100 fade-in">Achievements</h2>
+        <div id="achievements-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6"></div>
       </div>
     </section>
 
     <div class="section-divider max-w-5xl mx-auto"></div>
 
     <!-- 7. Education -->
-    <section id="education" class="py-24 px-6">
+    <section id="education" class="py-16 sm:py-24 px-4 sm:px-6">
       <div class="max-w-4xl mx-auto">
-        <h2 id="edu-heading-display" class="text-3xl font-bold text-center mb-12 text-slate-100 fade-in">Education</h2>
+        <h2 id="edu-heading-display" class="text-2xl sm:text-3xl font-bold text-center mb-10 sm:mb-12 text-slate-100 fade-in">Education</h2>
         <div id="education-list" class="space-y-8"></div>
       </div>
     </section>
@@ -429,85 +455,85 @@
     <div class="section-divider max-w-5xl mx-auto"></div>
 
     <!-- 8. Certifications -->
-    <section id="certifications" class="py-24 px-6">
+    <section id="certifications" class="py-16 sm:py-24 px-4 sm:px-6">
       <div class="max-w-4xl mx-auto">
-        <h2 id="cert-heading-display" class="text-3xl font-bold text-center mb-12 text-slate-100 fade-in">Certifications</h2>
-        <div id="certifications-grid" class="grid lg:grid-cols-2 gap-5 fade-in"></div>
+        <h2 id="cert-heading-display" class="text-2xl sm:text-3xl font-bold text-center mb-10 sm:mb-12 text-slate-100 fade-in">Certifications</h2>
+        <div id="certifications-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 fade-in"></div>
       </div>
     </section>
 
     <div class="section-divider max-w-5xl mx-auto"></div>
 
     <!-- 9. Publications -->
-    <section id="publications" class="py-24 px-6">
+    <section id="publications" class="py-16 sm:py-24 px-4 sm:px-6">
       <div class="max-w-6xl mx-auto">
-        <h2 id="pub-heading-display" class="text-3xl font-bold text-center mb-16 text-slate-100 fade-in">Scientific Publications &amp; Intellectual Property</h2>
-        <div id="publications-grid" class="grid md:grid-cols-2 gap-8"></div>
+        <h2 id="pub-heading-display" class="text-2xl sm:text-3xl font-bold text-center mb-10 sm:mb-16 text-slate-100 fade-in">Scientific Publications &amp; Intellectual Property</h2>
+        <div id="publications-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"></div>
       </div>
     </section>
 
     <div class="section-divider max-w-5xl mx-auto"></div>
 
-    <!-- 10. Contact -->
-    <section id="contact" class="py-24 px-6">
-      <div class="max-w-4xl mx-auto text-center fade-in">
-        <h2 id="contact-heading-display" class="text-3xl font-bold mb-6 text-slate-100">Let's Connect</h2>
-        <p id="contact-text-display" class="text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed"></p>
-        <div id="contact-links-grid" class="flex flex-wrap justify-center gap-4"></div>
+    <!-- 10. Contact (Dioptimalkan untuk HP & Anti-404) -->
+    <section id="contact" class="py-16 sm:py-24 px-4 sm:px-6">
+      <div class="max-w-3xl mx-auto text-center fade-in">
+        <h2 id="contact-heading-display" class="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6 text-slate-100">Let's Connect</h2>
+        <p id="contact-text-display" class="text-sm sm:text-base text-slate-400 mb-8 sm:mb-10 max-w-2xl mx-auto leading-relaxed"></p>
+        <div id="contact-links-grid" class="flex flex-col sm:flex-row sm:flex-wrap justify-center items-stretch sm:items-center gap-3 sm:gap-4"></div>
       </div>
     </section>
   </main>
 
   <!-- Certificate / Document Viewer Modal -->
-  <div id="cert-viewer-modal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-slate-950/90 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="cert-viewer-title">
-    <div class="w-full max-w-4xl rounded-2xl bg-[#1e293b] border border-teal-500/40 shadow-2xl overflow-hidden">
-      <div class="px-5 py-4 bg-[#0f172a] border-b border-slate-800 flex items-center justify-between gap-3">
-        <div>
-          <span id="cert-viewer-number" class="text-xs font-mono text-teal-400"></span>
-          <h3 id="cert-viewer-title" class="text-lg font-bold text-slate-100">Dokumen</h3>
+  <div id="cert-viewer-modal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-slate-950/90 backdrop-blur-sm p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="cert-viewer-title">
+    <div class="w-full max-w-4xl max-h-[92dvh] flex flex-col rounded-2xl bg-[#1e293b] border border-teal-500/40 shadow-2xl overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 sm:py-4 bg-[#0f172a] border-b border-slate-800 flex items-center justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <span id="cert-viewer-number" class="text-xs font-mono text-teal-400 block truncate"></span>
+          <h3 id="cert-viewer-title" class="text-base sm:text-lg font-bold text-slate-100 truncate">Dokumen</h3>
         </div>
-        <div class="flex items-center gap-2">
-          <a id="cert-viewer-external" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 text-xs font-semibold text-slate-200 hover:border-teal-400 hover:text-teal-300 transition">
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="cert-viewer-external" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-700 text-xs font-semibold text-slate-200 hover:border-teal-400 hover:text-teal-300 transition">
             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            <span>Buka Tab Baru</span>
+            <span class="hidden sm:inline">Buka Tab Baru</span>
           </a>
-          <button type="button" id="cert-viewer-close" class="p-1.5 rounded-lg text-slate-400 hover:text-teal-300 hover:bg-slate-800 transition" aria-label="Tutup">
+          <button type="button" id="cert-viewer-close" class="p-2 rounded-lg text-slate-400 hover:text-teal-300 hover:bg-slate-800 transition" aria-label="Tutup">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
       </div>
-      <div id="cert-viewer-body" class="p-4 md:p-5 bg-slate-950/60"></div>
+      <div id="cert-viewer-body" class="p-3 sm:p-5 bg-slate-950/60 overflow-y-auto"></div>
     </div>
   </div>
 
   <!-- Project Gallery Lightbox -->
-  <div id="project-lightbox" class="project-lightbox fixed inset-0 z-[60] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="gallery-heading">
-    <div class="relative w-full max-w-4xl rounded-2xl bg-[#1e293b] border border-teal-500/30 p-5 md:p-6 shadow-2xl">
-      <button type="button" id="gallery-close" class="absolute right-4 top-4 p-1.5 rounded-lg text-slate-300 hover:text-teal-300 hover:bg-slate-800 transition" aria-label="Close gallery">
+  <div id="project-lightbox" class="project-lightbox fixed inset-0 z-[60] hidden items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="gallery-heading">
+    <div class="relative w-full max-w-4xl max-h-[92dvh] overflow-y-auto rounded-2xl bg-[#1e293b] border border-teal-500/30 p-4 sm:p-6 shadow-2xl">
+      <button type="button" id="gallery-close" class="absolute right-3 top-3 sm:right-4 sm:top-4 p-2 rounded-lg text-slate-300 hover:text-teal-300 hover:bg-slate-800 transition" aria-label="Close gallery">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
 
-      <div class="flex flex-wrap items-center gap-2 mb-1 pr-8">
-        <h2 id="gallery-heading" class="text-xl md:text-2xl font-bold text-slate-100">Project Evidence Gallery</h2>
+      <div class="flex flex-wrap items-center gap-2 mb-1 pr-10">
+        <h2 id="gallery-heading" class="text-lg sm:text-2xl font-bold text-slate-100">Project Evidence Gallery</h2>
         <span id="gallery-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300">0 Foto Bukti</span>
       </div>
-      <p id="gallery-caption" class="text-sm text-teal-300/90 mb-3 min-h-[1.25rem]"></p>
+      <p id="gallery-caption" class="text-xs sm:text-sm text-teal-300/90 mb-3 min-h-[1.25rem]"></p>
 
       <div id="gallery-stage" class="gallery-main rounded-xl bg-slate-950/60 border border-slate-700/70">
-        <img id="gallery-main-photo" class="gallery-photo w-full h-64 md:h-96 object-cover rounded-xl" src="" alt="Project evidence">
+        <img id="gallery-main-photo" class="gallery-photo w-full h-56 sm:h-72 md:h-96 object-cover rounded-xl" src="" alt="Project evidence">
       </div>
 
-      <div id="gallery-thumbs-container" class="gallery-thumbs flex flex-wrap gap-2.5 mt-3"></div>
+      <div id="gallery-thumbs-container" class="gallery-thumbs flex gap-2 overflow-x-auto pb-1 mt-3"></div>
 
-      <h3 id="lightbox-proj-title" class="font-bold text-lg mt-4 text-slate-100"></h3>
-      <p id="lightbox-proj-desc" class="text-sm text-slate-400 mt-1"></p>
+      <h3 id="lightbox-proj-title" class="font-bold text-base sm:text-lg mt-3 sm:mt-4 text-slate-100"></h3>
+      <p id="lightbox-proj-desc" class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed"></p>
 
-      <div class="flex items-center justify-between mt-5 pt-4 border-t border-slate-700/70">
-        <button type="button" id="gallery-prev" class="px-4 py-2 rounded-lg border border-slate-600 text-slate-200 hover:border-teal-400 hover:text-teal-400 transition" aria-label="Previous photo">
+      <div class="flex items-center justify-between mt-4 pt-3.5 border-t border-slate-700/70">
+        <button type="button" id="gallery-prev" class="px-4 py-2.5 rounded-lg border border-slate-600 text-slate-200 hover:border-teal-400 hover:text-teal-400 transition" aria-label="Previous photo">
           <i data-lucide="chevron-left" class="w-5 h-5"></i>
         </button>
-        <span id="gallery-counter" class="text-sm text-slate-400" aria-live="polite">1 / 1</span>
-        <button type="button" id="gallery-next" class="px-4 py-2 rounded-lg border border-slate-600 text-slate-200 hover:border-teal-400 hover:text-teal-400 transition" aria-label="Next photo">
+        <span id="gallery-counter" class="text-xs sm:text-sm text-slate-400 font-medium" aria-live="polite">1 / 1</span>
+        <button type="button" id="gallery-next" class="px-4 py-2.5 rounded-lg border border-slate-600 text-slate-200 hover:border-teal-400 hover:text-teal-400 transition" aria-label="Next photo">
           <i data-lucide="chevron-right" class="w-5 h-5"></i>
         </button>
       </div>
@@ -515,19 +541,19 @@
   </div>
 
   <!-- Login Admin Modal -->
-  <div id="login-modal" class="fixed inset-0 z-[75] hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+  <div id="login-modal" class="fixed inset-0 z-[75] hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
     <div class="w-full max-w-md rounded-2xl bg-[#1e293b] border border-teal-500/40 shadow-2xl overflow-hidden">
-      <div class="px-6 py-4 bg-[#0f172a] border-b border-slate-800 flex items-center justify-between">
+      <div class="px-5 py-4 bg-[#0f172a] border-b border-slate-800 flex items-center justify-between">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-teal-500/20 text-teal-300">Cloud Auth</span>
-          <h2 id="login-modal-title" class="text-xl font-bold text-slate-100 mt-1">Login Admin</h2>
+          <h2 id="login-modal-title" class="text-lg sm:text-xl font-bold text-slate-100 mt-1">Login Admin</h2>
         </div>
-        <button type="button" id="login-close-x" class="p-1.5 rounded-lg text-slate-400 hover:text-teal-300 hover:bg-slate-800 transition" aria-label="Tutup Login Admin">
+        <button type="button" id="login-close-x" class="p-2 rounded-lg text-slate-400 hover:text-teal-300 hover:bg-slate-800 transition" aria-label="Tutup Login Admin">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <form id="login-form" class="p-6 space-y-4">
+      <form id="login-form" class="p-5 sm:p-6 space-y-4">
         <p class="text-xs text-slate-400 leading-relaxed">
           Verifikasi akun Admin berstatus <strong class="text-slate-200">Aktif</strong> langsung melalui Google Spreadsheet.
         </p>
@@ -557,12 +583,12 @@
           <input id="login-password" type="password" autocomplete="current-password" placeholder="Masukkan password admin" class="admin-input" required>
         </div>
 
-        <div class="pt-2 flex flex-col sm:flex-row gap-3">
-          <button type="submit" id="login-submit-btn" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 disabled:bg-slate-700 disabled:text-slate-400 disabled:cursor-not-allowed text-sm font-semibold text-white transition">
+        <div class="pt-2 flex flex-col sm:flex-row gap-2.5 sm:gap-3">
+          <button type="submit" id="login-submit-btn" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 sm:py-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 disabled:bg-slate-700 disabled:text-slate-400 disabled:cursor-not-allowed text-sm font-semibold text-white transition">
             <i data-lucide="log-in" class="w-4 h-4"></i>
             <span id="login-submit-label">Masuk</span>
           </button>
-          <button type="button" id="login-back-home-btn" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-slate-600 hover:border-teal-400 text-sm font-semibold text-slate-200 hover:text-teal-300 transition">
+          <button type="button" id="login-back-home-btn" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 sm:py-2.5 rounded-lg border border-slate-600 hover:border-teal-400 text-sm font-semibold text-slate-200 hover:text-teal-300 transition">
             <i data-lucide="arrow-left" class="w-4 h-4"></i>
             <span>Kembali ke Beranda</span>
           </button>
@@ -572,18 +598,18 @@
   </div>
 
   <!-- Ubah Username & Password Login Admin Modal -->
-  <div id="change-cred-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-slate-950/90 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="change-cred-title">
+  <div id="change-cred-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-slate-950/90 backdrop-blur-sm p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="change-cred-title">
     <div class="w-full max-w-md rounded-2xl bg-[#1e293b] border border-teal-500/40 shadow-2xl overflow-hidden">
-      <div class="px-6 py-4 bg-[#0f172a] border-b border-slate-800 flex items-center justify-between">
+      <div class="px-5 py-4 bg-[#0f172a] border-b border-slate-800 flex items-center justify-between">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300">Keamanan Login</span>
-          <h3 id="change-cred-title" class="text-lg font-bold text-slate-100 mt-1">Ubah Username &amp; Password</h3>
+          <h3 id="change-cred-title" class="text-base sm:text-lg font-bold text-slate-100 mt-1">Ubah Username &amp; Password</h3>
         </div>
-        <button type="button" id="cred-modal-close" class="p-1.5 rounded-lg text-slate-400 hover:text-teal-300 hover:bg-slate-800 transition">
+        <button type="button" id="cred-modal-close" class="p-2 rounded-lg text-slate-400 hover:text-teal-300 hover:bg-slate-800 transition">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <form id="change-cred-form" class="p-6 space-y-4">
+      <form id="change-cred-form" class="p-5 sm:p-6 space-y-3.5 max-h-[80dvh] overflow-y-auto">
         <p class="text-xs text-slate-400">Kredensial login baru akan diperbarui langsung ke sheet <strong class="text-slate-200">Accounts</strong> di Google Spreadsheet.</p>
         <p id="cred-status-msg" class="text-xs hidden"></p>
         <div>
@@ -603,26 +629,27 @@
           <input id="confirm-password-input" type="password" autocomplete="new-password" minlength="6" placeholder="Ulangi password baru" class="admin-input" required>
         </div>
         <div class="pt-2 flex justify-end gap-2">
-          <button type="button" id="cred-cancel-btn" class="px-4 py-2 rounded-lg border border-slate-700 text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">Batal</button>
-          <button type="submit" id="cred-submit-btn" class="px-5 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">Simpan Perubahan</button>
+          <button type="button" id="cred-cancel-btn" class="px-4 py-2.5 rounded-lg border border-slate-700 text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">Batal</button>
+          <button type="submit" id="cred-submit-btn" class="px-5 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">Simpan Perubahan</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- Admin CMS Modal (10 Menu) -->
-  <div id="admin-modal" class="fixed inset-0 z-[70] hidden bg-slate-950/85 backdrop-blur-sm p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
-    <div class="max-w-5xl mx-auto my-6 rounded-2xl bg-[#1e293b] border border-teal-500/40 shadow-2xl overflow-hidden">
-      <div class="px-6 py-4 bg-[#0f172a] border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+  <div id="admin-modal" class="fixed inset-0 z-[70] hidden bg-slate-950/85 backdrop-blur-sm p-2 sm:p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div class="max-w-5xl mx-auto my-2 sm:my-6 rounded-2xl bg-[#1e293b] border border-teal-500/40 shadow-2xl overflow-hidden">
+      <div class="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#0f172a] border-b border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-teal-500/20 text-teal-300">Cloud Admin Studio</span>
-          <h2 id="admin-modal-title" class="text-xl font-bold text-slate-100 mt-1">Portfolio Content Manager</h2>
+          <h2 id="admin-modal-title" class="text-lg sm:text-xl font-bold text-slate-100 mt-1">Portfolio Content Manager</h2>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <span id="admin-status-badge" class="text-xs text-emerald-400 hidden">Tersimpan</span>
           <button type="button" id="open-change-cred-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-amber-500/50 bg-amber-500/10 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 transition">
             <i data-lucide="user-cog" class="w-4 h-4"></i>
-            <span>Ubah Username &amp; Password</span>
+            <span class="hidden sm:inline">Ubah Username &amp; Password</span>
+            <span class="sm:hidden">Akun</span>
           </button>
           <button type="button" id="admin-logout-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-rose-500/50 bg-rose-500/10 text-xs font-semibold text-rose-300 hover:bg-rose-500/20 transition">
             <i data-lucide="log-out" class="w-4 h-4"></i>
@@ -635,20 +662,20 @@
       </div>
 
       <!-- 10 Menu Tabs -->
-      <div id="admin-tabs" class="px-6 py-3 bg-[#162032] border-b border-slate-800 flex gap-2 overflow-x-auto text-xs font-semibold">
-        <button type="button" data-admin-tab="about" class="admin-tab-btn px-3 py-1.5 rounded-lg bg-teal-600 text-white shrink-0">About</button>
-        <button type="button" data-admin-tab="skills" class="admin-tab-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Skills</button>
-        <button type="button" data-admin-tab="experience" class="admin-tab-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Experience</button>
-        <button type="button" data-admin-tab="projects" class="admin-tab-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Projects</button>
-        <button type="button" data-admin-tab="organization" class="admin-tab-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Organization</button>
-        <button type="button" data-admin-tab="achievements" class="admin-tab-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Achievements</button>
-        <button type="button" data-admin-tab="education" class="admin-tab-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Education</button>
-        <button type="button" data-admin-tab="certifications" class="admin-tab-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Certifications</button>
-        <button type="button" data-admin-tab="publications" class="admin-tab-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Publications</button>
-        <button type="button" data-admin-tab="contact" class="admin-tab-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Contact</button>
+      <div id="admin-tabs" class="px-4 sm:px-6 py-2.5 bg-[#162032] border-b border-slate-800 flex gap-2 overflow-x-auto text-xs font-semibold">
+        <button type="button" data-admin-tab="about" class="admin-tab-btn px-3 py-2 rounded-lg bg-teal-600 text-white shrink-0">About</button>
+        <button type="button" data-admin-tab="skills" class="admin-tab-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Skills</button>
+        <button type="button" data-admin-tab="experience" class="admin-tab-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Experience</button>
+        <button type="button" data-admin-tab="projects" class="admin-tab-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Projects</button>
+        <button type="button" data-admin-tab="organization" class="admin-tab-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Organization</button>
+        <button type="button" data-admin-tab="achievements" class="admin-tab-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Achievements</button>
+        <button type="button" data-admin-tab="education" class="admin-tab-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Education</button>
+        <button type="button" data-admin-tab="certifications" class="admin-tab-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Certifications</button>
+        <button type="button" data-admin-tab="publications" class="admin-tab-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Publications</button>
+        <button type="button" data-admin-tab="contact" class="admin-tab-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Contact</button>
       </div>
 
-      <form id="admin-form" class="p-6 space-y-6 max-h-[68vh] overflow-y-auto">
+      <form id="admin-form" class="p-4 sm:p-6 space-y-6 max-h-[64dvh] overflow-y-auto">
         <!-- 1. About + Logo Brand + Foto Latar Hero -->
         <div data-admin-panel="about" class="admin-panel space-y-4">
           <div class="grid md:grid-cols-3 gap-4">
@@ -673,18 +700,18 @@
                 <input id="f-logo-url" type="text" class="admin-input" data-field="logoUrl" placeholder="https://... atau upload logo">
                 <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer shrink-0 transition">
                   <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                  <span>Upload Logo</span>
+                  <span>Upload</span>
                   <input type="file" accept="image/*" class="hidden" id="upload-logo-img-input">
                 </label>
               </div>
             </div>
             <div>
-              <label class="admin-label" for="f-hero-bg">Foto Latar Beranda / Hero Background (URL atau Upload Foto / Dokumen)</label>
+              <label class="admin-label" for="f-hero-bg">Foto Latar Beranda / Hero Background</label>
               <div class="flex gap-2">
-                <input id="f-hero-bg" type="text" class="admin-input" data-field="heroBgImg" placeholder="https://... atau upload foto/dokumen latar">
+                <input id="f-hero-bg" type="text" class="admin-input" data-field="heroBgImg" placeholder="https://... atau upload latar">
                 <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer shrink-0 transition">
                   <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                  <span>Upload Latar</span>
+                  <span>Upload</span>
                   <input type="file" accept="image/*,.pdf,.doc,.docx" class="hidden" id="upload-hero-bg-input">
                 </label>
               </div>
@@ -701,7 +728,7 @@
               <input id="f-about-heading" type="text" class="admin-input" data-field="aboutHeading">
             </div>
             <div>
-              <label class="admin-label" for="f-about-img">Foto Profil About (URL atau Upload Foto / Dokumen ke Drive)</label>
+              <label class="admin-label" for="f-about-img">Foto Profil About</label>
               <div class="flex gap-2">
                 <input id="f-about-img" type="text" class="admin-input" data-field="aboutImg" placeholder="https://...">
                 <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer shrink-0 transition">
@@ -716,7 +743,7 @@
             <label class="admin-label" for="f-about-text">About Description</label>
             <textarea id="f-about-text" class="admin-input admin-textarea" data-field="aboutText"></textarea>
           </div>
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
             <div>
               <label class="admin-label" for="f-stat-gpa">Stat 1 (GPA)</label>
               <input id="f-stat-gpa" type="text" class="admin-input" data-field="statGpa">
@@ -739,11 +766,11 @@
         <!-- 2. Skills -->
         <div data-admin-panel="skills" class="admin-panel hidden space-y-4">
           <div class="flex flex-wrap items-end justify-between gap-3">
-            <div class="flex-1 min-w-[220px]">
+            <div class="flex-1 min-w-[200px]">
               <label class="admin-label" for="f-skills-heading">Section Heading</label>
               <input id="f-skills-heading" type="text" class="admin-input" data-field="skillsHeading">
             </div>
-            <button type="button" id="add-skill-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
+            <button type="button" id="add-skill-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
               <i data-lucide="plus" class="w-4 h-4"></i>
               <span>Tambah Skill</span>
             </button>
@@ -754,11 +781,11 @@
         <!-- 3. Experience -->
         <div data-admin-panel="experience" class="admin-panel hidden space-y-4">
           <div class="flex flex-wrap items-end justify-between gap-3">
-            <div class="flex-1 min-w-[220px]">
+            <div class="flex-1 min-w-[200px]">
               <label class="admin-label" for="f-exp-heading">Section Heading</label>
               <input id="f-exp-heading" type="text" class="admin-input" data-field="expHeading">
             </div>
-            <button type="button" id="add-exp-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
+            <button type="button" id="add-exp-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
               <i data-lucide="plus" class="w-4 h-4"></i>
               <span>Tambah Pengalaman</span>
             </button>
@@ -769,11 +796,11 @@
         <!-- 4. Projects -->
         <div data-admin-panel="projects" class="admin-panel hidden space-y-4">
           <div class="flex flex-wrap items-end justify-between gap-3">
-            <div class="flex-1 min-w-[220px]">
+            <div class="flex-1 min-w-[200px]">
               <label class="admin-label" for="f-projects-heading">Section Heading</label>
               <input id="f-projects-heading" type="text" class="admin-input" data-field="projectsHeading">
             </div>
-            <button type="button" id="add-project-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
+            <button type="button" id="add-project-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
               <i data-lucide="plus" class="w-4 h-4"></i>
               <span>Tambah Proyek</span>
             </button>
@@ -784,11 +811,11 @@
         <!-- 5. Organization -->
         <div data-admin-panel="organization" class="admin-panel hidden space-y-4">
           <div class="flex flex-wrap items-end justify-between gap-3">
-            <div class="flex-1 min-w-[220px]">
+            <div class="flex-1 min-w-[200px]">
               <label class="admin-label" for="f-org-heading">Section Heading</label>
               <input id="f-org-heading" type="text" class="admin-input" data-field="orgHeading">
             </div>
-            <button type="button" id="add-org-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
+            <button type="button" id="add-org-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
               <i data-lucide="plus" class="w-4 h-4"></i>
               <span>Tambah Organisasi</span>
             </button>
@@ -799,11 +826,11 @@
         <!-- 6. Achievements -->
         <div data-admin-panel="achievements" class="admin-panel hidden space-y-4">
           <div class="flex flex-wrap items-end justify-between gap-3">
-            <div class="flex-1 min-w-[220px]">
+            <div class="flex-1 min-w-[200px]">
               <label class="admin-label" for="f-achieve-heading">Section Heading</label>
               <input id="f-achieve-heading" type="text" class="admin-input" data-field="achievementsHeading">
             </div>
-            <button type="button" id="add-achieve-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
+            <button type="button" id="add-achieve-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
               <i data-lucide="plus" class="w-4 h-4"></i>
               <span>Tambah Prestasi</span>
             </button>
@@ -814,11 +841,11 @@
         <!-- 7. Education -->
         <div data-admin-panel="education" class="admin-panel hidden space-y-4">
           <div class="flex flex-wrap items-end justify-between gap-3">
-            <div class="flex-1 min-w-[220px]">
+            <div class="flex-1 min-w-[200px]">
               <label class="admin-label" for="f-edu-heading">Section Heading</label>
               <input id="f-edu-heading" type="text" class="admin-input" data-field="eduHeading">
             </div>
-            <button type="button" id="add-edu-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
+            <button type="button" id="add-edu-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
               <i data-lucide="plus" class="w-4 h-4"></i>
               <span>Tambah Pendidikan</span>
             </button>
@@ -829,11 +856,11 @@
         <!-- 8. Certifications -->
         <div data-admin-panel="certifications" class="admin-panel hidden space-y-4">
           <div class="flex flex-wrap items-end justify-between gap-3">
-            <div class="flex-1 min-w-[220px]">
+            <div class="flex-1 min-w-[200px]">
               <label class="admin-label" for="f-cert-heading">Section Heading</label>
               <input id="f-cert-heading" type="text" class="admin-input" data-field="certHeading">
             </div>
-            <button type="button" id="add-cert-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
+            <button type="button" id="add-cert-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
               <i data-lucide="plus" class="w-4 h-4"></i>
               <span>Tambah Sertifikasi</span>
             </button>
@@ -844,11 +871,11 @@
         <!-- 9. Publications -->
         <div data-admin-panel="publications" class="admin-panel hidden space-y-4">
           <div class="flex flex-wrap items-end justify-between gap-3">
-            <div class="flex-1 min-w-[220px]">
+            <div class="flex-1 min-w-[200px]">
               <label class="admin-label" for="f-pub-heading">Section Heading</label>
               <input id="f-pub-heading" type="text" class="admin-input" data-field="pubHeading">
             </div>
-            <button type="button" id="add-pub-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
+            <button type="button" id="add-pub-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
               <i data-lucide="plus" class="w-4 h-4"></i>
               <span>Tambah Publikasi / HKI</span>
             </button>
@@ -859,11 +886,11 @@
         <!-- 10. Contact -->
         <div data-admin-panel="contact" class="admin-panel hidden space-y-4">
           <div class="flex flex-wrap items-end justify-between gap-3">
-            <div class="flex-1 min-w-[220px]">
+            <div class="flex-1 min-w-[200px]">
               <label class="admin-label" for="f-contact-heading">Section Heading</label>
               <input id="f-contact-heading" type="text" class="admin-input" data-field="contactHeading">
             </div>
-            <button type="button" id="add-contact-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
+            <button type="button" id="add-contact-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
               <i data-lucide="plus" class="w-4 h-4"></i>
               <span>Tambah Kontak</span>
             </button>
@@ -876,21 +903,21 @@
         </div>
       </form>
 
-      <div class="px-6 py-4 bg-[#0f172a] border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+      <div class="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#0f172a] border-t border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex flex-wrap gap-2">
-          <button type="button" id="admin-export-btn" class="px-4 py-2 rounded-lg border border-slate-700 text-xs font-semibold text-slate-300 hover:border-teal-400 hover:text-teal-300 transition">
+          <button type="button" id="admin-export-btn" class="px-3.5 py-2 rounded-lg border border-slate-700 text-xs font-semibold text-slate-300 hover:border-teal-400 hover:text-teal-300 transition">
             Export JSON
           </button>
-          <label class="px-4 py-2 rounded-lg border border-slate-700 text-xs font-semibold text-slate-300 hover:border-teal-400 hover:text-teal-300 cursor-pointer transition">
+          <label class="px-3.5 py-2 rounded-lg border border-slate-700 text-xs font-semibold text-slate-300 hover:border-teal-400 hover:text-teal-300 cursor-pointer transition">
             <span>Import JSON</span>
             <input type="file" id="admin-import-input" accept="application/json,.json" class="hidden">
           </label>
         </div>
-        <div class="flex gap-2">
-          <button type="button" id="admin-cancel-btn" class="px-4 py-2 rounded-lg border border-slate-700 text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">
-            Kembali ke Beranda
+        <div class="flex gap-2 w-full sm:w-auto justify-end">
+          <button type="button" id="admin-cancel-btn" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-lg border border-slate-700 text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">
+            Kembali
           </button>
-          <button type="submit" form="admin-form" id="admin-save-btn" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-teal-600 text-xs font-semibold text-white hover:bg-teal-500 transition">
+          <button type="submit" form="admin-form" id="admin-save-btn" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-lg bg-teal-600 text-xs font-semibold text-white hover:bg-teal-500 transition">
             <i data-lucide="save" class="w-4 h-4"></i>
             <span>Simpan Semua</span>
           </button>
@@ -900,12 +927,47 @@
   </div>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-800/80 py-8 px-6 text-center">
-    <p id="footer-copy-display" class="text-sm text-slate-500">&copy; 2026 Portfolio. Powered by Google Cloud &amp; Spreadsheet.</p>
+  <footer class="border-t border-slate-800/80 py-8 px-4 sm:px-6 text-center">
+    <p id="footer-copy-display" class="text-xs sm:text-sm text-slate-500">&copy; 2026 Portfolio. Powered by Google Cloud &amp; Spreadsheet.</p>
   </footer>
 
   <script>
     lucide.createIcons();
+
+    /* ==========================================================================
+       TOAST HELPER (COPY DI HP)
+       ========================================================================== */
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('copy-toast');
+      const text = document.getElementById('copy-toast-text');
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('inline-flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('inline-flex');
+      }, 2200);
+    }
+
+    function copyTextToClipboard(text, label) {
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(`${label || 'Kontak'} disalin!`);
+        }).catch(() => {});
+      } else {
+        const tmp = document.createElement('textarea');
+        tmp.value = text;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+        showToast(`${label || 'Kontak'} disalin!`);
+      }
+    }
 
     /* ==========================================================================
        SPLASH SCREEN
@@ -1162,6 +1224,78 @@
     }
 
     /* ==========================================================================
+       NORMALISASI LINK KONTAK (ANTI 404 DI HP & DESKTOP)
+       ========================================================================== */
+    function formatContactHref(contact) {
+      const type = String(contact?.type || '').toLowerCase();
+      let rawVal = String(contact?.value || '').trim();
+      const rawLabel = String(contact?.label || '').trim();
+
+      if (!rawVal) rawVal = rawLabel;
+      if (!rawVal) return '#contact';
+
+      // 1. Jika sudah berformat valid (mailto:, tel:, http://, https://)
+      if (/^(mailto:|tel:|https?:\/\/)/i.test(rawVal)) {
+        return rawVal;
+      }
+
+      // 2. Deteksi Email (mengandung @ dan domain, bukan handle sosmed @user)
+      if (type === 'email' || (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawVal))) {
+        return `mailto:${rawVal.replace(/^mailto:/i, '')}`;
+      }
+
+      // 3. Deteksi Nomor HP / WhatsApp (misal: 081958701441 atau +62819...)
+      const digitsOnly = rawVal.replace(/[\s\-().+]/g, '');
+      if (type === 'phone' || (/^\d{8,15}$/.test(digitsOnly))) {
+        let waNum = digitsOnly;
+        if (waNum.startsWith('0')) {
+          waNum = '62' + waNum.slice(1);
+        }
+        return `https://wa.me/${waNum}`;
+      }
+
+      // 4. Deteksi Instagram (label atau value mengarah ke Instagram)
+      const isIgLabel = /instagram/i.test(rawLabel) || /instagram/i.test(rawVal);
+      if (isIgLabel && !rawVal.includes('.')) {
+        const handle = rawVal.replace(/^@/, '').trim();
+        return `https://www.instagram.com/${handle}/`;
+      }
+
+      // 5. Deteksi LinkedIn
+      if (type === 'linkedin' && !rawVal.includes('.')) {
+        const handle = rawVal.replace(/^@/, '').trim();
+        return `https://www.linkedin.com/in/${handle}/`;
+      }
+
+      // 6. URL tanpa protokol (misal: "instagram.com/user" atau "linkedin.com/in/user")
+      if (rawVal.includes('.')) {
+        return `https://${rawVal.replace(/^\/+/, '')}`;
+      }
+
+      // Fallback aman agar tidak pernah menghasilkan relative path 404
+      return `https://www.google.com/search?q=${encodeURIComponent(rawVal)}`;
+    }
+
+    function getRawCopyValue(contact) {
+      const val = String(contact?.value || '').trim();
+      const label = String(contact?.label || '').trim();
+      if (val.startsWith('mailto:')) return val.replace(/^mailto:/i, '');
+      if (val.startsWith('tel:')) return val.replace(/^tel:/i, '');
+      if (val.includes('wa.me/')) return label || val.replace(/^https?:\/\/wa\.me\//i, '+');
+      return label || val;
+    }
+
+    function contactIconName(contact) {
+      const type = String(contact?.type || '').toLowerCase();
+      const text = `${contact?.label || ''} ${contact?.value || ''}`.toLowerCase();
+      if (text.includes('instagram')) return 'instagram';
+      if (type === 'linkedin' || text.includes('linkedin')) return 'linkedin';
+      if (type === 'phone' || text.includes('wa.me') || /^\+?\d[\d\s-]{7,}$/.test(text.trim())) return 'phone';
+      if (type === 'web' || text.startsWith('http')) return 'globe';
+      return 'mail';
+    }
+
+    /* ==========================================================================
        RENDER BERANDA WEBSITE
        ========================================================================== */
     function setText(id, value) {
@@ -1174,23 +1308,17 @@
       if (el) el.setAttribute(attr, value ?? '');
     }
 
-    function contactIconName(type) {
-      if (type === 'linkedin') return 'linkedin';
-      if (type === 'phone') return 'phone';
-      if (type === 'web') return 'globe';
-      return 'mail';
-    }
-
     function renderHeroAndContact(data) {
       const contacts = Array.isArray(data.contacts) ? data.contacts : [];
       const heroQuick = document.getElementById('hero-quick-contacts');
       if (heroQuick) {
         heroQuick.innerHTML = contacts.map((c) => {
-          const isExternal = c.type === 'linkedin' || c.type === 'web' || String(c.value).startsWith('http');
+          const href = formatContactHref(c);
+          const isExternal = href.startsWith('http');
           const targetAttr = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
           return `
-            <a href="${escapeHtml(c.value)}"${targetAttr} class="flex items-center gap-1.5 hover:text-teal-400 transition">
-              <i data-lucide="${contactIconName(c.type)}" class="w-4 h-4 text-teal-400"></i>
+            <a href="${escapeHtml(href)}"${targetAttr} class="inline-flex items-center gap-2 py-1 hover:text-teal-400 transition break-all sm:break-normal">
+              <i data-lucide="${contactIconName(c)}" class="w-4 h-4 text-teal-400 shrink-0"></i>
               <span>${escapeHtml(c.label || c.value)}</span>
             </a>
           `;
@@ -1200,25 +1328,48 @@
       const contactGrid = document.getElementById('contact-links-grid');
       if (contactGrid) {
         contactGrid.innerHTML = contacts.map((c) => {
-          const isExternal = c.type === 'linkedin' || c.type === 'web' || String(c.value).startsWith('http');
+          const href = formatContactHref(c);
+          const isExternal = href.startsWith('http');
           const targetAttr = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+          const copyText = getRawCopyValue(c);
+          const displayLabel = c.label || c.value;
           return `
-            <a href="${escapeHtml(c.value)}"${targetAttr} class="flex items-center gap-2 px-5 py-3 bg-[#1e293b] border border-slate-700/70 rounded-lg hover:border-teal-400 transition text-sm text-slate-200">
-              <i data-lucide="${contactIconName(c.type)}" class="w-4 h-4 text-teal-400"></i>
-              <span>${escapeHtml(c.label || c.value)}</span>
-            </a>
+            <div class="flex items-stretch w-full sm:w-auto rounded-xl bg-[#1e293b] border border-slate-700/70 hover:border-teal-400 transition overflow-hidden shadow-sm">
+              <a href="${escapeHtml(href)}"${targetAttr} class="flex-1 flex items-center justify-center sm:justify-start gap-2.5 px-4 sm:px-5 py-3.5 sm:py-3 min-h-[48px] text-sm font-medium text-slate-200 hover:text-teal-400 transition min-w-0">
+                <i data-lucide="${contactIconName(c)}" class="w-4 h-4 text-teal-400 shrink-0"></i>
+                <span class="truncate">${escapeHtml(displayLabel)}</span>
+              </a>
+              <button
+                type="button"
+                data-copy-val="${escapeHtml(copyText)}"
+                data-copy-label="${escapeHtml(displayLabel)}"
+                title="Salin ${escapeHtml(displayLabel)}"
+                aria-label="Salin ${escapeHtml(displayLabel)}"
+                class="px-3.5 border-l border-slate-700/70 text-slate-400 hover:text-teal-400 hover:bg-teal-500/10 flex items-center justify-center transition shrink-0 cursor-pointer"
+              >
+                <i data-lucide="copy" class="w-4 h-4"></i>
+              </button>
+            </div>
           `;
         }).join('');
       }
     }
 
+    document.getElementById('contact-links-grid').addEventListener('click', (e) => {
+      const copyBtn = e.target.closest('[data-copy-val]');
+      if (copyBtn) {
+        e.preventDefault();
+        copyTextToClipboard(copyBtn.dataset.copyVal, copyBtn.dataset.copyLabel);
+      }
+    });
+
     function renderSkills(skills) {
       const grid = document.getElementById('skills-grid');
       if (!grid) return;
       grid.innerHTML = skills.map((s) => `
-        <div class="work-card p-6 rounded-2xl">
-          <div class="text-3xl mb-4" aria-hidden="true">${escapeHtml(s.icon || '⚡')}</div>
-          <h3 class="font-bold text-lg mb-3 text-slate-100">${escapeHtml(s.title)}</h3>
+        <div class="work-card p-5 sm:p-6 rounded-2xl">
+          <div class="text-2xl sm:text-3xl mb-3 sm:mb-4" aria-hidden="true">${escapeHtml(s.icon || '⚡')}</div>
+          <h3 class="font-bold text-base sm:text-lg mb-2 sm:mb-3 text-slate-100">${escapeHtml(s.title)}</h3>
           <p class="text-sm text-slate-400 leading-relaxed">${escapeHtml(s.desc)}</p>
         </div>
       `).join('');
@@ -1231,18 +1382,18 @@
         const bullets = Array.isArray(exp.bullets) ? exp.bullets.filter(Boolean) : [];
         const imgSrc = normalizeImageUrl(exp.img);
         return `
-          <div class="space-y-6">
+          <div class="space-y-5 sm:space-y-6">
             ${imgSrc ? `
               <div class="overflow-hidden rounded-2xl border border-slate-700/70 shadow-2xl">
-                <img class="w-full h-64 md:h-80 object-cover" loading="lazy" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(exp.title)}">
+                <img class="w-full h-52 sm:h-64 md:h-80 object-cover" loading="lazy" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(exp.title)}">
               </div>
             ` : ''}
-            <div class="border-l-2 border-teal-500 pl-6">
-              <p class="text-teal-400 text-sm font-medium">${escapeHtml(exp.period)}</p>
-              <h3 class="font-bold text-xl mt-1 text-slate-100">${escapeHtml(exp.title)}</h3>
-              ${exp.role ? `<p class="text-sm text-slate-300 mt-1.5 font-medium">${escapeHtml(exp.role)}</p>` : ''}
+            <div class="border-l-2 border-teal-500 pl-4 sm:pl-6">
+              <p class="text-teal-400 text-xs sm:text-sm font-medium">${escapeHtml(exp.period)}</p>
+              <h3 class="font-bold text-lg sm:text-xl mt-1 text-slate-100">${escapeHtml(exp.title)}</h3>
+              ${exp.role ? `<p class="text-xs sm:text-sm text-slate-300 mt-1.5 font-medium">${escapeHtml(exp.role)}</p>` : ''}
               ${bullets.length ? `
-                <ul class="mt-4 space-y-3 text-sm text-slate-400 leading-relaxed">
+                <ul class="mt-3.5 sm:mt-4 space-y-2.5 sm:space-y-3 text-sm text-slate-400 leading-relaxed">
                   ${bullets.map((b) => `
                     <li class="flex gap-2.5">
                       <span class="text-teal-400 mt-0.5 shrink-0"><i data-lucide="check-circle" class="w-4 h-4"></i></span>
@@ -1277,7 +1428,7 @@
             aria-label="Open ${escapeHtml(proj.title)} evidence gallery"
           >
             <div>
-              <div class="relative overflow-hidden h-44 bg-slate-900">
+              <div class="relative overflow-hidden h-44 sm:h-48 bg-slate-900">
                 ${coverImg ? `
                   <img
                     class="w-full h-full object-cover transition duration-300 group-hover:scale-105"
@@ -1291,13 +1442,13 @@
                   <span>${evidence.length} Foto Bukti</span>
                 </span>
               </div>
-              <div class="p-5 pb-3">
-                <h3 class="font-bold text-lg mb-2 text-slate-100 group-hover:text-teal-300 transition">${escapeHtml(proj.title)}</h3>
-                <p class="text-sm text-slate-400 leading-relaxed">${escapeHtml(proj.desc)}</p>
+              <div class="p-4 sm:p-5 pb-3">
+                <h3 class="font-bold text-base sm:text-lg mb-2 text-slate-100 group-hover:text-teal-300 transition">${escapeHtml(proj.title)}</h3>
+                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">${escapeHtml(proj.desc)}</p>
               </div>
             </div>
 
-            <div class="px-5 pb-5 pt-2">
+            <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-2">
               <div class="pt-3 border-t border-slate-700/60 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5">
                   ${previewThumbs.map((ev) => `
@@ -1305,12 +1456,12 @@
                       src="${escapeHtml(ev.url)}"
                       alt="${escapeHtml(ev.caption || proj.title)}"
                       loading="lazy"
-                      class="w-9 h-7 rounded object-cover border border-slate-700/90"
+                      class="w-8 h-6 sm:w-9 sm:h-7 rounded object-cover border border-slate-700/90"
                     >
                   `).join('')}
                   ${extraCount > 0 ? `<span class="text-[11px] font-semibold text-teal-300 px-1.5">+${extraCount}</span>` : ''}
                 </div>
-                <span class="text-xs font-semibold text-teal-400 group-hover:translate-x-0.5 transition inline-flex items-center gap-1">
+                <span class="text-xs font-semibold text-teal-400 group-hover:translate-x-0.5 transition inline-flex items-center gap-1 shrink-0">
                   <span>Lihat Bukti</span>
                   <span aria-hidden="true">→</span>
                 </span>
@@ -1328,18 +1479,18 @@
         const docUrl = String(org.docUrl ?? org.url ?? '').trim();
         const hasDoc = Boolean(docUrl);
         return `
-          <div class="border-l-2 border-teal-500 pl-6">
-            <p class="text-teal-400 text-sm font-medium">${escapeHtml(org.period)}</p>
-            <h3 class="font-bold text-xl mt-1 text-slate-100">${escapeHtml(org.title)}</h3>
-            ${org.role ? `<p class="text-sm text-teal-300 mt-1.5 font-semibold">${escapeHtml(org.role)}</p>` : ''}
+          <div class="border-l-2 border-teal-500 pl-4 sm:pl-6">
+            <p class="text-teal-400 text-xs sm:text-sm font-medium">${escapeHtml(org.period)}</p>
+            <h3 class="font-bold text-lg sm:text-xl mt-1 text-slate-100">${escapeHtml(org.title)}</h3>
+            ${org.role ? `<p class="text-xs sm:text-sm text-teal-300 mt-1.5 font-semibold">${escapeHtml(org.role)}</p>` : ''}
             <p class="text-sm text-slate-400 mt-2 leading-relaxed">${escapeHtml(org.desc)}</p>
             ${hasDoc ? `
               <div class="mt-3.5 flex flex-wrap items-center gap-2">
-                <button type="button" data-modal-org-idx="${idx}" class="inline-flex items-center gap-1.5 rounded-lg border border-teal-500/40 bg-teal-500/10 text-teal-300 hover:bg-teal-500/20 px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer">
+                <button type="button" data-modal-org-idx="${idx}" class="inline-flex items-center gap-1.5 rounded-lg border border-teal-500/40 bg-teal-500/10 text-teal-300 hover:bg-teal-500/20 px-3.5 py-2 text-xs font-semibold transition cursor-pointer">
                   <i data-lucide="file-image" class="w-3.5 h-3.5"></i>
                   <span>Lihat Bukti / Dokumentasi</span>
                 </button>
-                <a href="${escapeHtml(docUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-slate-700 text-slate-300 hover:border-teal-400 hover:text-teal-300 px-3 py-1.5 text-xs font-semibold transition">
+                <a href="${escapeHtml(docUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-slate-700 text-slate-300 hover:border-teal-400 hover:text-teal-300 px-3 py-2 text-xs font-semibold transition">
                   <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                   <span>Tab Baru</span>
                 </a>
@@ -1354,9 +1505,9 @@
       const grid = document.getElementById('achievements-grid');
       if (!grid) return;
       grid.innerHTML = achievements.map((ach) => `
-        <div class="work-card p-6 rounded-2xl">
-          <div class="text-3xl mb-3" aria-hidden="true">${escapeHtml(ach.icon || '🏆')}</div>
-          <h3 class="font-bold text-lg mb-2 text-slate-100">${escapeHtml(ach.title)}</h3>
+        <div class="work-card p-5 sm:p-6 rounded-2xl">
+          <div class="text-2xl sm:text-3xl mb-2.5 sm:mb-3" aria-hidden="true">${escapeHtml(ach.icon || '🏆')}</div>
+          <h3 class="font-bold text-base sm:text-lg mb-2 text-slate-100">${escapeHtml(ach.title)}</h3>
           <p class="text-sm text-slate-400 leading-relaxed">${escapeHtml(ach.desc)}</p>
         </div>
       `).join('');
@@ -1366,9 +1517,9 @@
       const list = document.getElementById('education-list');
       if (!list) return;
       list.innerHTML = educations.map((edu, idx) => `
-        <div class="border-l-2 ${idx === 0 ? 'border-teal-500' : 'border-slate-600'} pl-6">
-          <p class="${idx === 0 ? 'text-teal-400' : 'text-slate-400'} text-sm font-medium">${escapeHtml(edu.period)}</p>
-          <h3 class="font-bold text-xl mt-1 text-slate-100">${escapeHtml(edu.title)}</h3>
+        <div class="border-l-2 ${idx === 0 ? 'border-teal-500' : 'border-slate-600'} pl-4 sm:pl-6">
+          <p class="${idx === 0 ? 'text-teal-400' : 'text-slate-400'} text-xs sm:text-sm font-medium">${escapeHtml(edu.period)}</p>
+          <h3 class="font-bold text-lg sm:text-xl mt-1 text-slate-100">${escapeHtml(edu.title)}</h3>
           <p class="text-sm text-slate-400 mt-2 leading-relaxed">${escapeHtml(edu.desc)}</p>
         </div>
       `).join('');
@@ -1386,27 +1537,27 @@
         const embedInfo = buildDocumentEmbedInfo(cert.url);
 
         return `
-          <details class="group rounded-2xl border ${borderClass} bg-[#1e293b] p-5 transition hover:border-teal-400">
+          <details class="group rounded-2xl border ${borderClass} bg-[#1e293b] p-4 sm:p-5 transition hover:border-teal-400">
             <summary class="cursor-pointer list-none">
-              <div class="flex items-start justify-between gap-4">
+              <div class="flex items-start justify-between gap-3 sm:gap-4">
                 <div>
                   <p class="text-xs font-semibold uppercase tracking-wider text-teal-400">${escapeHtml(cert.period)}</p>
-                  <h3 class="mt-2 font-bold text-slate-100">${escapeHtml(cert.title)}</h3>
-                  <p class="mt-1 text-sm text-slate-400">${escapeHtml(cert.issuer)}</p>
+                  <h3 class="mt-1.5 font-bold text-sm sm:text-base text-slate-100">${escapeHtml(cert.title)}</h3>
+                  <p class="mt-1 text-xs sm:text-sm text-slate-400">${escapeHtml(cert.issuer)}</p>
                 </div>
-                <span class="text-teal-400 transition group-open:rotate-45 text-2xl leading-none">+</span>
+                <span class="text-teal-400 transition group-open:rotate-45 text-2xl leading-none shrink-0">+</span>
               </div>
             </summary>
-            <div class="mt-4 border-t border-slate-700/70 pt-4 text-sm text-slate-300">
+            <div class="mt-4 border-t border-slate-700/70 pt-4 text-xs sm:text-sm text-slate-300">
               <p><strong>Certificate Number:</strong> ${escapeHtml(cert.number)}</p>
               <p class="mt-2"><strong>Competency Focus:</strong> ${escapeHtml(cert.focus)}</p>
               ${hasDoc ? `
-                <div class="mt-4 flex flex-wrap items-center gap-2.5">
-                  <button type="button" data-inline-cert-idx="${idx}" class="inline-flex items-center gap-1.5 rounded-lg ${btnClass} px-4 py-2 font-semibold transition cursor-pointer">
+                <div class="mt-4 flex flex-wrap items-center gap-2">
+                  <button type="button" data-inline-cert-idx="${idx}" class="inline-flex items-center gap-1.5 rounded-lg ${btnClass} px-3.5 py-2 text-xs font-semibold transition cursor-pointer">
                     <i data-lucide="file-text" class="w-4 h-4"></i>
                     <span>Tampilkan Dokumen</span>
                   </button>
-                  <button type="button" data-modal-cert-idx="${idx}" class="inline-flex items-center gap-1.5 rounded-lg border border-teal-500/40 bg-teal-500/10 text-teal-300 hover:bg-teal-500/20 px-3.5 py-2 font-semibold transition cursor-pointer">
+                  <button type="button" data-modal-cert-idx="${idx}" class="inline-flex items-center gap-1.5 rounded-lg border border-teal-500/40 bg-teal-500/10 text-teal-300 hover:bg-teal-500/20 px-3 py-2 text-xs font-semibold transition cursor-pointer">
                     <i data-lucide="maximize-2" class="w-4 h-4"></i>
                     <span>Layar Penuh</span>
                   </button>
@@ -1416,13 +1567,13 @@
                 </div>
                 <div id="inline-cert-doc-${idx}" class="hidden mt-4 rounded-xl border border-slate-700/80 bg-[#0f172a] p-3 space-y-2.5">
                   <div class="flex items-center justify-between text-xs text-slate-400">
-                    <span class="font-semibold text-teal-300">Dokumen: ${escapeHtml(cert.title)}</span>
-                    <button type="button" data-hide-cert-idx="${idx}" class="text-slate-400 hover:text-rose-300 transition">Sembunyikan</button>
+                    <span class="font-semibold text-teal-300 truncate pr-2">Dokumen: ${escapeHtml(cert.title)}</span>
+                    <button type="button" data-hide-cert-idx="${idx}" class="text-slate-400 hover:text-rose-300 transition shrink-0">Sembunyikan</button>
                   </div>
                   <div class="rounded-lg overflow-hidden bg-slate-950 border border-slate-800">
                     ${embedInfo.type === 'drive'
-                      ? `<img src="${escapeHtml(embedInfo.imageSrc)}" alt="Dokumen ${escapeHtml(cert.title)}" loading="lazy" class="w-full max-h-80 object-contain bg-slate-950" onerror="this.replaceWith(Object.assign(document.createElement('iframe'),{src:'${escapeHtml(embedInfo.previewSrc)}',className:'w-full h-80 border-0'}))">`
-                      : `<iframe src="${escapeHtml(embedInfo.previewSrc)}" title="Dokumen ${escapeHtml(cert.title)}" class="w-full h-80 border-0"></iframe>`
+                      ? `<img src="${escapeHtml(embedInfo.imageSrc)}" alt="Dokumen ${escapeHtml(cert.title)}" loading="lazy" class="w-full max-h-80 object-contain bg-slate-950" onerror="this.replaceWith(Object.assign(document.createElement('iframe'),{src:'${escapeHtml(embedInfo.previewSrc)}',className:'w-full h-72 sm:h-80 border-0'}))">`
+                      : `<iframe src="${escapeHtml(embedInfo.previewSrc)}" title="Dokumen ${escapeHtml(cert.title)}" class="w-full h-72 sm:h-80 border-0"></iframe>`
                     }
                   </div>
                 </div>
@@ -1440,23 +1591,23 @@
         const isHki = pub.kind === 'hki' || Boolean(pub.appNum || pub.hkiTitle);
         return `
           <div class="work-card rounded-2xl overflow-hidden">
-            <div class="bg-teal-500/10 px-6 py-5 border-b border-slate-700/70">
+            <div class="bg-teal-500/10 px-5 sm:px-6 py-4 sm:py-5 border-b border-slate-700/70">
               <span class="text-xs font-bold bg-teal-500/20 text-teal-300 px-3 py-1 rounded-full">${escapeHtml(pub.badge || (isHki ? 'Intellectual Property' : 'Scientific Writing'))}</span>
-              <h3 class="font-bold text-xl mt-2 text-slate-100">${escapeHtml(pub.title)}</h3>
-              ${pub.subtitle ? `<p class="text-sm text-teal-300 mt-1 font-medium">${escapeHtml(pub.subtitle)}</p>` : ''}
+              <h3 class="font-bold text-lg sm:text-xl mt-2.5 text-slate-100">${escapeHtml(pub.title)}</h3>
+              ${pub.subtitle ? `<p class="text-xs sm:text-sm text-teal-300 mt-1 font-medium">${escapeHtml(pub.subtitle)}</p>` : ''}
             </div>
-            <div class="p-6">
+            <div class="p-5 sm:p-6">
               ${pub.desc ? `<p class="text-sm text-slate-300 leading-relaxed mb-5">${escapeHtml(pub.desc)}</p>` : ''}
               ${isHki ? `
-                <div class="space-y-3 text-sm mb-6">
-                  ${pub.hkiTitle ? `<div><p class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Title</p><p class="text-slate-200 mt-1 font-medium">${escapeHtml(pub.hkiTitle)}</p></div>` : ''}
-                  ${pub.appNum ? `<div><p class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Application Number</p><p class="text-teal-300 font-mono mt-1 font-semibold">${escapeHtml(pub.appNum)}</p></div>` : ''}
-                  ${pub.filingDate ? `<div><p class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Filing Date</p><p class="text-slate-200 mt-1">${escapeHtml(pub.filingDate)}</p></div>` : ''}
-                  ${pub.holder ? `<div><p class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Applicant / Holder</p><p class="text-slate-200 mt-1">${escapeHtml(pub.holder)}</p></div>` : ''}
-                  ${pub.status ? `<div><p class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Status</p><p class="text-teal-300 mt-1 font-semibold">${escapeHtml(pub.status)}</p></div>` : ''}
+                <div class="space-y-3 text-xs sm:text-sm mb-6">
+                  ${pub.hkiTitle ? `<div><p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wide">Title</p><p class="text-slate-200 mt-1 font-medium">${escapeHtml(pub.hkiTitle)}</p></div>` : ''}
+                  ${pub.appNum ? `<div><p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wide">Application Number</p><p class="text-teal-300 font-mono mt-1 font-semibold">${escapeHtml(pub.appNum)}</p></div>` : ''}
+                  ${pub.filingDate ? `<div><p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wide">Filing Date</p><p class="text-slate-200 mt-1">${escapeHtml(pub.filingDate)}</p></div>` : ''}
+                  ${pub.holder ? `<div><p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wide">Applicant / Holder</p><p class="text-slate-200 mt-1">${escapeHtml(pub.holder)}</p></div>` : ''}
+                  ${pub.status ? `<div><p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wide">Status</p><p class="text-teal-300 mt-1 font-semibold">${escapeHtml(pub.status)}</p></div>` : ''}
                 </div>
                 ${pub.link ? `
-                  <a href="${escapeHtml(pub.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold px-4 py-2 bg-teal-600/20 text-teal-300 border border-teal-500/40 rounded-lg hover:bg-teal-600/35 transition">
+                  <a href="${escapeHtml(pub.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center sm:justify-start gap-2 w-full sm:w-auto text-sm font-semibold px-4 py-2.5 bg-teal-600/20 text-teal-300 border border-teal-500/40 rounded-lg hover:bg-teal-600/35 transition">
                     <span>View on PDKI</span>
                     <span aria-hidden="true">→</span>
                   </a>
@@ -2018,7 +2169,7 @@
             type="button"
             data-edit-section="${section}"
             data-edit-idx="${idx}"
-            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-teal-500/40 bg-teal-500/10 text-teal-300 hover:bg-teal-500/20 text-xs font-semibold transition"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-teal-500/40 bg-teal-500/10 text-teal-300 hover:bg-teal-500/20 text-xs font-semibold transition"
           >
             <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
             <span>Edit</span>
@@ -2027,7 +2178,7 @@
             type="button"
             data-remove-section="${section}"
             data-remove-idx="${idx}"
-            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-rose-500/40 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 text-xs font-semibold transition"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-rose-500/40 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 text-xs font-semibold transition"
           >
             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
             <span>Hapus</span>
@@ -2136,7 +2287,7 @@
           <div class="rounded-xl bg-[#1e293b]/80 border border-slate-700/70 p-3.5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <p class="text-xs font-bold uppercase tracking-wider text-slate-200">Dokumentasi / Foto Bukti Proyek</p>
-              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer transition">
+              <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer transition">
                 <i data-lucide="upload" class="w-3.5 h-3.5"></i>
                 <span>Upload &amp; Kompres ke Drive</span>
                 <input type="file" accept="image/*" multiple class="hidden" data-upload-evidence-idx="${i}">
@@ -2146,22 +2297,22 @@
             <div class="grid sm:grid-cols-12 gap-2">
               <input type="text" placeholder="URL foto / link Google Drive" class="admin-input sm:col-span-6 text-xs" id="new-ev-url-${i}">
               <input type="text" placeholder="Keterangan foto" class="admin-input sm:col-span-4 text-xs" id="new-ev-cap-${i}">
-              <button type="button" data-add-evidence-idx="${i}" class="sm:col-span-2 px-3 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
+              <button type="button" data-add-evidence-idx="${i}" class="sm:col-span-2 px-3 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
                 + Tambah
               </button>
             </div>
 
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-1">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-1">
               ${p.evidence.map((ev, evIdx) => `
                 <div class="rounded-lg bg-[#0f172a] border border-slate-800 p-2 space-y-2">
                   <div class="relative h-24 rounded overflow-hidden bg-slate-900">
                     <img src="${escapeHtml(normalizeImageUrl(ev.url))}" alt="${escapeHtml(ev.caption || 'Bukti')}" class="w-full h-full object-cover">
-                    <button type="button" data-remove-ev-proj="${i}" data-remove-ev-idx="${evIdx}" title="Hapus foto" class="absolute top-1.5 right-1.5 p-1 rounded bg-rose-600/90 hover:bg-rose-500 text-white transition">
+                    <button type="button" data-remove-ev-proj="${i}" data-remove-ev-idx="${evIdx}" title="Hapus foto" class="absolute top-1.5 right-1.5 p-1.5 rounded bg-rose-600/90 hover:bg-rose-500 text-white transition">
                       <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                     </button>
                   </div>
-                  <input type="text" value="${escapeHtml(ev.caption || '')}" placeholder="Keterangan..." data-ev-cap-proj="${i}" data-ev-cap-idx="${evIdx}" class="admin-input text-xs py-1 px-2">
-                  <button type="button" data-set-cover-proj="${i}" data-set-cover-idx="${evIdx}" class="w-full text-[11px] py-1 rounded border border-slate-700 text-slate-300 hover:border-teal-400 hover:text-teal-300 transition">
+                  <input type="text" value="${escapeHtml(ev.caption || '')}" placeholder="Keterangan..." data-ev-cap-proj="${i}" data-ev-cap-idx="${evIdx}" class="admin-input text-xs py-1.5 px-2">
+                  <button type="button" data-set-cover-proj="${i}" data-set-cover-idx="${evIdx}" class="w-full text-[11px] py-1.5 rounded border border-slate-700 text-slate-300 hover:border-teal-400 hover:text-teal-300 transition">
                     Jadikan Sampul Utama
                   </button>
                 </div>
@@ -2400,7 +2551,7 @@
                 <option value="email" ${c.type === 'email' ? 'selected' : ''}>Email</option>
                 <option value="phone" ${c.type === 'phone' ? 'selected' : ''}>Phone / WhatsApp</option>
                 <option value="linkedin" ${c.type === 'linkedin' ? 'selected' : ''}>LinkedIn</option>
-                <option value="web" ${c.type === 'web' ? 'selected' : ''}>Website / Link</option>
+                <option value="web" ${c.type === 'web' ? 'selected' : ''}>Website / Sosmed</option>
               </select>
             </div>
             <div class="sm:col-span-4">
@@ -2408,8 +2559,8 @@
               <input type="text" class="admin-input" data-list="contacts" data-idx="${i}" data-prop="label" value="${escapeHtml(c.label)}">
             </div>
             <div class="sm:col-span-5">
-              <label class="admin-label">URL / mailto: / tel:</label>
-              <input type="text" class="admin-input" data-list="contacts" data-idx="${i}" data-prop="value" value="${escapeHtml(c.value)}">
+              <label class="admin-label">URL / Email / Nomor HP</label>
+              <input type="text" class="admin-input" data-list="contacts" data-idx="${i}" data-prop="value" value="${escapeHtml(c.value)}" placeholder="https://instagram.com/username">
             </div>
           </div>
         </div>
@@ -2455,7 +2606,7 @@
       const file = e.target.files?.[0];
       if (!file) return;
       const span = e.target.closest('label')?.querySelector('span');
-      const prev = span ? span.textContent : 'Upload Logo';
+      const prev = span ? span.textContent : 'Upload';
       e.target.disabled = true;
       if (span) span.textContent = 'Uploading...';
       try {
@@ -2474,7 +2625,7 @@
       const file = e.target.files?.[0];
       if (!file) return;
       const span = e.target.closest('label')?.querySelector('span');
-      const prev = span ? span.textContent : 'Upload Latar';
+      const prev = span ? span.textContent : 'Upload';
       e.target.disabled = true;
       if (span) span.textContent = 'Uploading...';
       try {
@@ -2948,8 +3099,8 @@
       setText('lightbox-proj-desc', proj.desc);
       setText('gallery-badge', `${evidence.length} Foto Bukti`);
       galleryThumbsContainer.innerHTML = evidence.map((ev, idx) => `
-        <button type="button" class="gallery-thumb rounded-lg overflow-hidden opacity-70 hover:opacity-100 transition" data-photo="${idx}">
-          <img class="w-20 h-14 object-cover" loading="lazy" src="${escapeHtml(normalizeImageUrl(ev.url))}" alt="${escapeHtml(ev.caption || proj.title)}">
+        <button type="button" class="gallery-thumb rounded-lg overflow-hidden opacity-70 hover:opacity-100 transition shrink-0" data-photo="${idx}">
+          <img class="w-16 h-12 sm:w-20 sm:h-14 object-cover" loading="lazy" src="${escapeHtml(normalizeImageUrl(ev.url))}" alt="${escapeHtml(ev.caption || proj.title)}">
         </button>
       `).join('');
       selectPhoto(0);
