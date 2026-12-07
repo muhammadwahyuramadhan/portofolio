@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth light-mode">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Engineering &amp; Industrial Automation Portfolio</title>
 
   <!-- PWA & Theme Meta -->
-  <meta name="theme-color" content="#0f172a">
+  <meta name="theme-color" content="#f8fafc">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -65,6 +65,9 @@
       z-index: 9999;
       transition: opacity 0.5s ease, visibility 0.5s ease;
     }
+    html.light-mode #splash-screen {
+      background: #f8fafc;
+    }
     .splash-logo {
       width: 110px;
       height: 110px;
@@ -75,6 +78,10 @@
       border-radius: 24px;
       animation: pulseLogo 1.4s ease-in-out infinite;
     }
+    html.light-mode .splash-logo {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: rgba(13, 148, 136, 0.35);
+    }
     .splash-title {
       color: #ffffff;
       font-family: 'Fira Sans', sans-serif;
@@ -82,6 +89,9 @@
       letter-spacing: 2.5px;
       font-size: 16px;
       margin: 0;
+    }
+    html.light-mode .splash-title {
+      color: #0f172a;
     }
     #splash-screen.hide {
       opacity: 0;
@@ -101,10 +111,10 @@
     .fade-in.visible { opacity: 1; transform: translateY(0); }
 
     .hero-overlay {
-      background: linear-gradient(125deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.88) 55%, rgba(15, 23, 42, 0.94) 100%);
+      background: linear-gradient(125deg, rgba(15, 23, 42, 0.90) 0%, rgba(30, 41, 59, 0.80) 55%, rgba(15, 23, 42, 0.88) 100%);
     }
     html.light-mode .hero-overlay {
-      background: linear-gradient(125deg, rgba(248, 250, 252, 0.94) 0%, rgba(241, 245, 249, 0.88) 55%, rgba(248, 250, 252, 0.95) 100%);
+      background: linear-gradient(125deg, rgba(248, 250, 252, 0.88) 0%, rgba(241, 245, 249, 0.78) 55%, rgba(248, 250, 252, 0.90) 100%);
     }
 
     .work-card {
@@ -208,13 +218,13 @@
         <button
           type="button"
           id="theme-toggle-btn"
-          title="Ganti Tema"
+          title="Ganti Tema Siang / Malam"
           aria-label="Toggle Dark or Light Mode"
           class="ml-2 sm:ml-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700/80 bg-slate-800/60 text-slate-300 hover:border-teal-400 hover:text-teal-400 transition text-xs font-medium cursor-pointer shrink-0"
         >
-          <i data-lucide="sun" id="theme-icon-sun" class="w-4 h-4 text-amber-400 shrink-0"></i>
-          <i data-lucide="moon" id="theme-icon-moon" class="w-4 h-4 text-teal-600 hidden shrink-0"></i>
-          <span id="theme-toggle-label" class="hidden sm:inline whitespace-nowrap">Light</span>
+          <i data-lucide="sun" id="theme-icon-sun" class="w-4 h-4 text-amber-400 hidden shrink-0"></i>
+          <i data-lucide="moon" id="theme-icon-moon" class="w-4 h-4 text-teal-600 shrink-0"></i>
+          <span id="theme-toggle-label" class="hidden sm:inline whitespace-nowrap">Dark</span>
         </button>
 
         <button
@@ -276,7 +286,8 @@
   <!-- Hero Section -->
   <header class="relative w-full min-h-screen flex items-center overflow-hidden">
     <img
-      class="absolute inset-0 w-full h-full object-cover"
+      id="hero-bg-display"
+      class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300"
       src="https://images.pexels.com/photos/8438865/pexels-photo-8438865.jpeg?auto=compress&cs=tinysrgb&w=1920"
       alt="Industrial Automation Background"
     >
@@ -638,7 +649,7 @@
       </div>
 
       <form id="admin-form" class="p-6 space-y-6 max-h-[68vh] overflow-y-auto">
-        <!-- 1. About + Logo Brand -->
+        <!-- 1. About + Logo Brand + Foto Latar Hero -->
         <div data-admin-panel="about" class="admin-panel space-y-4">
           <div class="grid md:grid-cols-3 gap-4">
             <div>
@@ -654,17 +665,32 @@
               <input id="f-hero-location" type="text" class="admin-input" data-field="heroLocation">
             </div>
           </div>
-          <div>
-            <label class="admin-label" for="f-logo-url">Logo Splash, Navbar &amp; Favicon (URL atau Upload Kompresi ke Drive)</label>
-            <div class="flex gap-2">
-              <input id="f-logo-url" type="text" class="admin-input" data-field="logoUrl" placeholder="https://... atau upload logo">
-              <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer shrink-0 transition">
-                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                <span>Upload Logo</span>
-                <input type="file" accept="image/*" class="hidden" id="upload-logo-img-input">
-              </label>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="admin-label" for="f-logo-url">Logo Splash, Navbar &amp; Favicon (URL atau Upload ke Drive)</label>
+              <div class="flex gap-2">
+                <input id="f-logo-url" type="text" class="admin-input" data-field="logoUrl" placeholder="https://... atau upload logo">
+                <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer shrink-0 transition">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                  <span>Upload Logo</span>
+                  <input type="file" accept="image/*" class="hidden" id="upload-logo-img-input">
+                </label>
+              </div>
+            </div>
+            <div>
+              <label class="admin-label" for="f-hero-bg">Foto Latar Beranda / Hero Background (URL atau Upload Foto / Dokumen)</label>
+              <div class="flex gap-2">
+                <input id="f-hero-bg" type="text" class="admin-input" data-field="heroBgImg" placeholder="https://... atau upload foto/dokumen latar">
+                <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer shrink-0 transition">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                  <span>Upload Latar</span>
+                  <input type="file" accept="image/*,.pdf,.doc,.docx" class="hidden" id="upload-hero-bg-input">
+                </label>
+              </div>
             </div>
           </div>
+
           <div>
             <label class="admin-label" for="f-hero-title">Hero Headline / Subtitle</label>
             <textarea id="f-hero-title" class="admin-input admin-textarea" data-field="heroTitle"></textarea>
@@ -675,13 +701,13 @@
               <input id="f-about-heading" type="text" class="admin-input" data-field="aboutHeading">
             </div>
             <div>
-              <label class="admin-label" for="f-about-img">Foto Profil About (URL atau Upload Kompresi ke Drive)</label>
+              <label class="admin-label" for="f-about-img">Foto Profil About (URL atau Upload Foto / Dokumen ke Drive)</label>
               <div class="flex gap-2">
                 <input id="f-about-img" type="text" class="admin-input" data-field="aboutImg" placeholder="https://...">
                 <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer shrink-0 transition">
                   <i data-lucide="upload" class="w-3.5 h-3.5"></i>
                   <span>Upload</span>
-                  <input type="file" accept="image/*" class="hidden" id="upload-about-img-input">
+                  <input type="file" accept="image/*,.pdf,.doc,.docx" class="hidden" id="upload-about-img-input">
                 </label>
               </div>
             </div>
@@ -930,12 +956,13 @@
     });
 
     /* ==========================================================================
-       TEMA GELAP / TERANG
+       TEMA SIANG (DEFAULT) / MALAM
        ========================================================================== */
     const themeToggleBtn = document.getElementById('theme-toggle-btn');
     const themeIconSun = document.getElementById('theme-icon-sun');
     const themeIconMoon = document.getElementById('theme-icon-moon');
     const themeToggleLabel = document.getElementById('theme-toggle-label');
+    const metaThemeColor = document.querySelector('meta[name="theme-color"]');
 
     function applyTheme(mode) {
       const isLight = mode === 'light';
@@ -943,7 +970,12 @@
       themeIconSun.classList.toggle('hidden', isLight);
       themeIconMoon.classList.toggle('hidden', !isLight);
       themeToggleLabel.textContent = isLight ? 'Dark' : 'Light';
+      if (metaThemeColor) {
+        metaThemeColor.setAttribute('content', isLight ? '#f8fafc' : '#0f172a');
+      }
     }
+
+    applyTheme('light');
 
     themeToggleBtn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -952,7 +984,7 @@
     });
 
     /* ==========================================================================
-       STATE IN-MEMORY (100% REAL-TIME CLOUD SPREADSHEET, TANPA HARDCODE SENSITIF)
+       STATE IN-MEMORY (100% REAL-TIME CLOUD SPREADSHEET)
        ========================================================================== */
     let adminAuthToken = '';
     let adminUsername = '';
@@ -962,11 +994,13 @@
     const LOCKOUT_DURATION_MS = 5 * 60 * 1000;
 
     const DEFAULT_LOGO_PATH = './logo-mwr.png';
+    const DEFAULT_HERO_BG = 'https://images.pexels.com/photos/8438865/pexels-photo-8438865.jpeg?auto=compress&cs=tinysrgb&w=1920';
 
     const EMPTY_PORTFOLIO_STRUCTURE = {
       heroName: '',
       brandLabel: 'PORTFOLIO',
       logoUrl: DEFAULT_LOGO_PATH,
+      heroBgImg: DEFAULT_HERO_BG,
       heroTitle: '',
       heroLocation: '',
       aboutHeading: 'About Me',
@@ -1095,6 +1129,7 @@
         ...p,
         brandLabel: p.brandLabel || 'PORTFOLIO',
         logoUrl: normalizeImageUrl(p.logoUrl) || DEFAULT_LOGO_PATH,
+        heroBgImg: normalizeImageUrl(p.heroBgImg) || DEFAULT_HERO_BG,
         aboutImg: normalizeImageUrl(p.aboutImg || EMPTY_PORTFOLIO_STRUCTURE.aboutImg),
         skills: Array.isArray(p.skills) ? p.skills : [],
         experiences: Array.isArray(p.experiences) ? p.experiences.map((e) => ({ ...e, img: normalizeImageUrl(e.img) })) : [],
@@ -1456,6 +1491,9 @@
       if (splashLogoImg) { splashLogoImg.style.display = ''; splashLogoImg.src = cleanLogo; }
       if (faviconLink) faviconLink.href = cleanLogo;
       if (appleIconLink) appleIconLink.href = cleanLogo;
+
+      const cleanHeroBg = normalizeImageUrl(data.heroBgImg) || DEFAULT_HERO_BG;
+      setAttr('hero-bg-display', 'src', cleanHeroBg);
 
       setText('hero-name-display', data.heroName || 'Portfolio');
       setText('hero-title-display', data.heroTitle || '');
@@ -2412,7 +2450,7 @@
       refreshAllAdminLists();
     }
 
-    /* Handler Upload Logo & Foto Profil About */
+    /* Handler Upload Logo, Foto Latar Hero & Foto Profil About */
     document.getElementById('upload-logo-img-input').addEventListener('change', async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -2423,6 +2461,26 @@
       try {
         const url = await uploadAssetToGoogleDrive(file, 'brand-logo', 512);
         document.getElementById('f-logo-url').value = url;
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        e.target.disabled = false;
+        e.target.value = '';
+        if (span) span.textContent = prev;
+      }
+    });
+
+    document.getElementById('upload-hero-bg-input').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const span = e.target.closest('label')?.querySelector('span');
+      const prev = span ? span.textContent : 'Upload Latar';
+      e.target.disabled = true;
+      if (span) span.textContent = 'Uploading...';
+      try {
+        const url = await uploadAssetToGoogleDrive(file, 'hero-background', 1920);
+        document.getElementById('f-hero-bg').value = url;
+        setAttr('hero-bg-display', 'src', normalizeImageUrl(url));
       } catch (err) {
         alert(err.message);
       } finally {
@@ -2694,6 +2752,8 @@
         const k = input.dataset.field;
         if (k === 'aboutImg') {
           updated[k] = normalizeImageUrl(input.value);
+        } else if (k === 'heroBgImg') {
+          updated[k] = normalizeImageUrl(input.value) || DEFAULT_HERO_BG;
         } else if (k === 'logoUrl') {
           updated[k] = normalizeImageUrl(input.value) || DEFAULT_LOGO_PATH;
         } else {
