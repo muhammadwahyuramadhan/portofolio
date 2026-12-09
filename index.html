@@ -60,15 +60,10 @@
     html.light-mode body { color: #0f172a; }
     h1, h2, h3 { font-family: 'Fira Sans', sans-serif; }
 
-    /* Rata kanan-kiri (Justify) rapi & rapat normal tanpa spasi renggang berlebihan */
+    /* Teks About rata kiri bersih seperti referensi */
     #about-text-display {
-      text-align: justify;
-      text-justify: auto;
-      word-spacing: normal;
-      letter-spacing: normal;
+      text-align: left;
       line-height: 1.65;
-      -webkit-hyphens: auto;
-      hyphens: auto;
       overflow-wrap: break-word;
     }
 
@@ -351,46 +346,48 @@
   </header>
 
   <main>
-    <!-- 1. About -->
+    <!-- 1. About (Layout Referensi: Foto Tinggi Penuh Kiri + Konten & Software Kanan + 4 Stat Bawah) -->
     <section id="about" class="py-16 sm:py-24 px-4 sm:px-6">
-      <div class="max-w-6xl mx-auto grid md:grid-cols-5 gap-8 sm:gap-12 items-center fade-in">
-        <div class="md:col-span-2 max-w-xs sm:max-w-sm md:max-w-none mx-auto w-full">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-7 sm:gap-10 md:items-stretch fade-in">
+        <div class="md:col-span-4 max-w-xs sm:max-w-sm md:max-w-none mx-auto w-full">
           <img
             id="about-img-display"
-            class="w-full rounded-2xl shadow-2xl object-cover aspect-[3/4] border border-slate-700/70 bg-slate-900"
+            class="w-full h-full min-h-[340px] sm:min-h-[420px] rounded-2xl shadow-xl object-cover object-top border border-slate-700/60 bg-slate-900"
             loading="lazy"
             src="https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=900"
             alt="Profile Portrait"
           >
         </div>
 
-        <div class="md:col-span-3">
-          <h2 id="about-heading-display" class="text-2xl sm:text-3xl font-bold mb-4 sm:mb-5 text-slate-100">About Me</h2>
-          <div id="about-text-display" class="text-slate-300 mb-6 text-sm sm:text-base">
-            Memuat deskripsi profil dari Database...
+        <div class="md:col-span-8 flex flex-col justify-between gap-6">
+          <div>
+            <h2 id="about-heading-display" class="text-2xl sm:text-3xl font-bold mb-4 text-slate-100">About Me</h2>
+            <div id="about-text-display" class="text-slate-300 text-sm sm:text-[15px]">
+              Memuat deskripsi profil dari Database...
+            </div>
+
+            <!-- Ikon / Logo Foto Software yang Digunakan (Model Kotak + Label di Bawah) -->
+            <div id="about-software-wrapper" class="hidden mt-6">
+              <p class="text-[11px] font-bold uppercase tracking-widest text-teal-400 mb-3">Software &amp; Tools</p>
+              <div id="about-software-list" class="flex flex-wrap items-start gap-4 sm:gap-5"></div>
+            </div>
           </div>
 
-          <!-- Ikon / Logo Foto Software yang Digunakan -->
-          <div id="about-software-wrapper" class="hidden mb-6 sm:mb-7">
-            <p class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-teal-400 mb-2.5">Software &amp; Tools</p>
-            <div id="about-software-list" class="flex flex-wrap items-center gap-2 sm:gap-2.5"></div>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-            <div class="stat-box text-center p-3.5 sm:p-4 rounded-xl">
-              <div id="stat-gpa-display" class="text-xl sm:text-2xl font-bold text-teal-400">—</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-3.5 pt-1">
+            <div class="stat-box text-center px-3 py-4 rounded-xl shadow-sm">
+              <div id="stat-gpa-display" class="text-xl sm:text-2xl font-extrabold text-teal-400">—</div>
               <div class="text-[11px] sm:text-xs text-slate-400 mt-1">GPA / 4.00</div>
             </div>
-            <div class="stat-box text-center p-3.5 sm:p-4 rounded-xl">
-              <div id="stat-projects-display" class="text-xl sm:text-2xl font-bold text-teal-400">—</div>
+            <div class="stat-box text-center px-3 py-4 rounded-xl shadow-sm">
+              <div id="stat-projects-display" class="text-xl sm:text-2xl font-extrabold text-teal-400">—</div>
               <div class="text-[11px] sm:text-xs text-slate-400 mt-1">Engineering Projects</div>
             </div>
-            <div class="stat-box text-center p-3.5 sm:p-4 rounded-xl">
-              <div id="stat-awards-display" class="text-xl sm:text-2xl font-bold text-teal-400">—</div>
+            <div class="stat-box text-center px-3 py-4 rounded-xl shadow-sm">
+              <div id="stat-awards-display" class="text-xl sm:text-2xl font-extrabold text-teal-400">—</div>
               <div class="text-[11px] sm:text-xs text-slate-400 mt-1">National / Expo Awards</div>
             </div>
-            <div class="stat-box text-center p-3.5 sm:p-4 rounded-xl">
-              <div id="stat-intern-display" class="text-xl sm:text-2xl font-bold text-teal-400">—</div>
+            <div class="stat-box text-center px-3 py-4 rounded-xl shadow-sm">
+              <div id="stat-intern-display" class="text-xl sm:text-2xl font-extrabold text-teal-400">—</div>
               <div class="text-[11px] sm:text-xs text-slate-400 mt-1">Industrial Internship</div>
             </div>
           </div>
@@ -1301,7 +1298,7 @@
 
         if (rawParagraphs.length > 1) {
           aboutTextEl.innerHTML = rawParagraphs
-            .map((p) => `<p class="mb-3 last:mb-0">${escapeHtml(p)}</p>`)
+            .map((p) => `<p class="mb-4 last:mb-0">${escapeHtml(p)}</p>`)
             .join('');
         } else {
           aboutTextEl.innerHTML = `<p>${escapeHtml(cleaned)}</p>`;
@@ -1325,12 +1322,16 @@
         const isImgUrl = /^(https?:\/\/|\.|\/|data:image)/i.test(logoRaw);
         const logoSrc = isImgUrl ? normalizeImageUrl(logoRaw) : '';
         return `
-          <div class="stat-box inline-flex items-center gap-2 px-3 py-1.5 rounded-xl shadow-sm hover:border-teal-400/60 transition" title="${escapeHtml(item.name)}">
-            ${logoSrc
-              ? `<img src="${escapeHtml(logoSrc)}" alt="${escapeHtml(item.name)}" loading="lazy" class="w-5 h-5 sm:w-6 sm:h-6 rounded object-contain shrink-0">`
-              : (logoRaw ? `<span class="text-sm sm:text-base leading-none shrink-0" aria-hidden="true">${escapeHtml(logoRaw)}</span>` : `<i data-lucide="cpu" class="w-4 h-4 text-teal-400 shrink-0"></i>`)
-            }
-            ${item.name ? `<span class="text-xs sm:text-sm font-medium text-slate-200 whitespace-nowrap">${escapeHtml(item.name)}</span>` : ''}
+          <div class="flex flex-col items-center gap-1.5 w-16 sm:w-20 group" title="${escapeHtml(item.name)}">
+            <div class="stat-box w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center p-2 shadow-sm group-hover:border-teal-400/60 transition">
+              ${logoSrc
+                ? `<img src="${escapeHtml(logoSrc)}" alt="${escapeHtml(item.name)}" loading="lazy" class="w-full h-full object-contain rounded">`
+                : (logoRaw
+                  ? `<span class="text-2xl sm:text-3xl leading-none" aria-hidden="true">${escapeHtml(logoRaw)}</span>`
+                  : `<i data-lucide="cpu" class="w-6 h-6 text-teal-400"></i>`)
+              }
+            </div>
+            ${item.name ? `<span class="text-[11px] sm:text-xs font-medium text-slate-300 text-center leading-tight line-clamp-2">${escapeHtml(item.name)}</span>` : ''}
           </div>
         `;
       }).join('');
@@ -2205,7 +2206,7 @@
           </div>
           <div>
             <label class="admin-label">Nama Software</label>
-            <input type="text" class="admin-input" data-list="aboutSoftware" data-idx="${i}" data-prop="name" value="${escapeHtml(sw.name)}" placeholder="Contoh: TIA Portal / AutoCAD">
+            <input type="text" class="admin-input" data-list="aboutSoftware" data-idx="${i}" data-prop="name" value="${escapeHtml(sw.name)}" placeholder="Contoh: GX work 3 / Mini Tab / Canva / Python">
           </div>
           <div>
             <label class="admin-label">Logo Foto (URL / Upload Drive) atau Emoji</label>
