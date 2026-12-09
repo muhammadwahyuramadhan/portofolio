@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" class="scroll-smooth light-mode">
+<html lang="en" class="scroll-smooth light-mode">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link id="dynamic-manifest-link" rel="manifest" href="./manifest.json">
 
-  <!-- Favicon & Apple Touch Icon (Logo Tab Browser) -->
+  <!-- Favicon & Apple Touch Icon -->
   <link id="favicon-link" rel="icon" type="image/png" href="./logo-mwr.png">
   <link id="apple-touch-icon-link" rel="apple-touch-icon" href="./logo-mwr.png">
 
@@ -60,7 +60,6 @@
     html.light-mode body { color: #0f172a; }
     h1, h2, h3 { font-family: 'Fira Sans', sans-serif; }
 
-    /* Teks About rata kiri bersih seperti referensi */
     #about-text-display {
       text-align: left;
       line-height: 1.65;
@@ -129,7 +128,7 @@
       background: linear-gradient(125deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 41, 59, 0.84) 55%, rgba(15, 23, 42, 0.90) 100%);
     }
     html.light-mode .hero-overlay {
-      background: linear-gradient(125deg, rgba(248, 250, 252, 0.90) 0%, rgba(241, 245, 249, 0.82) 55%, rgba(248, 250, 252, 0.92) 100%);
+      background: linear-gradient(125deg, rgba(248, 250, 252, 0.92) 0%, rgba(241, 245, 249, 0.85) 55%, rgba(248, 250, 252, 0.94) 100%);
     }
 
     .work-card {
@@ -174,7 +173,7 @@
     html.light-mode .border-slate-800, html.light-mode .border-slate-800\/90, html.light-mode .border-slate-800\/80, html.light-mode .border-slate-700\/80, html.light-mode .border-slate-700\/70, html.light-mode .border-slate-700\/60, html.light-mode .border-slate-700 { border-color: rgba(203, 213, 225, 0.9) !important; }
     html.light-mode .bg-slate-800 { background-color: #e2e8f0 !important; color: #1e293b !important; }
     html.light-mode .bg-slate-900 { background-color: #e2e8f0 !important; }
-    html.light-mode .bg-teal-600.text-white, html.light-mode .bg-teal-600 .text-white, html.light-mode .bg-slate-700.text-white, html.light-mode #admin-save-btn, html.light-mode #login-submit-btn:not(:disabled) { color: #ffffff !important; }
+    html.light-mode .bg-teal-600.text-white, html.light-mode .bg-teal-600 .text-white, html.light-mode .bg-emerald-600.text-white, html.light-mode .bg-slate-700.text-white, html.light-mode #admin-save-btn, html.light-mode #login-submit-btn:not(:disabled) { color: #ffffff !important; }
     html.light-mode .admin-input { background-color: #ffffff; color: #0f172a; border-color: rgba(148, 163, 184, 0.6); }
     html.light-mode .admin-label { color: #334155; }
 
@@ -217,21 +216,21 @@
     <p id="splash-brand-label" class="splash-title">PORTFOLIO</p>
   </div>
 
-  <!-- Navigation -->
+  <!-- Navigation (Streamlined 6-Item Recruiter Navigation) -->
   <nav class="fixed top-0 w-full z-40 bg-[#0f172a]/92 backdrop-blur-md border-b border-slate-800/90">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex justify-between items-center gap-2 sm:gap-6">
-      <div class="flex items-center gap-2.5 sm:gap-5 shrink-0 min-w-0">
-        <!-- Logo + Brand Trigger (Klik 3x atau Tahan untuk Login Admin) -->
+      <div class="flex items-center gap-2.5 sm:gap-4 shrink-0 min-w-0">
+        <!-- Logo + Brand Trigger (Triple-click or Hold for Admin Login) -->
         <button
           type="button"
           id="brand-admin-trigger"
-          title="Klik untuk ke atas • Klik 3x atau tahan untuk Login Admin"
+          title="Click to scroll top • Triple-click or hold for Admin Login"
           class="inline-flex items-center gap-2 text-slate-100 hover:text-teal-400 transition select-none cursor-pointer shrink-0 min-h-[40px]"
         >
           <img
             id="navbar-logo-img"
             src="./logo-mwr.png"
-            alt="Logo Portfolio"
+            alt="Portfolio Logo"
             onerror="this.style.display='none'"
             class="h-8 w-8 rounded-lg object-contain bg-slate-900/70 p-0.5 border border-teal-500/30 shrink-0"
           >
@@ -241,7 +240,7 @@
         <button
           type="button"
           id="theme-toggle-btn"
-          title="Ganti Tema Siang / Malam"
+          title="Switch Light / Dark Mode"
           aria-label="Toggle Dark or Light Mode"
           class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[38px] rounded-lg border border-slate-700/80 bg-slate-800/60 text-slate-300 hover:border-teal-400 hover:text-teal-400 transition text-xs font-medium cursor-pointer shrink-0"
         >
@@ -254,32 +253,28 @@
           type="button"
           id="install-pwa-btn"
           class="hidden items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[38px] rounded-lg border border-teal-500/40 bg-teal-500/15 text-teal-300 hover:bg-teal-500/25 transition text-xs font-semibold cursor-pointer shrink-0"
-          title="Install sebagai aplikasi"
+          title="Install as App"
         >
           <i data-lucide="download" class="w-3.5 h-3.5 shrink-0"></i>
           <span class="hidden md:inline whitespace-nowrap">Install App</span>
         </button>
       </div>
 
-      <!-- Desktop Navigation -->
-      <div class="hidden xl:flex gap-6 text-sm text-slate-300">
+      <!-- Desktop Navigation (6 Focused Links for HR & Engineering Managers) -->
+      <div class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
         <a href="#about" class="hover:text-teal-400 transition">About</a>
         <a href="#skills" class="hover:text-teal-400 transition">Skills</a>
         <a href="#experience" class="hover:text-teal-400 transition">Experience</a>
         <a href="#projects" class="hover:text-teal-400 transition">Projects</a>
-        <a href="#organization" class="hover:text-teal-400 transition">Organization</a>
-        <a href="#achievements" class="hover:text-teal-400 transition">Achievements</a>
-        <a href="#education" class="hover:text-teal-400 transition">Education</a>
-        <a href="#certifications" class="hover:text-teal-400 transition">Certifications</a>
-        <a href="#publications" class="hover:text-teal-400 transition">Publications</a>
-        <a href="#contact" class="hover:text-teal-400 transition">Contact</a>
+        <a href="#credentials" class="hover:text-teal-400 transition">Credentials</a>
+        <a href="#contact" class="px-3.5 py-1.5 rounded-lg bg-teal-500/15 border border-teal-500/40 text-teal-300 hover:bg-teal-500/25 transition">Contact</a>
       </div>
 
       <!-- Mobile Menu Button -->
       <button
         type="button"
         id="mobile-menu-toggle"
-        class="xl:hidden p-2.5 min-w-[42px] min-h-[42px] flex items-center justify-center rounded-lg border border-slate-700/80 text-slate-200 hover:border-teal-400 hover:text-teal-400 transition shrink-0"
+        class="lg:hidden p-2.5 min-w-[42px] min-h-[42px] flex items-center justify-center rounded-lg border border-slate-700/80 text-slate-200 hover:border-teal-400 hover:text-teal-400 transition shrink-0"
         aria-label="Toggle navigation menu"
         aria-expanded="false"
         aria-controls="mobile-menu"
@@ -289,18 +284,14 @@
       </button>
     </div>
 
-    <!-- Mobile Menu Drawer -->
-    <div id="mobile-menu" class="hidden xl:hidden border-t border-slate-800/80 bg-[#0f172a]/98 px-4 sm:px-6 py-4 shadow-xl">
+    <!-- Mobile Menu Drawer (6 Clean Items) -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-800/80 bg-[#0f172a]/98 px-4 sm:px-6 py-4 shadow-xl">
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm font-medium text-slate-300">
         <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-teal-500/10 hover:text-teal-400 transition">About</a>
         <a href="#skills" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-teal-500/10 hover:text-teal-400 transition">Skills</a>
         <a href="#experience" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-teal-500/10 hover:text-teal-400 transition">Experience</a>
         <a href="#projects" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-teal-500/10 hover:text-teal-400 transition">Projects</a>
-        <a href="#organization" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-teal-500/10 hover:text-teal-400 transition">Organization</a>
-        <a href="#achievements" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-teal-500/10 hover:text-teal-400 transition">Achievements</a>
-        <a href="#education" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-teal-500/10 hover:text-teal-400 transition">Education</a>
-        <a href="#certifications" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-teal-500/10 hover:text-teal-400 transition">Certifications</a>
-        <a href="#publications" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-teal-500/10 hover:text-teal-400 transition">Publications</a>
+        <a href="#credentials" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-teal-500/10 hover:text-teal-400 transition">Credentials</a>
         <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-lg bg-teal-500/10 text-teal-400 font-semibold transition">Contact</a>
       </div>
     </div>
@@ -317,12 +308,20 @@
     <div class="hero-overlay absolute inset-0"></div>
 
     <div class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-16 sm:py-32">
-      <p class="text-teal-400 font-semibold mb-2.5 tracking-wide uppercase text-xs md:text-sm">Hello, I'm</p>
+      <!-- Availability Status Badge -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-600 dark:text-emerald-300 text-xs sm:text-sm font-semibold mb-4 shadow-sm">
+        <span class="relative flex h-2.5 w-2.5 shrink-0">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+        </span>
+        <span id="hero-status-display">Open to Work: Process, Facility &amp; Maintenance Engineer</span>
+      </div>
+
       <h1 id="hero-name-display" class="text-2xl sm:text-4xl lg:text-5xl xl:text-[3.35rem] break-words font-extrabold mb-3 sm:mb-4 tracking-tight leading-tight text-slate-100 skeleton-pulse">
         Loading Portfolio...
       </h1>
       <p id="hero-title-display" class="text-base sm:text-lg md:text-2xl text-slate-300 mb-5 sm:mb-6 max-w-2xl leading-relaxed">
-        Memuat profil profesional langsung dari Database...
+        Loading professional profile from database...
       </p>
 
       <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-x-5 sm:gap-y-2 text-xs sm:text-sm text-slate-400 mb-7 sm:mb-8">
@@ -333,20 +332,40 @@
         <span id="hero-quick-contacts" class="contents"></span>
       </div>
 
-      <!-- Tombol View Projects & Contact Me Satu Baris di HP dan Desktop -->
-      <div class="flex flex-row items-center gap-2.5 sm:gap-4 w-full sm:w-auto">
-        <a href="#projects" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-6 py-3 rounded-xl sm:rounded-lg font-semibold bg-teal-600 text-white hover:bg-teal-500 transition text-xs sm:text-base min-h-[46px] whitespace-nowrap">
+      <!-- Recruiter Quick-Action Buttons: View Projects, Download CV (PDF), Chat WhatsApp -->
+      <div class="flex flex-wrap items-center gap-3 sm:gap-3.5 w-full sm:w-auto">
+        <a href="#projects" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 rounded-xl sm:rounded-lg font-semibold bg-teal-600 text-white hover:bg-teal-500 transition text-xs sm:text-base min-h-[46px] whitespace-nowrap shadow-sm">
+          <i data-lucide="folder-kanban" class="w-4 h-4 shrink-0"></i>
           <span>View Projects</span>
         </a>
-        <a href="#contact" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-6 py-3 rounded-xl sm:rounded-lg font-medium border border-teal-400/75 text-teal-300 hover:bg-teal-400/10 transition text-xs sm:text-base min-h-[46px] whitespace-nowrap">
-          <span>Contact Me</span>
+
+        <a
+          id="hero-cv-btn"
+          href="#contact"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-xl sm:rounded-lg font-semibold border border-teal-400/80 bg-teal-500/10 text-teal-300 hover:bg-teal-500/20 transition text-xs sm:text-base min-h-[46px] whitespace-nowrap"
+        >
+          <i data-lucide="file-down" class="w-4 h-4 shrink-0"></i>
+          <span>Download CV (PDF)</span>
+        </a>
+
+        <a
+          id="hero-wa-btn"
+          href="#contact"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-xl sm:rounded-lg font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition text-xs sm:text-base min-h-[46px] whitespace-nowrap shadow-sm"
+        >
+          <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
+          <span>Chat WhatsApp</span>
         </a>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- 1. About (Layout Referensi: Foto Tinggi Penuh Kiri + Konten & Software Kanan + 4 Stat Bawah) -->
+    <!-- 1. About -->
     <section id="about" class="py-16 sm:py-24 px-4 sm:px-6">
       <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-7 sm:gap-10 md:items-stretch fade-in">
         <div class="md:col-span-4 max-w-xs sm:max-w-sm md:max-w-none mx-auto w-full">
@@ -363,12 +382,12 @@
           <div>
             <h2 id="about-heading-display" class="text-2xl sm:text-3xl font-bold mb-4 text-slate-100">About Me</h2>
             <div id="about-text-display" class="text-slate-300 text-sm sm:text-[15px]">
-              Memuat deskripsi profil dari Database...
+              Loading profile summary from database...
             </div>
 
-            <!-- Ikon / Logo Foto Software yang Digunakan (Model Kotak + Label di Bawah) -->
+            <!-- Software & Tools Icons -->
             <div id="about-software-wrapper" class="hidden mt-6">
-              <p class="text-[11px] font-bold uppercase tracking-widest text-teal-400 mb-3">Software &amp; Tools</p>
+              <p class="text-[11px] font-bold uppercase tracking-widest text-teal-400 mb-3">Software &amp; Engineering Tools</p>
               <div id="about-software-list" class="flex flex-wrap items-start gap-4 sm:gap-5"></div>
             </div>
           </div>
@@ -388,7 +407,7 @@
             </div>
             <div class="stat-box text-center px-3 py-4 rounded-xl shadow-sm">
               <div id="stat-intern-display" class="text-xl sm:text-2xl font-extrabold text-teal-400">—</div>
-              <div class="text-[11px] sm:text-xs text-slate-400 mt-1">Industrial Internship</div>
+              <div class="text-[11px] sm:text-xs text-slate-400 mt-1">Industrial Experience</div>
             </div>
           </div>
         </div>
@@ -397,32 +416,38 @@
 
     <div class="section-divider max-w-5xl mx-auto"></div>
 
-    <!-- 2. Skills -->
+    <!-- 2. Technical Skills (4 Industrial Role Pillars) -->
     <section id="skills" class="py-16 sm:py-24 px-4 sm:px-6">
       <div class="max-w-6xl mx-auto">
-        <h2 id="skills-heading-display" class="text-2xl sm:text-3xl font-bold text-center mb-10 sm:mb-16 text-slate-100 fade-in">Technical Skills</h2>
+        <div class="text-center mb-10 sm:mb-14 fade-in">
+          <h2 id="skills-heading-display" class="text-2xl sm:text-3xl font-bold text-slate-100">Technical Skills</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-2">Core competencies aligned with manufacturing, automation, and facility engineering roles.</p>
+        </div>
         <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"></div>
       </div>
     </section>
 
     <div class="section-divider max-w-5xl mx-auto"></div>
 
-    <!-- 3. Experience -->
+    <!-- 3. Industrial Experience (Quantifiable Impact) -->
     <section id="experience" class="py-16 sm:py-24 px-4 sm:px-6">
       <div class="max-w-4xl mx-auto">
-        <h2 id="exp-heading-display" class="text-2xl sm:text-3xl font-bold text-center mb-10 sm:mb-16 text-slate-100 fade-in">Industrial Experience</h2>
+        <div class="text-center mb-10 sm:mb-14 fade-in">
+          <h2 id="exp-heading-display" class="text-2xl sm:text-3xl font-bold text-slate-100">Industrial Experience</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-2">Hands-on plant operations, preventive maintenance, and measurable process improvements.</p>
+        </div>
         <div id="experience-list" class="space-y-10 sm:space-y-12"></div>
       </div>
     </section>
 
     <div class="section-divider max-w-5xl mx-auto"></div>
 
-    <!-- 4. Projects -->
+    <!-- 4. Engineering Projects (Outcome-Driven + Evidence Gallery) -->
     <section id="projects" class="py-16 sm:py-24 px-4 sm:px-6">
       <div class="max-w-6xl mx-auto">
-        <div class="text-center mb-10 sm:mb-16 fade-in">
-          <h2 id="projects-heading-display" class="text-2xl sm:text-3xl font-bold text-slate-100">Projects</h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-2">Tap any project card to inspect full documentation &amp; photo evidence.</p>
+        <div class="text-center mb-10 sm:mb-14 fade-in">
+          <h2 id="projects-heading-display" class="text-2xl sm:text-3xl font-bold text-slate-100">Engineering Projects</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-2">Tap any project card to inspect full technical documentation &amp; photo evidence.</p>
         </div>
         <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
       </div>
@@ -430,57 +455,60 @@
 
     <div class="section-divider max-w-5xl mx-auto"></div>
 
-    <!-- 5. Organization -->
-    <section id="organization" class="py-16 sm:py-24 px-4 sm:px-6">
-      <div class="max-w-4xl mx-auto">
-        <h2 id="org-heading-display" class="text-2xl sm:text-3xl font-bold text-center mb-10 sm:mb-12 text-slate-100 fade-in">Organizational Experience</h2>
-        <div id="organization-list" class="space-y-8"></div>
-      </div>
-    </section>
+    <!-- 5. Credentials (Education, Certifications, Achievements, Publications/IP & Leadership) -->
+    <div id="credentials">
+      <!-- Education -->
+      <section id="education" class="py-16 sm:py-20 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto">
+          <h2 id="edu-heading-display" class="text-2xl sm:text-3xl font-bold text-center mb-10 sm:mb-12 text-slate-100 fade-in">Education</h2>
+          <div id="education-list" class="space-y-8"></div>
+        </div>
+      </section>
+
+      <div class="section-divider max-w-5xl mx-auto"></div>
+
+      <!-- Certifications -->
+      <section id="certifications" class="py-16 sm:py-20 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto">
+          <h2 id="cert-heading-display" class="text-2xl sm:text-3xl font-bold text-center mb-10 sm:mb-12 text-slate-100 fade-in">Certifications</h2>
+          <div id="certifications-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 fade-in"></div>
+        </div>
+      </section>
+
+      <div class="section-divider max-w-5xl mx-auto"></div>
+
+      <!-- Achievements -->
+      <section id="achievements" class="py-16 sm:py-20 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto">
+          <h2 id="achievements-heading-display" class="text-2xl sm:text-3xl font-bold text-center mb-10 sm:mb-12 text-slate-100 fade-in">Achievements</h2>
+          <div id="achievements-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6"></div>
+        </div>
+      </section>
+
+      <div class="section-divider max-w-5xl mx-auto"></div>
+
+      <!-- Publications & Intellectual Property -->
+      <section id="publications" class="py-16 sm:py-20 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto">
+          <h2 id="pub-heading-display" class="text-2xl sm:text-3xl font-bold text-center mb-10 sm:mb-14 text-slate-100 fade-in">Scientific Publications &amp; Intellectual Property</h2>
+          <div id="publications-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"></div>
+        </div>
+      </section>
+
+      <div class="section-divider max-w-5xl mx-auto"></div>
+
+      <!-- Organizational Experience -->
+      <section id="organization" class="py-16 sm:py-20 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto">
+          <h2 id="org-heading-display" class="text-2xl sm:text-3xl font-bold text-center mb-10 sm:mb-12 text-slate-100 fade-in">Organizational Leadership</h2>
+          <div id="organization-list" class="space-y-8"></div>
+        </div>
+      </section>
+    </div>
 
     <div class="section-divider max-w-5xl mx-auto"></div>
 
-    <!-- 6. Achievements -->
-    <section id="achievements" class="py-16 sm:py-24 px-4 sm:px-6">
-      <div class="max-w-4xl mx-auto">
-        <h2 id="achievements-heading-display" class="text-2xl sm:text-3xl font-bold text-center mb-10 sm:mb-12 text-slate-100 fade-in">Achievements</h2>
-        <div id="achievements-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6"></div>
-      </div>
-    </section>
-
-    <div class="section-divider max-w-5xl mx-auto"></div>
-
-    <!-- 7. Education -->
-    <section id="education" class="py-16 sm:py-24 px-4 sm:px-6">
-      <div class="max-w-4xl mx-auto">
-        <h2 id="edu-heading-display" class="text-2xl sm:text-3xl font-bold text-center mb-10 sm:mb-12 text-slate-100 fade-in">Education</h2>
-        <div id="education-list" class="space-y-8"></div>
-      </div>
-    </section>
-
-    <div class="section-divider max-w-5xl mx-auto"></div>
-
-    <!-- 8. Certifications -->
-    <section id="certifications" class="py-16 sm:py-24 px-4 sm:px-6">
-      <div class="max-w-4xl mx-auto">
-        <h2 id="cert-heading-display" class="text-2xl sm:text-3xl font-bold text-center mb-10 sm:mb-12 text-slate-100 fade-in">Certifications</h2>
-        <div id="certifications-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 fade-in"></div>
-      </div>
-    </section>
-
-    <div class="section-divider max-w-5xl mx-auto"></div>
-
-    <!-- 9. Publications -->
-    <section id="publications" class="py-16 sm:py-24 px-4 sm:px-6">
-      <div class="max-w-6xl mx-auto">
-        <h2 id="pub-heading-display" class="text-2xl sm:text-3xl font-bold text-center mb-10 sm:mb-16 text-slate-100 fade-in">Scientific Publications &amp; Intellectual Property</h2>
-        <div id="publications-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"></div>
-      </div>
-    </section>
-
-    <div class="section-divider max-w-5xl mx-auto"></div>
-
-    <!-- 10. Contact -->
+    <!-- 6. Contact -->
     <section id="contact" class="py-16 sm:py-24 px-4 sm:px-6">
       <div class="max-w-3xl mx-auto text-center fade-in">
         <h2 id="contact-heading-display" class="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6 text-slate-100">Let's Connect</h2>
@@ -496,14 +524,14 @@
       <div class="px-4 sm:px-5 py-3.5 sm:py-4 bg-[#0f172a] border-b border-slate-800 flex items-center justify-between gap-3 shrink-0">
         <div class="min-w-0">
           <span id="cert-viewer-number" class="text-xs font-mono text-teal-400 block truncate"></span>
-          <h3 id="cert-viewer-title" class="text-base sm:text-lg font-bold text-slate-100 truncate">Dokumen</h3>
+          <h3 id="cert-viewer-title" class="text-base sm:text-lg font-bold text-slate-100 truncate">Document</h3>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <a id="cert-viewer-external" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-700 text-xs font-semibold text-slate-200 hover:border-teal-400 hover:text-teal-300 transition">
             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            <span class="hidden sm:inline">Buka Tab Baru</span>
+            <span class="hidden sm:inline">Open in New Tab</span>
           </a>
-          <button type="button" id="cert-viewer-close" class="p-2 rounded-lg text-slate-400 hover:text-teal-300 hover:bg-slate-800 transition" aria-label="Tutup">
+          <button type="button" id="cert-viewer-close" class="p-2 rounded-lg text-slate-400 hover:text-teal-300 hover:bg-slate-800 transition" aria-label="Close">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
@@ -521,7 +549,7 @@
 
       <div class="flex flex-wrap items-center gap-2 mb-1 pr-10">
         <h2 id="gallery-heading" class="text-lg sm:text-2xl font-bold text-slate-100">Project Evidence Gallery</h2>
-        <span id="gallery-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300">0 Foto Bukti</span>
+        <span id="gallery-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300">0 Evidence Photos</span>
       </div>
       <p id="gallery-caption" class="text-xs sm:text-sm text-teal-300/90 mb-3 min-h-[1.25rem]"></p>
 
@@ -532,7 +560,7 @@
       <div id="gallery-thumbs-container" class="gallery-thumbs flex gap-2 overflow-x-auto pb-1 mt-3"></div>
 
       <h3 id="lightbox-proj-title" class="font-bold text-base sm:text-lg mt-3 sm:mt-4 text-slate-100"></h3>
-      <p id="lightbox-proj-desc" class="text-xs sm:text-sm text-slate-400 mt-1 leading-relaxed"></p>
+      <div id="lightbox-proj-desc" class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed"></div>
 
       <div class="flex items-center justify-between mt-4 pt-3.5 border-t border-slate-700/70">
         <button type="button" id="gallery-prev" class="px-4 py-2.5 rounded-lg border border-slate-600 text-slate-200 hover:border-teal-400 hover:text-teal-400 transition" aria-label="Previous photo">
@@ -552,97 +580,97 @@
       <div class="px-5 py-4 bg-[#0f172a] border-b border-slate-800 flex items-center justify-between">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-teal-500/20 text-teal-300">Cloud Auth</span>
-          <h2 id="login-modal-title" class="text-lg sm:text-xl font-bold text-slate-100 mt-1">Login Admin</h2>
+          <h2 id="login-modal-title" class="text-lg sm:text-xl font-bold text-slate-100 mt-1">Admin Login</h2>
         </div>
-        <button type="button" id="login-close-x" class="p-2 rounded-lg text-slate-400 hover:text-teal-300 hover:bg-slate-800 transition" aria-label="Tutup Login Admin">
+        <button type="button" id="login-close-x" class="p-2 rounded-lg text-slate-400 hover:text-teal-300 hover:bg-slate-800 transition" aria-label="Close Admin Login">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
       <form id="login-form" class="p-5 sm:p-6 space-y-4">
         <p class="text-xs text-slate-400 leading-relaxed">
-          Verifikasi akun Admin berstatus <strong class="text-slate-200">Aktif</strong> langsung melalui Database.
+          Verify active <strong class="text-slate-200">Admin</strong> account directly via Cloud Database.
         </p>
 
         <div id="login-lockout-box" class="hidden rounded-xl border border-amber-500/50 bg-amber-500/10 p-4 text-center space-y-1.5">
           <div class="inline-flex items-center justify-center gap-1.5 text-sm font-bold text-amber-300">
             <i data-lucide="clock" class="w-4 h-4 shrink-0"></i>
-            <span>Akses login dikunci sementara (5 Menit)</span>
+            <span>Login temporarily locked (5 Minutes)</span>
           </div>
-          <p class="text-xs text-slate-300">Gagal 3x berturut-turut. Tunggu hitung mundur selesai:</p>
+          <p class="text-xs text-slate-300">3 consecutive failed attempts. Please wait for countdown:</p>
           <div id="login-countdown-timer" class="font-mono text-2xl font-extrabold tracking-widest text-amber-300 py-1">05:00</div>
         </div>
 
         <p id="login-attempt-msg" class="text-xs text-rose-400 hidden"></p>
 
         <div id="login-ready-banner" class="hidden rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-300">
-          Waktu tunggu selesai. Silakan masukkan kembali kredensial Admin Anda.
+          Cooldown complete. You may re-enter your Admin credentials.
         </div>
 
         <div>
           <label class="admin-label" for="login-username">Username</label>
-          <input id="login-username" type="text" autocomplete="username" placeholder="Masukkan username admin" class="admin-input" required>
+          <input id="login-username" type="text" autocomplete="username" placeholder="Enter admin username" class="admin-input" required>
         </div>
 
         <div>
           <label class="admin-label" for="login-password">Password</label>
-          <input id="login-password" type="password" autocomplete="current-password" placeholder="Masukkan password admin" class="admin-input" required>
+          <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter admin password" class="admin-input" required>
         </div>
 
         <div class="pt-2 flex flex-col sm:flex-row gap-2.5 sm:gap-3">
           <button type="submit" id="login-submit-btn" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 sm:py-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 disabled:bg-slate-700 disabled:text-slate-400 disabled:cursor-not-allowed text-sm font-semibold text-white transition">
             <i data-lucide="log-in" class="w-4 h-4"></i>
-            <span id="login-submit-label">Masuk</span>
+            <span id="login-submit-label">Sign In</span>
           </button>
           <button type="button" id="login-back-home-btn" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 sm:py-2.5 rounded-lg border border-slate-600 hover:border-teal-400 text-sm font-semibold text-slate-200 hover:text-teal-300 transition">
             <i data-lucide="arrow-left" class="w-4 h-4"></i>
-            <span>Kembali ke Beranda</span>
+            <span>Back to Home</span>
           </button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Ubah Username & Password Login Admin Modal -->
+  <!-- Change Admin Credentials Modal -->
   <div id="change-cred-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-slate-950/90 backdrop-blur-sm p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="change-cred-title">
     <div class="w-full max-w-md rounded-2xl bg-[#1e293b] border border-teal-500/40 shadow-2xl overflow-hidden">
       <div class="px-5 py-4 bg-[#0f172a] border-b border-slate-800 flex items-center justify-between">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300">Keamanan Login</span>
-          <h3 id="change-cred-title" class="text-base sm:text-lg font-bold text-slate-100 mt-1">Ubah Username &amp; Password</h3>
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300">Login Security</span>
+          <h3 id="change-cred-title" class="text-base sm:text-lg font-bold text-slate-100 mt-1">Change Username &amp; Password</h3>
         </div>
         <button type="button" id="cred-modal-close" class="p-2 rounded-lg text-slate-400 hover:text-teal-300 hover:bg-slate-800 transition">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <form id="change-cred-form" class="p-5 sm:p-6 space-y-3.5 max-h-[80dvh] overflow-y-auto">
-        <p class="text-xs text-slate-400">Kredensial login baru akan diperbarui langsung ke tabel <strong class="text-slate-200">Accounts</strong> di Database.</p>
+        <p class="text-xs text-slate-400">New credentials will update the <strong class="text-slate-200">Accounts</strong> table in Database.</p>
         <p id="cred-status-msg" class="text-xs hidden"></p>
         <div>
-          <label class="admin-label" for="old-password-input">Password Lama (Verifikasi)</label>
-          <input id="old-password-input" type="password" autocomplete="current-password" placeholder="Masukkan password saat ini" class="admin-input" required>
+          <label class="admin-label" for="old-password-input">Current Password</label>
+          <input id="old-password-input" type="password" autocomplete="current-password" placeholder="Enter current password" class="admin-input" required>
         </div>
         <div>
-          <label class="admin-label" for="new-username-input">Username Baru</label>
-          <input id="new-username-input" type="text" autocomplete="username" minlength="3" placeholder="Masukkan username baru" class="admin-input" required>
+          <label class="admin-label" for="new-username-input">New Username</label>
+          <input id="new-username-input" type="text" autocomplete="username" minlength="3" placeholder="Enter new username" class="admin-input" required>
         </div>
         <div>
-          <label class="admin-label" for="new-password-input">Password Baru (minimal 6 karakter)</label>
-          <input id="new-password-input" type="password" autocomplete="new-password" minlength="6" placeholder="Masukkan password baru" class="admin-input" required>
+          <label class="admin-label" for="new-password-input">New Password (min. 6 characters)</label>
+          <input id="new-password-input" type="password" autocomplete="new-password" minlength="6" placeholder="Enter new password" class="admin-input" required>
         </div>
         <div>
-          <label class="admin-label" for="confirm-password-input">Konfirmasi Password Baru</label>
-          <input id="confirm-password-input" type="password" autocomplete="new-password" minlength="6" placeholder="Ulangi password baru" class="admin-input" required>
+          <label class="admin-label" for="confirm-password-input">Confirm New Password</label>
+          <input id="confirm-password-input" type="password" autocomplete="new-password" minlength="6" placeholder="Re-enter new password" class="admin-input" required>
         </div>
         <div class="pt-2 flex justify-end gap-2">
-          <button type="button" id="cred-cancel-btn" class="px-4 py-2.5 rounded-lg border border-slate-700 text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">Batal</button>
-          <button type="submit" id="cred-submit-btn" class="px-5 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">Simpan Perubahan</button>
+          <button type="button" id="cred-cancel-btn" class="px-4 py-2.5 rounded-lg border border-slate-700 text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">Cancel</button>
+          <button type="submit" id="cred-submit-btn" class="px-5 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">Save Changes</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Admin CMS Modal (10 Menu) -->
+  <!-- Admin CMS Modal -->
   <div id="admin-modal" class="fixed inset-0 z-[70] hidden bg-slate-950/85 backdrop-blur-sm p-2 sm:p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
     <div class="max-w-5xl mx-auto my-2 sm:my-6 rounded-2xl bg-[#1e293b] border border-teal-500/40 shadow-2xl overflow-hidden">
       <div class="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#0f172a] border-b border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
@@ -651,15 +679,15 @@
           <h2 id="admin-modal-title" class="text-lg sm:text-xl font-bold text-slate-100 mt-1">Portfolio Content Manager</h2>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <span id="admin-status-badge" class="text-xs text-emerald-400 hidden">Tersimpan</span>
+          <span id="admin-status-badge" class="text-xs text-emerald-400 hidden">Saved</span>
           <button type="button" id="open-change-cred-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-amber-500/50 bg-amber-500/10 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 transition">
             <i data-lucide="user-cog" class="w-4 h-4"></i>
-            <span class="hidden sm:inline">Ubah Username &amp; Password</span>
-            <span class="sm:hidden">Akun</span>
+            <span class="hidden sm:inline">Change Username &amp; Password</span>
+            <span class="sm:hidden">Account</span>
           </button>
           <button type="button" id="admin-logout-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-rose-500/50 bg-rose-500/10 text-xs font-semibold text-rose-300 hover:bg-rose-500/20 transition">
             <i data-lucide="log-out" class="w-4 h-4"></i>
-            <span>Keluar</span>
+            <span>Sign Out</span>
           </button>
           <button type="button" id="admin-close-btn" class="p-2 rounded-lg border border-slate-700 text-slate-300 hover:border-teal-400 hover:text-teal-400 transition" aria-label="Close Admin Panel">
             <i data-lucide="x" class="w-5 h-5"></i>
@@ -669,8 +697,8 @@
 
       <!-- 10 Menu Tabs -->
       <div id="admin-tabs" class="px-4 sm:px-6 py-2.5 bg-[#162032] border-b border-slate-800 flex gap-2 overflow-x-auto text-xs font-semibold">
-        <button type="button" data-admin-tab="about" class="admin-tab-btn px-3 py-2 rounded-lg bg-teal-600 text-white shrink-0">About</button>
-        <button type="button" data-admin-tab="skills" class="admin-tab-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Skills</button>
+        <button type="button" data-admin-tab="about" class="admin-tab-btn px-3 py-2 rounded-lg bg-teal-600 text-white shrink-0">About &amp; Hero</button>
+        <button type="button" data-admin-tab="skills" class="admin-tab-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Skills (4 Pillars)</button>
         <button type="button" data-admin-tab="experience" class="admin-tab-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Experience</button>
         <button type="button" data-admin-tab="projects" class="admin-tab-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Projects</button>
         <button type="button" data-admin-tab="organization" class="admin-tab-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Organization</button>
@@ -678,19 +706,37 @@
         <button type="button" data-admin-tab="education" class="admin-tab-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Education</button>
         <button type="button" data-admin-tab="certifications" class="admin-tab-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Certifications</button>
         <button type="button" data-admin-tab="publications" class="admin-tab-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Publications</button>
-        <button type="button" data-admin-tab="contact" class="admin-tab-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Contact</button>
+        <button type="button" data-admin-tab="contact" class="admin-tab-btn px-3 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 shrink-0">Contact &amp; CV</button>
       </div>
 
       <form id="admin-form" class="p-4 sm:p-6 space-y-6 max-h-[64dvh] overflow-y-auto">
-        <!-- 1. About + Logo Brand + Foto Latar Hero + Logo Software -->
+        <!-- 1. About & Hero -->
         <div data-admin-panel="about" class="admin-panel space-y-4">
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="admin-label" for="f-hero-status">Availability Status Badge (Above Name)</label>
+              <input id="f-hero-status" type="text" class="admin-input" data-field="heroStatus" placeholder="Open to Work: Process, Facility & Maintenance Engineer">
+            </div>
+            <div>
+              <label class="admin-label" for="f-cv-url">ATS CV PDF Link (Google Drive / Upload PDF)</label>
+              <div class="flex gap-2">
+                <input id="f-cv-url" type="url" class="admin-input" data-field="cvUrl" placeholder="https://drive.google.com/file/d/...">
+                <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer shrink-0 transition">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                  <span>PDF</span>
+                  <input type="file" accept=".pdf" class="hidden" id="upload-cv-pdf-input">
+                </label>
+              </div>
+            </div>
+          </div>
+
           <div class="grid md:grid-cols-3 gap-4">
             <div>
               <label class="admin-label" for="f-hero-name">Hero Name</label>
               <input id="f-hero-name" type="text" class="admin-input" data-field="heroName">
             </div>
             <div>
-              <label class="admin-label" for="f-brand-label">Label Navbar &amp; Splash</label>
+              <label class="admin-label" for="f-brand-label">Navbar &amp; Splash Label</label>
               <input id="f-brand-label" type="text" class="admin-input" data-field="brandLabel" placeholder="PORTFOLIO">
             </div>
             <div>
@@ -701,9 +747,9 @@
 
           <div class="grid md:grid-cols-2 gap-4">
             <div>
-              <label class="admin-label" for="f-logo-url">Logo Splash, Navbar &amp; Favicon (URL atau Upload ke Drive)</label>
+              <label class="admin-label" for="f-logo-url">Splash, Navbar &amp; Favicon Logo (URL or Upload)</label>
               <div class="flex gap-2">
-                <input id="f-logo-url" type="text" class="admin-input" data-field="logoUrl" placeholder="https://... atau upload logo">
+                <input id="f-logo-url" type="text" class="admin-input" data-field="logoUrl" placeholder="https://... or upload logo">
                 <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer shrink-0 transition">
                   <i data-lucide="upload" class="w-3.5 h-3.5"></i>
                   <span>Upload</span>
@@ -712,13 +758,13 @@
               </div>
             </div>
             <div>
-              <label class="admin-label" for="f-hero-bg">Foto Latar Beranda / Hero Background</label>
+              <label class="admin-label" for="f-hero-bg">Hero Background Image</label>
               <div class="flex gap-2">
-                <input id="f-hero-bg" type="text" class="admin-input" data-field="heroBgImg" placeholder="https://... atau upload latar">
+                <input id="f-hero-bg" type="text" class="admin-input" data-field="heroBgImg" placeholder="https://... or upload image">
                 <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer shrink-0 transition">
                   <i data-lucide="upload" class="w-3.5 h-3.5"></i>
                   <span>Upload</span>
-                  <input type="file" accept="image/*,.pdf,.doc,.docx" class="hidden" id="upload-hero-bg-input">
+                  <input type="file" accept="image/*" class="hidden" id="upload-hero-bg-input">
                 </label>
               </div>
             </div>
@@ -734,13 +780,13 @@
               <input id="f-about-heading" type="text" class="admin-input" data-field="aboutHeading">
             </div>
             <div>
-              <label class="admin-label" for="f-about-img">Foto Profil About</label>
+              <label class="admin-label" for="f-about-img">About Portrait Photo</label>
               <div class="flex gap-2">
                 <input id="f-about-img" type="text" class="admin-input" data-field="aboutImg" placeholder="https://...">
                 <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer shrink-0 transition">
                   <i data-lucide="upload" class="w-3.5 h-3.5"></i>
                   <span>Upload</span>
-                  <input type="file" accept="image/*,.pdf,.doc,.docx" class="hidden" id="upload-about-img-input">
+                  <input type="file" accept="image/*" class="hidden" id="upload-about-img-input">
                 </label>
               </div>
             </div>
@@ -750,16 +796,16 @@
             <textarea id="f-about-text" class="admin-input admin-textarea" data-field="aboutText"></textarea>
           </div>
 
-          <!-- Kelola Ikon / Logo Foto Software di About -->
+          <!-- Software & Tools Manager -->
           <div class="rounded-xl bg-[#0f172a] border border-slate-800 p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-teal-400">Ikon / Logo Foto Software (Bagian About)</p>
-                <p class="text-[11px] text-slate-400 mt-0.5">Tambahkan nama software beserta URL logo foto atau unggah langsung ke Drive.</p>
+                <p class="text-xs font-bold uppercase tracking-wider text-teal-400">Software &amp; Tools Icons (About Section)</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">Add software name and logo URL or upload directly to Drive.</p>
               </div>
               <button type="button" id="add-software-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
                 <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                <span>Tambah Software</span>
+                <span>Add Software</span>
               </button>
             </div>
             <div id="admin-software-list" class="grid sm:grid-cols-2 gap-3"></div>
@@ -779,7 +825,7 @@
               <input id="f-stat-awards" type="text" class="admin-input" data-field="statAwards">
             </div>
             <div>
-              <label class="admin-label" for="f-stat-intern">Stat 4 (Internship)</label>
+              <label class="admin-label" for="f-stat-intern">Stat 4 (Experience)</label>
               <input id="f-stat-intern" type="text" class="admin-input" data-field="statIntern">
             </div>
           </div>
@@ -792,10 +838,16 @@
               <label class="admin-label" for="f-skills-heading">Section Heading</label>
               <input id="f-skills-heading" type="text" class="admin-input" data-field="skillsHeading">
             </div>
-            <button type="button" id="add-skill-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
-              <i data-lucide="plus" class="w-4 h-4"></i>
-              <span>Tambah Skill</span>
-            </button>
+            <div class="flex gap-2">
+              <button type="button" id="preset-4pillars-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-teal-500/40 bg-teal-500/10 hover:bg-teal-500/20 text-xs font-semibold text-teal-300 transition">
+                <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                <span>Load 4 Industrial Pillars</span>
+              </button>
+              <button type="button" id="add-skill-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Add Pillar</span>
+              </button>
+            </div>
           </div>
           <div id="admin-skills-list" class="grid md:grid-cols-2 gap-4"></div>
         </div>
@@ -809,7 +861,7 @@
             </div>
             <button type="button" id="add-exp-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
               <i data-lucide="plus" class="w-4 h-4"></i>
-              <span>Tambah Pengalaman</span>
+              <span>Add Experience</span>
             </button>
           </div>
           <div id="admin-exp-list" class="space-y-4"></div>
@@ -824,9 +876,10 @@
             </div>
             <button type="button" id="add-project-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
               <i data-lucide="plus" class="w-4 h-4"></i>
-              <span>Tambah Proyek</span>
+              <span>Add Project</span>
             </button>
           </div>
+          <p class="text-xs text-slate-400">Tip: Format project titles as <strong class="text-teal-300">[System]: [Outcome/Impact]</strong> and structure descriptions using <strong class="text-teal-300">Problem: ... Action: ... Result: ...</strong> for automatic badge highlighting.</p>
           <div id="admin-projects-list" class="space-y-5"></div>
         </div>
 
@@ -839,7 +892,7 @@
             </div>
             <button type="button" id="add-org-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
               <i data-lucide="plus" class="w-4 h-4"></i>
-              <span>Tambah Organisasi</span>
+              <span>Add Organization</span>
             </button>
           </div>
           <div id="admin-org-list" class="space-y-4"></div>
@@ -854,7 +907,7 @@
             </div>
             <button type="button" id="add-achieve-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
               <i data-lucide="plus" class="w-4 h-4"></i>
-              <span>Tambah Prestasi</span>
+              <span>Add Achievement</span>
             </button>
           </div>
           <div id="admin-achieve-list" class="grid md:grid-cols-2 gap-4"></div>
@@ -869,7 +922,7 @@
             </div>
             <button type="button" id="add-edu-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
               <i data-lucide="plus" class="w-4 h-4"></i>
-              <span>Tambah Pendidikan</span>
+              <span>Add Education</span>
             </button>
           </div>
           <div id="admin-edu-list" class="space-y-4"></div>
@@ -884,7 +937,7 @@
             </div>
             <button type="button" id="add-cert-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
               <i data-lucide="plus" class="w-4 h-4"></i>
-              <span>Tambah Sertifikasi</span>
+              <span>Add Certification</span>
             </button>
           </div>
           <div id="admin-certs-list" class="space-y-3"></div>
@@ -899,7 +952,7 @@
             </div>
             <button type="button" id="add-pub-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
               <i data-lucide="plus" class="w-4 h-4"></i>
-              <span>Tambah Publikasi / HKI</span>
+              <span>Add Publication / IP</span>
             </button>
           </div>
           <div id="admin-pub-list" class="grid md:grid-cols-2 gap-4"></div>
@@ -914,7 +967,7 @@
             </div>
             <button type="button" id="add-contact-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
               <i data-lucide="plus" class="w-4 h-4"></i>
-              <span>Tambah Kontak</span>
+              <span>Add Contact</span>
             </button>
           </div>
           <div>
@@ -937,11 +990,11 @@
         </div>
         <div class="flex gap-2 w-full sm:w-auto justify-end">
           <button type="button" id="admin-cancel-btn" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-lg border border-slate-700 text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">
-            Kembali
+            Close
           </button>
           <button type="submit" form="admin-form" id="admin-save-btn" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-lg bg-teal-600 text-xs font-semibold text-white hover:bg-teal-500 transition">
             <i data-lucide="save" class="w-4 h-4"></i>
-            <span>Simpan Semua</span>
+            <span>Save All</span>
           </button>
         </div>
       </div>
@@ -950,7 +1003,7 @@
 
   <!-- Footer -->
   <footer class="border-t border-slate-800/80 py-8 px-4 sm:px-6 text-center">
-    <p id="footer-copy-display" class="text-xs sm:text-sm text-slate-500">&copy; 2026 Portofolio All rights reserved.</p>
+    <p id="footer-copy-display" class="text-xs sm:text-sm text-slate-500">&copy; 2026 Engineering Portfolio. All rights reserved.</p>
   </footer>
 
   <script>
@@ -970,7 +1023,7 @@
     setTimeout(hideSplashScreen, 2500);
 
     /* ==========================================================================
-       KONFIGURASI WEB APP GOOGLE APPS SCRIPT
+       GOOGLE APPS SCRIPT WEB APP CONFIGURATION
        ========================================================================== */
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxWlCQHUT77OdPLVaC9UMXrFTvfWRta63HwtZ1jV9slC1TNB5lXNaPt7NrUTCpKaUxiLA/exec';
 
@@ -1005,7 +1058,7 @@
     });
 
     /* ==========================================================================
-       TEMA SIANG (DEFAULT) / MALAM
+       LIGHT (DEFAULT) / DARK THEME
        ========================================================================== */
     const themeToggleBtn = document.getElementById('theme-toggle-btn');
     const themeIconSun = document.getElementById('theme-icon-sun');
@@ -1033,7 +1086,7 @@
     });
 
     /* ==========================================================================
-       STATE IN-MEMORY (100% REAL-TIME CLOUD DATABASE)
+       IN-MEMORY STATE & 4 INDUSTRIAL ROLE PILLARS PRESET
        ========================================================================== */
     let adminAuthToken = '';
     let adminUsername = '';
@@ -1044,8 +1097,34 @@
 
     const DEFAULT_LOGO_PATH = './logo-mwr.png';
     const DEFAULT_HERO_BG = 'https://images.pexels.com/photos/8438865/pexels-photo-8438865.jpeg?auto=compress&cs=tinysrgb&w=1920';
+    const DEFAULT_STATUS_TEXT = 'Open to Work: Process, Facility & Maintenance Engineer';
+
+    const FOUR_INDUSTRIAL_PILLARS = [
+      {
+        icon: '🤖',
+        title: 'Industrial Automation & Control',
+        desc: 'PLC Programming (GX-Works3, CX-Programmer), HMI/SCADA Systems, Sensor Integration & Real-Time IoT Monitoring.'
+      },
+      {
+        icon: '📐',
+        title: 'Mechanical & Electrical Design',
+        desc: 'SolidWorks (2D/3D CAD Modeling), AutoCAD Electrical, Festo FluidSIM Pneumatic/Hydraulic Circuits, P&ID & Facility Layout.'
+      },
+      {
+        icon: '🛠️',
+        title: 'Maintenance & Reliability',
+        desc: 'Preventive & Predictive Maintenance (PM/PdM), Root Cause Analysis (RCA), Chiller & Plant Utility Systems Optimization.'
+      },
+      {
+        icon: '📊',
+        title: 'Quality, Data & HSE',
+        desc: 'Minitab (SPC / Six Sigma), Python Data Automation, Safety Data Sheet (SDS) Management & K3 / OSH Compliance.'
+      }
+    ];
 
     const EMPTY_PORTFOLIO_STRUCTURE = {
+      heroStatus: DEFAULT_STATUS_TEXT,
+      cvUrl: '',
       heroName: '',
       brandLabel: 'PORTFOLIO',
       logoUrl: DEFAULT_LOGO_PATH,
@@ -1061,12 +1140,12 @@
       statAwards: '',
       statIntern: '',
       skillsHeading: 'Technical Skills',
-      skills: [],
+      skills: structuredClone(FOUR_INDUSTRIAL_PILLARS),
       expHeading: 'Industrial Experience',
       experiences: [],
-      projectsHeading: 'Projects',
+      projectsHeading: 'Engineering Projects',
       projects: [],
-      orgHeading: 'Organizational Experience',
+      orgHeading: 'Organizational Leadership',
       organizations: [],
       achievementsHeading: 'Achievements',
       achievements: [],
@@ -1085,7 +1164,7 @@
     let draft = structuredClone(EMPTY_PORTFOLIO_STRUCTURE);
 
     /* ==========================================================================
-       KOMUNIKASI KE GOOGLE APPS SCRIPT
+       GOOGLE APPS SCRIPT COMMUNICATION
        ========================================================================== */
     function hasGoogleScriptRuntime() {
       return typeof window !== 'undefined'
@@ -1174,9 +1253,12 @@
 
     function sanitizeLoadedData(raw) {
       const p = raw && typeof raw === 'object' ? raw : {};
+      const loadedSkills = Array.isArray(p.skills) && p.skills.length ? p.skills : structuredClone(FOUR_INDUSTRIAL_PILLARS);
       const clean = {
         ...structuredClone(EMPTY_PORTFOLIO_STRUCTURE),
         ...p,
+        heroStatus: p.heroStatus || DEFAULT_STATUS_TEXT,
+        cvUrl: String(p.cvUrl || '').trim(),
         brandLabel: p.brandLabel || 'PORTFOLIO',
         logoUrl: normalizeImageUrl(p.logoUrl) || DEFAULT_LOGO_PATH,
         heroBgImg: normalizeImageUrl(p.heroBgImg) || DEFAULT_HERO_BG,
@@ -1185,13 +1267,13 @@
           name: String(sw.name || '').trim(),
           logo: String(sw.logo || '').trim()
         })).filter((sw) => sw.name || sw.logo) : [],
-        skills: Array.isArray(p.skills) ? p.skills : [],
+        skills: loadedSkills,
         experiences: Array.isArray(p.experiences) ? p.experiences.map((e) => ({ ...e, img: normalizeImageUrl(e.img) })) : [],
         projects: Array.isArray(p.projects) ? p.projects.map((proj, idx) => {
           const cover = normalizeImageUrl(proj.img);
           const evList = Array.isArray(proj.evidence) ? proj.evidence.map((ev, evIdx) => ({
             url: normalizeImageUrl(typeof ev === 'string' ? ev : ev.url),
-            caption: typeof ev === 'string' ? `Dokumentasi #${evIdx + 1}` : (ev.caption || '')
+            caption: typeof ev === 'string' ? `Evidence #${evIdx + 1}` : (ev.caption || '')
           })).filter((ev) => ev.url) : [];
           return {
             id: proj.id || idx + 1,
@@ -1216,7 +1298,7 @@
     }
 
     /* ==========================================================================
-       NORMALISASI LINK KONTAK (ANTI 404 DI HP & DESKTOP)
+       CONTACT LINK NORMALIZATION (WHATSAPP, EMAIL, LINKEDIN, CV)
        ========================================================================== */
     function formatContactHref(contact) {
       const type = String(contact?.type || '').toLowerCase();
@@ -1245,9 +1327,7 @@
 
       const isIg = /instagram/i.test(rawLabel) || /instagram/i.test(rawVal);
       if (isIg && !rawVal.includes('.')) {
-        if (/^instagram$/i.test(rawVal)) {
-          return 'https://www.instagram.com/';
-        }
+        if (/^instagram$/i.test(rawVal)) return 'https://www.instagram.com/';
         const igUser = rawVal.replace(/^@/, '').trim();
         return igUser ? `https://www.instagram.com/${igUser}/` : 'https://www.instagram.com/';
       }
@@ -1269,13 +1349,53 @@
       const text = `${contact?.label || ''} ${contact?.value || ''}`.toLowerCase();
       if (text.includes('instagram')) return 'instagram';
       if (type === 'linkedin' || text.includes('linkedin') || /^[a-z0-9._-]+$/.test(String(contact?.value || '').trim().toLowerCase())) return 'linkedin';
-      if (type === 'phone' || text.includes('wa.me') || /^\+?\d[\d\s-]{7,}$/.test(String(contact?.value || '').trim())) return 'phone';
+      if (type === 'phone' || text.includes('wa.me') || /^\+?\d[\d\s-]{7,}$/.test(String(contact?.value || '').trim())) return 'message-circle';
       if (type === 'web' || text.startsWith('http')) return 'globe';
       return 'mail';
     }
 
     /* ==========================================================================
-       RENDER BERANDA WEBSITE
+       STRUCTURED PROJECT DESCRIPTION FORMATTER (PROBLEM -> ACTION -> RESULT)
+       ========================================================================== */
+    function formatProjectDescriptionHtml(rawDesc) {
+      const text = String(rawDesc ?? '').trim();
+      if (!text) return '';
+
+      // Detect Problem / Action / Result or Masalah / Tindakan / Hasil patterns
+      const parRegex = /(?:^|\n|\s+)(Problem|Masalah|Action|Tindakan|Result|Hasil|Impact|Dampak)\s*:\s*/gi;
+      if (parRegex.test(text)) {
+        const parts = text
+          .split(/(?=(?:Problem|Masalah|Action|Tindakan|Result|Hasil|Impact|Dampak)\s*:)/i)
+          .map((s) => s.trim())
+          .filter(Boolean);
+
+        return `<div class="space-y-2 mt-1">${parts.map((part) => {
+          const match = part.match(/^(Problem|Masalah|Action|Tindakan|Result|Hasil|Impact|Dampak)\s*:\s*(.*)$/is);
+          if (!match) return `<p>${escapeHtml(part)}</p>`;
+          const labelRaw = match[1].toLowerCase();
+          let label = 'Action';
+          let badgeStyle = 'bg-sky-500/15 text-sky-400 border-sky-500/30';
+          if (labelRaw === 'problem' || labelRaw === 'masalah') {
+            label = 'Problem';
+            badgeStyle = 'bg-amber-500/15 text-amber-400 border-amber-500/30';
+          } else if (['result', 'hasil', 'impact', 'dampak'].includes(labelRaw)) {
+            label = 'Result';
+            badgeStyle = 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
+          }
+          return `
+            <div class="text-xs leading-relaxed">
+              <span class="inline-block font-bold uppercase tracking-wider text-[10px] px-1.5 py-0.5 rounded border ${badgeStyle} mr-1.5">${label}</span>
+              <span class="text-slate-400">${escapeHtml(match[2].trim())}</span>
+            </div>
+          `;
+        }).join('')}</div>`;
+      }
+
+      return `<p class="text-xs sm:text-sm text-slate-400 leading-relaxed">${escapeHtml(text)}</p>`;
+    }
+
+    /* ==========================================================================
+       PUBLIC WEBSITE RENDERERS
        ========================================================================== */
     function setText(id, value) {
       const el = document.getElementById(id);
@@ -1339,6 +1459,49 @@
 
     function renderHeroAndContact(data) {
       const contacts = Array.isArray(data.contacts) ? data.contacts : [];
+
+      // Configure Hero Download CV Button
+      const cvBtn = document.getElementById('hero-cv-btn');
+      const cvCert = Array.isArray(data.certifications)
+        ? data.certifications.find((c) => /\b(cv|resume|curriculum vitae)\b/i.test(`${c.title} ${c.focus}`))
+        : null;
+      const cvLink = String(data.cvUrl || cvCert?.url || '').trim();
+
+      if (cvBtn) {
+        if (cvLink) {
+          cvBtn.href = cvLink;
+          cvBtn.setAttribute('target', '_blank');
+          cvBtn.setAttribute('rel', 'noopener noreferrer');
+        } else {
+          cvBtn.href = '#contact';
+          cvBtn.removeAttribute('target');
+          cvBtn.removeAttribute('rel');
+        }
+      }
+
+      // Configure Hero WhatsApp Button
+      const waBtn = document.getElementById('hero-wa-btn');
+      const phoneContact = contacts.find((c) => {
+        const type = String(c.type || '').toLowerCase();
+        const text = `${c.label || ''} ${c.value || ''}`.toLowerCase();
+        return type === 'phone' || text.includes('wa.me') || text.includes('whatsapp') || /^\+?\d[\d\s-]{7,}$/.test(String(c.value || '').trim());
+      });
+
+      if (waBtn) {
+        if (phoneContact) {
+          const waHref = formatContactHref(phoneContact);
+          const greeting = encodeURIComponent(`Hello ${data.heroName || ''}, I reviewed your engineering portfolio and would like to discuss an opportunity.`);
+          waBtn.href = waHref.includes('wa.me') && !waHref.includes('?') ? `${waHref}?text=${greeting}` : waHref;
+          waBtn.setAttribute('target', '_blank');
+          waBtn.setAttribute('rel', 'noopener noreferrer');
+        } else {
+          waBtn.href = '#contact';
+          waBtn.removeAttribute('target');
+          waBtn.removeAttribute('rel');
+        }
+      }
+
+      // Quick Contacts under Location
       const heroQuick = document.getElementById('hero-quick-contacts');
       if (heroQuick) {
         heroQuick.innerHTML = contacts.map((c) => {
@@ -1354,9 +1517,10 @@
         }).join('');
       }
 
+      // Contact Section Buttons (including Download CV if set)
       const contactGrid = document.getElementById('contact-links-grid');
       if (contactGrid) {
-        contactGrid.innerHTML = contacts.map((c) => {
+        const contactItemsHtml = contacts.map((c) => {
           const href = formatContactHref(c);
           const isExternal = /^https?:\/\//i.test(href);
           const targetAttr = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
@@ -1368,6 +1532,15 @@
             </a>
           `;
         }).join('');
+
+        const cvContactCard = cvLink ? `
+          <a href="${escapeHtml(cvLink)}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-5 py-3.5 sm:py-3 min-h-[48px] rounded-xl bg-teal-600 hover:bg-teal-500 text-sm font-semibold text-white transition shadow-sm">
+            <i data-lucide="file-down" class="w-4 h-4 shrink-0"></i>
+            <span>Download ATS CV (PDF)</span>
+          </a>
+        ` : '';
+
+        contactGrid.innerHTML = cvContactCard + contactItemsHtml;
       }
     }
 
@@ -1375,10 +1548,12 @@
       const grid = document.getElementById('skills-grid');
       if (!grid) return;
       grid.innerHTML = skills.map((s) => `
-        <div class="work-card p-5 sm:p-6 rounded-2xl">
-          <div class="text-2xl sm:text-3xl mb-3 sm:mb-4" aria-hidden="true">${escapeHtml(s.icon || '⚡')}</div>
-          <h3 class="font-bold text-base sm:text-lg mb-2 sm:mb-3 text-slate-100">${escapeHtml(s.title)}</h3>
-          <p class="text-sm text-slate-400 leading-relaxed">${escapeHtml(s.desc)}</p>
+        <div class="work-card p-5 sm:p-6 rounded-2xl flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-teal-500/10 border border-teal-500/30 flex items-center justify-center text-2xl mb-4" aria-hidden="true">${escapeHtml(s.icon || '⚡')}</div>
+            <h3 class="font-bold text-base sm:text-lg mb-2.5 text-slate-100 leading-snug">${escapeHtml(s.title)}</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">${escapeHtml(s.desc)}</p>
+          </div>
         </div>
       `).join('');
     }
@@ -1447,12 +1622,12 @@
                 ` : ''}
                 <span class="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-[#0f172a]/85 backdrop-blur-sm border border-teal-400/40 px-2.5 py-1 text-[11px] font-semibold text-teal-300">
                   <i data-lucide="camera" class="w-3.5 h-3.5"></i>
-                  <span>${evidence.length} Foto Bukti</span>
+                  <span>${evidence.length} Evidence ${evidence.length === 1 ? 'Photo' : 'Photos'}</span>
                 </span>
               </div>
               <div class="p-4 sm:p-5 pb-3">
-                <h3 class="font-bold text-base sm:text-lg mb-2 text-slate-100 group-hover:text-teal-300 transition">${escapeHtml(proj.title)}</h3>
-                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">${escapeHtml(proj.desc)}</p>
+                <h3 class="font-bold text-base sm:text-lg mb-2 text-slate-100 group-hover:text-teal-300 transition leading-snug">${escapeHtml(proj.title)}</h3>
+                ${formatProjectDescriptionHtml(proj.desc)}
               </div>
             </div>
 
@@ -1470,7 +1645,7 @@
                   ${extraCount > 0 ? `<span class="text-[11px] font-semibold text-teal-300 px-1.5">+${extraCount}</span>` : ''}
                 </div>
                 <span class="text-xs font-semibold text-teal-400 group-hover:translate-x-0.5 transition inline-flex items-center gap-1 shrink-0">
-                  <span>Lihat Bukti</span>
+                  <span>Inspect Evidence</span>
                   <span aria-hidden="true">→</span>
                 </span>
               </div>
@@ -1496,11 +1671,11 @@
               <div class="mt-3.5 flex flex-wrap items-center gap-2">
                 <button type="button" data-modal-org-idx="${idx}" class="inline-flex items-center gap-1.5 rounded-lg border border-teal-500/40 bg-teal-500/10 text-teal-300 hover:bg-teal-500/20 px-3.5 py-2 text-xs font-semibold transition cursor-pointer">
                   <i data-lucide="file-image" class="w-3.5 h-3.5"></i>
-                  <span>Lihat Bukti / Dokumentasi</span>
+                  <span>View Documentation</span>
                 </button>
                 <a href="${escapeHtml(docUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-slate-700 text-slate-300 hover:border-teal-400 hover:text-teal-300 px-3 py-2 text-xs font-semibold transition">
                   <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                  <span>Tab Baru</span>
+                  <span>New Tab</span>
                 </a>
               </div>
             ` : ''}
@@ -1563,25 +1738,25 @@
                 <div class="mt-4 flex flex-wrap items-center gap-2">
                   <button type="button" data-inline-cert-idx="${idx}" class="inline-flex items-center gap-1.5 rounded-lg ${btnClass} px-3.5 py-2 text-xs font-semibold transition cursor-pointer">
                     <i data-lucide="file-text" class="w-4 h-4"></i>
-                    <span>Tampilkan Dokumen</span>
+                    <span>Show Document</span>
                   </button>
                   <button type="button" data-modal-cert-idx="${idx}" class="inline-flex items-center gap-1.5 rounded-lg border border-teal-500/40 bg-teal-500/10 text-teal-300 hover:bg-teal-500/20 px-3 py-2 text-xs font-semibold transition cursor-pointer">
                     <i data-lucide="maximize-2" class="w-4 h-4"></i>
-                    <span>Layar Penuh</span>
+                    <span>Full Screen</span>
                   </button>
                   <a class="inline-flex items-center gap-1 rounded-lg border border-slate-600 text-slate-300 hover:border-teal-400 hover:text-teal-300 px-3 py-2 text-xs font-semibold transition" href="${escapeHtml(cert.url)}" target="_blank" rel="noopener noreferrer">
-                    <span>Tab Baru</span>
+                    <span>New Tab</span>
                   </a>
                 </div>
                 <div id="inline-cert-doc-${idx}" class="hidden mt-4 rounded-xl border border-slate-700/80 bg-[#0f172a] p-3 space-y-2.5">
                   <div class="flex items-center justify-between text-xs text-slate-400">
-                    <span class="font-semibold text-teal-300 truncate pr-2">Dokumen: ${escapeHtml(cert.title)}</span>
-                    <button type="button" data-hide-cert-idx="${idx}" class="text-slate-400 hover:text-rose-300 transition shrink-0">Sembunyikan</button>
+                    <span class="font-semibold text-teal-300 truncate pr-2">Document: ${escapeHtml(cert.title)}</span>
+                    <button type="button" data-hide-cert-idx="${idx}" class="text-slate-400 hover:text-rose-300 transition shrink-0">Hide</button>
                   </div>
                   <div class="rounded-lg overflow-hidden bg-slate-950 border border-slate-800">
                     ${embedInfo.type === 'drive'
-                      ? `<img src="${escapeHtml(embedInfo.imageSrc)}" alt="Dokumen ${escapeHtml(cert.title)}" loading="lazy" class="w-full max-h-80 object-contain bg-slate-950" onerror="this.replaceWith(Object.assign(document.createElement('iframe'),{src:'${escapeHtml(embedInfo.previewSrc)}',className:'w-full h-72 sm:h-80 border-0'}))">`
-                      : `<iframe src="${escapeHtml(embedInfo.previewSrc)}" title="Dokumen ${escapeHtml(cert.title)}" class="w-full h-72 sm:h-80 border-0"></iframe>`
+                      ? `<img src="${escapeHtml(embedInfo.imageSrc)}" alt="Document ${escapeHtml(cert.title)}" loading="lazy" class="w-full max-h-80 object-contain bg-slate-950" onerror="this.replaceWith(Object.assign(document.createElement('iframe'),{src:'${escapeHtml(embedInfo.previewSrc)}',className:'w-full h-72 sm:h-80 border-0'}))">`
+                      : `<iframe src="${escapeHtml(embedInfo.previewSrc)}" title="Document ${escapeHtml(cert.title)}" class="w-full h-72 sm:h-80 border-0"></iframe>`
                     }
                   </div>
                 </div>
@@ -1616,7 +1791,7 @@
                 </div>
                 ${pub.link ? `
                   <a href="${escapeHtml(pub.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center sm:justify-start gap-2 w-full sm:w-auto text-sm font-semibold px-4 py-2.5 bg-teal-600/20 text-teal-300 border border-teal-500/40 rounded-lg hover:bg-teal-600/35 transition">
-                    <span>View on PDKI</span>
+                    <span>Verify on PDKI</span>
                     <span aria-hidden="true">→</span>
                   </a>
                 ` : ''}
@@ -1654,13 +1829,14 @@
       const cleanHeroBg = normalizeImageUrl(data.heroBgImg) || DEFAULT_HERO_BG;
       setAttr('hero-bg-display', 'src', cleanHeroBg);
 
+      setText('hero-status-display', data.heroStatus || DEFAULT_STATUS_TEXT);
       setText('hero-name-display', data.heroName || 'Portfolio');
       setText('hero-title-display', data.heroTitle || '');
       setText('hero-location-display', data.heroLocation || '');
       if (data.heroName) {
-        document.title = `${data.heroName} — Portfolio`;
+        document.title = `${data.heroName} — Engineering Portfolio`;
       }
-      setText('footer-copy-display', '© 2026 Portofolio All rights reserved.');
+      setText('footer-copy-display', `© 2026 ${data.heroName || 'Engineering Portfolio'}. All rights reserved.`);
 
       setText('about-heading-display', data.aboutHeading);
       renderAboutContent(data.aboutText, data.aboutSoftware);
@@ -1701,6 +1877,9 @@
       lucide.createIcons();
     }
 
+    // Initial render with 4 Industrial Pillars & Status Badge before DB fetch completes
+    applyPortfolioData(portfolioData);
+
     async function syncLatestFromDatabase() {
       try {
         const res = await callAppsScript('getPortfolio');
@@ -1714,15 +1893,15 @@
     syncLatestFromDatabase();
 
     /* ==========================================================================
-       KOMPRESI GAMBAR OTOMATIS & UNGGAH FILE KE FOLDER GOOGLE DRIVE
+       AUTO IMAGE COMPRESSION & GOOGLE DRIVE UPLOAD
        ========================================================================== */
     function compressImageFile(file, maxWidth = 1280, quality = 0.8) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onerror = () => reject(new Error('Gagal membaca file gambar'));
+        reader.onerror = () => reject(new Error('Failed to read image file'));
         reader.onload = (ev) => {
           const img = new Image();
-          img.onerror = () => reject(new Error('Format gambar tidak valid'));
+          img.onerror = () => reject(new Error('Invalid image format'));
           img.onload = () => {
             const scale = Math.min(1, maxWidth / img.width);
             const canvas = document.createElement('canvas');
@@ -1741,7 +1920,7 @@
     function readFileAsBase64(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onerror = () => reject(new Error('Gagal membaca dokumen'));
+        reader.onerror = () => reject(new Error('Failed to read document'));
         reader.onload = (ev) => resolve(String(ev.target.result).split(',')[1]);
         reader.readAsDataURL(file);
       });
@@ -1776,7 +1955,7 @@
       });
 
       if (!res || !res.ok || !res.url) {
-        throw new Error(res?.message || 'Gagal mengunggah file ke folder Google Drive.');
+        throw new Error(res?.message || 'Failed to upload file to Google Drive folder.');
       }
       return res.url;
     }
@@ -1791,7 +1970,7 @@
     function openDocumentViewerModal({ title, subtitle = '', url }) {
       if (!url) return;
       const info = buildDocumentEmbedInfo(url);
-      setText('cert-viewer-title', title || 'Dokumen');
+      setText('cert-viewer-title', title || 'Document');
       setText('cert-viewer-number', subtitle);
       setAttr('cert-viewer-external', 'href', info.externalUrl);
 
@@ -1805,7 +1984,7 @@
       } else if (info.type === 'image') {
         certViewerBody.innerHTML = `<img src="${escapeHtml(info.imageSrc)}" alt="${escapeHtml(title)}" class="w-full max-h-[68vh] object-contain rounded-xl bg-slate-950">`;
       } else {
-        certViewerBody.innerHTML = `<iframe src="${escapeHtml(info.previewSrc)}" title="Dokumen ${escapeHtml(title)}" class="w-full h-[68vh] rounded-xl border border-slate-800 bg-slate-950"></iframe>`;
+        certViewerBody.innerHTML = `<iframe src="${escapeHtml(info.previewSrc)}" title="Document ${escapeHtml(title)}" class="w-full h-[68vh] rounded-xl border border-slate-800 bg-slate-950"></iframe>`;
       }
 
       certViewerModal.classList.remove('hidden');
@@ -1817,8 +1996,8 @@
     function openCertViewerModal(cert) {
       if (!cert || !cert.url) return;
       openDocumentViewerModal({
-        title: cert.title || 'Dokumen Sertifikat',
-        subtitle: cert.number ? `No. Sertifikat: ${cert.number}` : '',
+        title: cert.title || 'Certificate Document',
+        subtitle: cert.number ? `Certificate No.: ${cert.number}` : '',
         url: cert.url
       });
     }
@@ -1836,7 +2015,7 @@
         const docUrl = String(org?.docUrl ?? org?.url ?? '').trim();
         if (org && docUrl) {
           openDocumentViewerModal({
-            title: org.title || 'Dokumentasi Organisasi',
+            title: org.title || 'Organizational Documentation',
             subtitle: [org.role, org.period].filter(Boolean).join(' • '),
             url: docUrl
           });
@@ -1890,7 +2069,7 @@
     });
 
     /* ==========================================================================
-       LOGIN ADMIN & LOCKOUT 5 MENIT
+       ADMIN LOGIN & 5-MINUTE LOCKOUT
        ========================================================================== */
     const loginModal = document.getElementById('login-modal');
     const loginForm = document.getElementById('login-form');
@@ -1931,7 +2110,7 @@
       loginUsername.disabled = disabled;
       loginPassword.disabled = disabled;
       loginSubmitBtn.disabled = disabled;
-      loginSubmitLabel.textContent = disabled ? 'Terkunci (5 Menit)' : 'Masuk';
+      loginSubmitLabel.textContent = disabled ? 'Locked (5 Mins)' : 'Sign In';
     }
 
     function stopLockoutCountdown() {
@@ -2036,7 +2215,7 @@
       const p = loginPassword.value;
 
       loginSubmitBtn.disabled = true;
-      loginSubmitLabel.textContent = 'Memverifikasi...';
+      loginSubmitLabel.textContent = 'Verifying...';
 
       try {
         const res = await callAppsScript('login', { username: u, password: p });
@@ -2048,7 +2227,7 @@
           lockoutUntilMs = 0;
           loginAttemptMsg.classList.add('hidden');
           loginSubmitBtn.disabled = false;
-          loginSubmitLabel.textContent = 'Masuk';
+          loginSubmitLabel.textContent = 'Sign In';
           closeLoginModal();
           openAdminModal();
           return;
@@ -2061,25 +2240,25 @@
 
         failedAttemptsCount += 1;
         loginSubmitBtn.disabled = false;
-        loginSubmitLabel.textContent = 'Masuk';
+        loginSubmitLabel.textContent = 'Sign In';
 
         if (failedAttemptsCount >= 3 || (res && res.remainingAttempts === 0)) {
           triggerFiveMinuteLockout(LOCKOUT_DURATION_MS);
         } else {
-          const sisa = (res && typeof res.remainingAttempts === 'number')
+          const leftAttempts = (res && typeof res.remainingAttempts === 'number')
             ? res.remainingAttempts
             : (3 - failedAttemptsCount);
           loginAttemptMsg.textContent = (res && res.message)
             ? res.message
-            : `Login gagal. Sisa ${sisa}x percobaan lagi sebelum dikunci 5 menit.`;
+            : `Login failed. ${leftAttempts} attempt(s) remaining before 5-minute lockout.`;
           loginAttemptMsg.classList.remove('hidden');
           loginPassword.value = '';
           loginPassword.focus();
         }
       } catch (_) {
         loginSubmitBtn.disabled = false;
-        loginSubmitLabel.textContent = 'Masuk';
-        loginAttemptMsg.textContent = 'Gagal terhubung ke Database. Periksa URL Web App Apps Script.';
+        loginSubmitLabel.textContent = 'Sign In';
+        loginAttemptMsg.textContent = 'Unable to connect to Database. Please check Apps Script Web App URL.';
         loginAttemptMsg.classList.remove('hidden');
       }
     });
@@ -2089,7 +2268,7 @@
     loginModal.addEventListener('click', (e) => { if (e.target === loginModal) closeLoginModal(); });
 
     /* ==========================================================================
-       MODAL UBAH USERNAME & PASSWORD LOGIN ADMIN
+       CHANGE CREDENTIALS MODAL
        ========================================================================== */
     const changeCredModal = document.getElementById('change-cred-modal');
     const changeCredForm = document.getElementById('change-cred-form');
@@ -2126,19 +2305,19 @@
       const confirmPassword = document.getElementById('confirm-password-input').value;
 
       if (!newUsername) {
-        credStatusMsg.textContent = 'Username baru tidak boleh kosong.';
+        credStatusMsg.textContent = 'New username cannot be empty.';
         credStatusMsg.className = 'text-xs text-rose-400';
         return;
       }
 
       if (newPassword !== confirmPassword) {
-        credStatusMsg.textContent = 'Konfirmasi password baru tidak cocok.';
+        credStatusMsg.textContent = 'New password confirmation does not match.';
         credStatusMsg.className = 'text-xs text-rose-400';
         return;
       }
 
       credSubmitBtn.disabled = true;
-      credSubmitBtn.textContent = 'Menyimpan...';
+      credSubmitBtn.textContent = 'Saving...';
 
       try {
         const res = await callAppsScript('changeCredentials', {
@@ -2151,24 +2330,24 @@
         if (res && res.ok) {
           adminUsername = res.username || newUsername;
           if (res.authToken) adminAuthToken = res.authToken;
-          credStatusMsg.textContent = res.message || 'Username & Password berhasil diperbarui.';
+          credStatusMsg.textContent = res.message || 'Username & Password updated successfully.';
           credStatusMsg.className = 'text-xs text-emerald-400';
           setTimeout(closeChangeCredModal, 1000);
         } else {
-          credStatusMsg.textContent = res?.message || 'Gagal mengubah Username & Password.';
+          credStatusMsg.textContent = res?.message || 'Failed to update credentials.';
           credStatusMsg.className = 'text-xs text-rose-400';
         }
       } catch (_) {
-        credStatusMsg.textContent = 'Koneksi ke Database gagal.';
+        credStatusMsg.textContent = 'Database connection failed.';
         credStatusMsg.className = 'text-xs text-rose-400';
       } finally {
         credSubmitBtn.disabled = false;
-        credSubmitBtn.textContent = 'Simpan Perubahan';
+        credSubmitBtn.textContent = 'Save Changes';
       }
     });
 
     /* ==========================================================================
-       TOMBOL AKSI ITEM ADMIN (EDIT & HAPUS) UNTUK SELURUH MENU
+       ADMIN STUDIO ITEM RENDERERS (EDIT & DELETE)
        ========================================================================== */
     function itemActionBtnsHtml(section, idx) {
       return `
@@ -2189,7 +2368,7 @@
             class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-rose-500/40 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 text-xs font-semibold transition"
           >
             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-            <span>Hapus</span>
+            <span>Delete</span>
           </button>
         </div>
       `;
@@ -2205,13 +2384,13 @@
             ${itemActionBtnsHtml('aboutSoftware', i)}
           </div>
           <div>
-            <label class="admin-label">Nama Software</label>
-            <input type="text" class="admin-input" data-list="aboutSoftware" data-idx="${i}" data-prop="name" value="${escapeHtml(sw.name)}" placeholder="Contoh: GX work 3 / Mini Tab / Canva / Python">
+            <label class="admin-label">Software Name</label>
+            <input type="text" class="admin-input" data-list="aboutSoftware" data-idx="${i}" data-prop="name" value="${escapeHtml(sw.name)}" placeholder="e.g. GX-Works3 / SolidWorks / Minitab / Python">
           </div>
           <div>
-            <label class="admin-label">Logo Foto (URL / Upload Drive) atau Emoji</label>
+            <label class="admin-label">Logo URL (Drive Upload) or Emoji</label>
             <div class="flex gap-2">
-              <input type="text" class="admin-input" data-list="aboutSoftware" data-idx="${i}" data-prop="logo" value="${escapeHtml(sw.logo)}" placeholder="https://... atau upload logo">
+              <input type="text" class="admin-input" data-list="aboutSoftware" data-idx="${i}" data-prop="logo" value="${escapeHtml(sw.logo)}" placeholder="https://... or upload logo">
               <label class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer shrink-0 transition">
                 <i data-lucide="upload" class="w-3.5 h-3.5"></i>
                 <span>Drive</span>
@@ -2227,7 +2406,7 @@
       document.getElementById('admin-skills-list').innerHTML = draft.skills.map((s, i) => `
         <div id="card-skills-${i}" class="p-4 rounded-xl bg-[#0f172a] border border-slate-800 space-y-3 transition">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-teal-400">Skill #${i + 1}</span>
+            <span class="text-xs font-bold text-teal-400">Skill Pillar #${i + 1}</span>
             ${itemActionBtnsHtml('skills', i)}
           </div>
           <div class="grid grid-cols-4 gap-2">
@@ -2236,12 +2415,12 @@
               <input type="text" class="admin-input text-center" data-list="skills" data-idx="${i}" data-prop="icon" value="${escapeHtml(s.icon || '⚡')}">
             </div>
             <div class="col-span-3">
-              <label class="admin-label">Judul Skill</label>
+              <label class="admin-label">Role Pillar Title</label>
               <input type="text" class="admin-input" data-list="skills" data-idx="${i}" data-prop="title" value="${escapeHtml(s.title)}">
             </div>
           </div>
           <div>
-            <label class="admin-label">Deskripsi</label>
+            <label class="admin-label">Tools &amp; Competencies</label>
             <textarea class="admin-input admin-textarea" data-list="skills" data-idx="${i}" data-prop="desc">${escapeHtml(s.desc)}</textarea>
           </div>
         </div>
@@ -2254,26 +2433,26 @@
         return `
           <div id="card-experiences-${i}" class="p-4 rounded-xl bg-[#0f172a] border border-slate-800 space-y-3 transition">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-teal-400">Pengalaman #${i + 1}</span>
+              <span class="text-xs font-bold text-teal-400">Experience #${i + 1}</span>
               ${itemActionBtnsHtml('experiences', i)}
             </div>
             <div class="grid md:grid-cols-2 gap-3">
               <div>
-                <label class="admin-label">Periode</label>
+                <label class="admin-label">Period</label>
                 <input type="text" class="admin-input" data-list="experiences" data-idx="${i}" data-prop="period" value="${escapeHtml(exp.period)}">
               </div>
               <div>
-                <label class="admin-label">Perusahaan &amp; Departemen</label>
+                <label class="admin-label">Company &amp; Department</label>
                 <input type="text" class="admin-input" data-list="experiences" data-idx="${i}" data-prop="title" value="${escapeHtml(exp.title)}">
               </div>
             </div>
             <div class="grid md:grid-cols-2 gap-3">
               <div>
-                <label class="admin-label">Posisi / Peran</label>
+                <label class="admin-label">Role / Position</label>
                 <input type="text" class="admin-input" data-list="experiences" data-idx="${i}" data-prop="role" value="${escapeHtml(exp.role)}">
               </div>
               <div>
-                <label class="admin-label">Foto Banner (URL / Upload Kompresi Drive)</label>
+                <label class="admin-label">Banner Photo (URL / Drive Upload)</label>
                 <div class="flex gap-2">
                   <input type="text" class="admin-input" data-list="experiences" data-idx="${i}" data-prop="img" value="${escapeHtml(exp.img)}">
                   <label class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer shrink-0 transition">
@@ -2285,7 +2464,7 @@
               </div>
             </div>
             <div>
-              <label class="admin-label">Poin Highlight (1 baris = 1 poin)</label>
+              <label class="admin-label">Quantifiable Impact Bullets (1 line = 1 bullet)</label>
               <textarea class="admin-input admin-textarea" data-list="experiences" data-idx="${i}" data-prop="bulletsText">${escapeHtml(bulletsText)}</textarea>
             </div>
           </div>
@@ -2298,43 +2477,43 @@
         <div id="card-projects-${i}" class="p-4 md:p-5 rounded-xl bg-[#0f172a] border border-slate-800 space-y-4 transition">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
             <div class="flex items-center gap-2">
-              <p class="text-sm font-bold text-teal-400">Proyek #${i + 1}: ${escapeHtml(p.title)}</p>
-              <span class="text-xs px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-300 font-semibold">${p.evidence.length} Foto Bukti</span>
+              <p class="text-sm font-bold text-teal-400">Project #${i + 1}: ${escapeHtml(p.title)}</p>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-300 font-semibold">${p.evidence.length} Evidence Photos</span>
             </div>
             ${itemActionBtnsHtml('projects', i)}
           </div>
 
           <div class="grid md:grid-cols-2 gap-3">
             <div>
-              <label class="admin-label">Judul Proyek</label>
-              <input type="text" class="admin-input" data-list="projects" data-idx="${i}" data-prop="title" value="${escapeHtml(p.title)}">
+              <label class="admin-label">Outcome-Driven Project Title</label>
+              <input type="text" class="admin-input" data-list="projects" data-idx="${i}" data-prop="title" value="${escapeHtml(p.title)}" placeholder="e.g. IoT Chiller Monitoring: Reducing Inspection Time by 40%">
             </div>
             <div>
-              <label class="admin-label">Foto Sampul Utama (URL / Google Drive)</label>
+              <label class="admin-label">Cover Image (URL / Google Drive)</label>
               <input type="text" class="admin-input" data-list="projects" data-idx="${i}" data-prop="img" value="${escapeHtml(p.img)}">
             </div>
           </div>
 
           <div>
-            <label class="admin-label">Deskripsi Proyek</label>
-            <textarea class="admin-input" rows="2" data-list="projects" data-idx="${i}" data-prop="desc">${escapeHtml(p.desc)}</textarea>
+            <label class="admin-label">Description (Use "Problem: ... Action: ... Result: ...")</label>
+            <textarea class="admin-input" rows="3" data-list="projects" data-idx="${i}" data-prop="desc" placeholder="Problem: Manual chiller logs delayed anomaly detection. Action: Built ESP32 + Node-RED telemetry dashboard. Result: Reduced daily inspection time by 40%.">${escapeHtml(p.desc)}</textarea>
           </div>
 
           <div class="rounded-xl bg-[#1e293b]/80 border border-slate-700/70 p-3.5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <p class="text-xs font-bold uppercase tracking-wider text-slate-200">Dokumentasi / Foto Bukti Proyek</p>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-200">Project Evidence Photos</p>
               <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer transition">
                 <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                <span>Upload &amp; Kompres ke Drive</span>
+                <span>Upload &amp; Compress to Drive</span>
                 <input type="file" accept="image/*" multiple class="hidden" data-upload-evidence-idx="${i}">
               </label>
             </div>
 
             <div class="grid sm:grid-cols-12 gap-2">
-              <input type="text" placeholder="URL foto / link Google Drive" class="admin-input sm:col-span-6 text-xs" id="new-ev-url-${i}">
-              <input type="text" placeholder="Keterangan foto" class="admin-input sm:col-span-4 text-xs" id="new-ev-cap-${i}">
+              <input type="text" placeholder="Photo URL / Google Drive link" class="admin-input sm:col-span-6 text-xs" id="new-ev-url-${i}">
+              <input type="text" placeholder="Photo caption" class="admin-input sm:col-span-4 text-xs" id="new-ev-cap-${i}">
               <button type="button" data-add-evidence-idx="${i}" class="sm:col-span-2 px-3 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-xs font-semibold text-white transition">
-                + Tambah
+                + Add
               </button>
             </div>
 
@@ -2342,14 +2521,14 @@
               ${p.evidence.map((ev, evIdx) => `
                 <div class="rounded-lg bg-[#0f172a] border border-slate-800 p-2 space-y-2">
                   <div class="relative h-24 rounded overflow-hidden bg-slate-900">
-                    <img src="${escapeHtml(normalizeImageUrl(ev.url))}" alt="${escapeHtml(ev.caption || 'Bukti')}" class="w-full h-full object-cover">
-                    <button type="button" data-remove-ev-proj="${i}" data-remove-ev-idx="${evIdx}" title="Hapus foto" class="absolute top-1.5 right-1.5 p-1.5 rounded bg-rose-600/90 hover:bg-rose-500 text-white transition">
+                    <img src="${escapeHtml(normalizeImageUrl(ev.url))}" alt="${escapeHtml(ev.caption || 'Evidence')}" class="w-full h-full object-cover">
+                    <button type="button" data-remove-ev-proj="${i}" data-remove-ev-idx="${evIdx}" title="Delete photo" class="absolute top-1.5 right-1.5 p-1.5 rounded bg-rose-600/90 hover:bg-rose-500 text-white transition">
                       <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                     </button>
                   </div>
-                  <input type="text" value="${escapeHtml(ev.caption || '')}" placeholder="Keterangan..." data-ev-cap-proj="${i}" data-ev-cap-idx="${evIdx}" class="admin-input text-xs py-1.5 px-2">
+                  <input type="text" value="${escapeHtml(ev.caption || '')}" placeholder="Caption..." data-ev-cap-proj="${i}" data-ev-cap-idx="${evIdx}" class="admin-input text-xs py-1.5 px-2">
                   <button type="button" data-set-cover-proj="${i}" data-set-cover-idx="${evIdx}" class="w-full text-[11px] py-1.5 rounded border border-slate-700 text-slate-300 hover:border-teal-400 hover:text-teal-300 transition">
-                    Jadikan Sampul Utama
+                    Set as Cover Photo
                   </button>
                 </div>
               `).join('')}
@@ -2363,26 +2542,26 @@
       document.getElementById('admin-org-list').innerHTML = draft.organizations.map((org, i) => `
         <div id="card-organizations-${i}" class="p-4 rounded-xl bg-[#0f172a] border border-slate-800 space-y-3 transition">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-teal-400">Organisasi #${i + 1}</span>
+            <span class="text-xs font-bold text-teal-400">Organization #${i + 1}</span>
             ${itemActionBtnsHtml('organizations', i)}
           </div>
           <div class="grid md:grid-cols-2 gap-3">
             <div>
-              <label class="admin-label">Periode</label>
+              <label class="admin-label">Period</label>
               <input type="text" class="admin-input" data-list="organizations" data-idx="${i}" data-prop="period" value="${escapeHtml(org.period)}">
             </div>
             <div>
-              <label class="admin-label">Jabatan / Divisi</label>
+              <label class="admin-label">Role / Division</label>
               <input type="text" class="admin-input" data-list="organizations" data-idx="${i}" data-prop="role" value="${escapeHtml(org.role)}">
             </div>
           </div>
           <div class="grid md:grid-cols-2 gap-3">
             <div>
-              <label class="admin-label">Nama Organisasi</label>
+              <label class="admin-label">Organization Name</label>
               <input type="text" class="admin-input" data-list="organizations" data-idx="${i}" data-prop="title" value="${escapeHtml(org.title)}">
             </div>
             <div>
-              <label class="admin-label">Foto / Dokumen Bukti (URL atau Upload ke Drive)</label>
+              <label class="admin-label">Documentation URL or Upload to Drive</label>
               <div class="flex gap-2">
                 <input type="text" class="admin-input" data-list="organizations" data-idx="${i}" data-prop="docUrl" value="${escapeHtml(org.docUrl ?? org.url ?? '')}" placeholder="https://drive.google.com/...">
                 <label class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer shrink-0 transition">
@@ -2394,7 +2573,7 @@
             </div>
           </div>
           <div>
-            <label class="admin-label">Deskripsi</label>
+            <label class="admin-label">Description</label>
             <textarea class="admin-input admin-textarea" data-list="organizations" data-idx="${i}" data-prop="desc">${escapeHtml(org.desc)}</textarea>
           </div>
         </div>
@@ -2405,7 +2584,7 @@
       document.getElementById('admin-achieve-list').innerHTML = draft.achievements.map((ach, i) => `
         <div id="card-achievements-${i}" class="p-4 rounded-xl bg-[#0f172a] border border-slate-800 space-y-3 transition">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-teal-400">Prestasi #${i + 1}</span>
+            <span class="text-xs font-bold text-teal-400">Achievement #${i + 1}</span>
             ${itemActionBtnsHtml('achievements', i)}
           </div>
           <div class="grid grid-cols-4 gap-2">
@@ -2414,12 +2593,12 @@
               <input type="text" class="admin-input text-center" data-list="achievements" data-idx="${i}" data-prop="icon" value="${escapeHtml(ach.icon || '🏆')}">
             </div>
             <div class="col-span-3">
-              <label class="admin-label">Judul Prestasi</label>
+              <label class="admin-label">Award Title</label>
               <input type="text" class="admin-input" data-list="achievements" data-idx="${i}" data-prop="title" value="${escapeHtml(ach.title)}">
             </div>
           </div>
           <div>
-            <label class="admin-label">Deskripsi</label>
+            <label class="admin-label">Description</label>
             <textarea class="admin-input admin-textarea" data-list="achievements" data-idx="${i}" data-prop="desc">${escapeHtml(ach.desc)}</textarea>
           </div>
         </div>
@@ -2430,21 +2609,21 @@
       document.getElementById('admin-edu-list').innerHTML = draft.educations.map((edu, i) => `
         <div id="card-educations-${i}" class="p-4 rounded-xl bg-[#0f172a] border border-slate-800 space-y-3 transition">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-teal-400">Pendidikan #${i + 1}</span>
+            <span class="text-xs font-bold text-teal-400">Education #${i + 1}</span>
             ${itemActionBtnsHtml('educations', i)}
           </div>
           <div class="grid md:grid-cols-2 gap-3">
             <div>
-              <label class="admin-label">Periode</label>
+              <label class="admin-label">Period</label>
               <input type="text" class="admin-input" data-list="educations" data-idx="${i}" data-prop="period" value="${escapeHtml(edu.period)}">
             </div>
             <div>
-              <label class="admin-label">Institusi &amp; Jurusan</label>
+              <label class="admin-label">Institution &amp; Degree</label>
               <input type="text" class="admin-input" data-list="educations" data-idx="${i}" data-prop="title" value="${escapeHtml(edu.title)}">
             </div>
           </div>
           <div>
-            <label class="admin-label">Catatan / IPK / Highlight</label>
+            <label class="admin-label">GPA / Highlights</label>
             <textarea class="admin-input" rows="2" data-list="educations" data-idx="${i}" data-prop="desc">${escapeHtml(edu.desc)}</textarea>
           </div>
         </div>
@@ -2455,31 +2634,31 @@
       document.getElementById('admin-certs-list').innerHTML = draft.certifications.map((c, i) => `
         <div id="card-certifications-${i}" class="p-4 rounded-xl bg-[#0f172a] border border-slate-800 grid sm:grid-cols-2 gap-3 transition">
           <div class="sm:col-span-2 flex items-center justify-between">
-            <span class="text-xs font-bold text-teal-400">Sertifikasi #${i + 1}</span>
+            <span class="text-xs font-bold text-teal-400">Certification #${i + 1}</span>
             ${itemActionBtnsHtml('certifications', i)}
           </div>
           <div>
-            <label class="admin-label">Judul Sertifikat</label>
+            <label class="admin-label">Certificate Title</label>
             <input type="text" class="admin-input" data-list="certifications" data-idx="${i}" data-prop="title" value="${escapeHtml(c.title)}">
           </div>
           <div>
-            <label class="admin-label">Periode</label>
+            <label class="admin-label">Period</label>
             <input type="text" class="admin-input" data-list="certifications" data-idx="${i}" data-prop="period" value="${escapeHtml(c.period)}">
           </div>
           <div>
-            <label class="admin-label">Penerbit</label>
+            <label class="admin-label">Issuer</label>
             <input type="text" class="admin-input" data-list="certifications" data-idx="${i}" data-prop="issuer" value="${escapeHtml(c.issuer)}">
           </div>
           <div>
-            <label class="admin-label">Nomor Sertifikat</label>
+            <label class="admin-label">Certificate Number</label>
             <input type="text" class="admin-input" data-list="certifications" data-idx="${i}" data-prop="number" value="${escapeHtml(c.number)}">
           </div>
           <div>
-            <label class="admin-label">Fokus Kompetensi</label>
+            <label class="admin-label">Competency Focus</label>
             <input type="text" class="admin-input" data-list="certifications" data-idx="${i}" data-prop="focus" value="${escapeHtml(c.focus)}">
           </div>
           <div>
-            <label class="admin-label">Dokumen / Foto Sertifikat (URL atau Unggah ke Drive)</label>
+            <label class="admin-label">Certificate File (URL or Upload to Drive)</label>
             <div class="flex gap-2">
               <input type="url" class="admin-input" data-list="certifications" data-idx="${i}" data-prop="url" value="${escapeHtml(c.url)}" placeholder="https://drive.google.com/...">
               <label class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg bg-teal-600/20 border border-teal-500/40 text-xs font-semibold text-teal-300 hover:bg-teal-600/30 cursor-pointer shrink-0 transition">
@@ -2499,12 +2678,12 @@
         return `
           <div id="card-publications-${i}" class="p-4 rounded-xl bg-[#0f172a] border border-slate-800 space-y-3 transition">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-teal-400">Publikasi / HKI #${i + 1}</span>
+              <span class="text-xs font-bold text-teal-400">Publication / IP #${i + 1}</span>
               ${itemActionBtnsHtml('publications', i)}
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label class="admin-label">Tipe</label>
+                <label class="admin-label">Type</label>
                 <select class="admin-input" data-list="publications" data-idx="${i}" data-prop="kind">
                   <option value="writing" ${!isHki ? 'selected' : ''}>Scientific Writing</option>
                   <option value="hki" ${isHki ? 'selected' : ''}>Intellectual Property (HKI)</option>
@@ -2516,27 +2695,27 @@
               </div>
             </div>
             <div>
-              <label class="admin-label">Judul Kartu</label>
+              <label class="admin-label">Card Title</label>
               <input type="text" class="admin-input" data-list="publications" data-idx="${i}" data-prop="title" value="${escapeHtml(pub.title)}">
             </div>
             ${isHki ? `
               <div>
-                <label class="admin-label">Judul HKI / Paten</label>
+                <label class="admin-label">Registered IP / Patent Title</label>
                 <input type="text" class="admin-input" data-list="publications" data-idx="${i}" data-prop="hkiTitle" value="${escapeHtml(pub.hkiTitle)}">
               </div>
               <div class="grid grid-cols-2 gap-2">
                 <div>
-                  <label class="admin-label">No. Aplikasi</label>
+                  <label class="admin-label">Application Number</label>
                   <input type="text" class="admin-input" data-list="publications" data-idx="${i}" data-prop="appNum" value="${escapeHtml(pub.appNum)}">
                 </div>
                 <div>
-                  <label class="admin-label">Tanggal Pengajuan</label>
+                  <label class="admin-label">Filing Date</label>
                   <input type="text" class="admin-input" data-list="publications" data-idx="${i}" data-prop="filingDate" value="${escapeHtml(pub.filingDate)}">
                 </div>
               </div>
               <div class="grid grid-cols-2 gap-2">
                 <div>
-                  <label class="admin-label">Pemegang / Applicant</label>
+                  <label class="admin-label">Applicant / Holder</label>
                   <input type="text" class="admin-input" data-list="publications" data-idx="${i}" data-prop="holder" value="${escapeHtml(pub.holder)}">
                 </div>
                 <div>
@@ -2545,25 +2724,25 @@
                 </div>
               </div>
               <div>
-                <label class="admin-label">URL PDKI / Dokumen</label>
+                <label class="admin-label">PDKI / Verification URL</label>
                 <input type="url" class="admin-input" data-list="publications" data-idx="${i}" data-prop="link" value="${escapeHtml(pub.link)}">
               </div>
             ` : `
               <div>
-                <label class="admin-label">Ringkasan / Abstrak</label>
+                <label class="admin-label">Abstract / Summary</label>
                 <textarea class="admin-input admin-textarea" data-list="publications" data-idx="${i}" data-prop="desc">${escapeHtml(pub.desc)}</textarea>
               </div>
               <div class="grid grid-cols-3 gap-2">
                 <div>
-                  <label class="admin-label">Institusi</label>
+                  <label class="admin-label">Institution</label>
                   <input type="text" class="admin-input" data-list="publications" data-idx="${i}" data-prop="institution" value="${escapeHtml(pub.institution)}">
                 </div>
                 <div>
-                  <label class="admin-label">Kategori</label>
+                  <label class="admin-label">Category</label>
                   <input type="text" class="admin-input" data-list="publications" data-idx="${i}" data-prop="category" value="${escapeHtml(pub.category)}">
                 </div>
                 <div>
-                  <label class="admin-label">Tahun</label>
+                  <label class="admin-label">Year</label>
                   <input type="text" class="admin-input" data-list="publications" data-idx="${i}" data-prop="year" value="${escapeHtml(pub.year)}">
                 </div>
               </div>
@@ -2577,26 +2756,26 @@
       document.getElementById('admin-contact-list').innerHTML = draft.contacts.map((c, i) => `
         <div id="card-contacts-${i}" class="p-3.5 rounded-xl bg-[#0f172a] border border-slate-800 space-y-2.5 transition">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-teal-400">Kontak #${i + 1}</span>
+            <span class="text-xs font-bold text-teal-400">Contact #${i + 1}</span>
             ${itemActionBtnsHtml('contacts', i)}
           </div>
           <div class="grid sm:grid-cols-12 gap-2.5">
             <div class="sm:col-span-3">
-              <label class="admin-label">Jenis</label>
+              <label class="admin-label">Type</label>
               <select class="admin-input" data-list="contacts" data-idx="${i}" data-prop="type">
                 <option value="email" ${c.type === 'email' ? 'selected' : ''}>Email</option>
                 <option value="phone" ${c.type === 'phone' ? 'selected' : ''}>Phone / WhatsApp</option>
                 <option value="linkedin" ${c.type === 'linkedin' ? 'selected' : ''}>LinkedIn</option>
-                <option value="web" ${c.type === 'web' ? 'selected' : ''}>Website / Sosmed</option>
+                <option value="web" ${c.type === 'web' ? 'selected' : ''}>Website / Social</option>
               </select>
             </div>
             <div class="sm:col-span-4">
-              <label class="admin-label">Label Tampilan</label>
+              <label class="admin-label">Display Label</label>
               <input type="text" class="admin-input" data-list="contacts" data-idx="${i}" data-prop="label" value="${escapeHtml(c.label)}">
             </div>
             <div class="sm:col-span-5">
-              <label class="admin-label">URL / Email / Nomor HP</label>
-              <input type="text" class="admin-input" data-list="contacts" data-idx="${i}" data-prop="value" value="${escapeHtml(c.value)}" placeholder="https://instagram.com/username">
+              <label class="admin-label">URL / Email / Phone Number</label>
+              <input type="text" class="admin-input" data-list="contacts" data-idx="${i}" data-prop="value" value="${escapeHtml(c.value)}" placeholder="+62812... or https://...">
             </div>
           </div>
         </div>
@@ -2639,7 +2818,26 @@
       refreshAllAdminLists();
     }
 
-    /* Handler Upload Logo, Foto Latar Hero & Foto Profil About */
+    /* Upload Handlers for CV PDF, Logo, Hero BG & About Portrait */
+    document.getElementById('upload-cv-pdf-input').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const span = e.target.closest('label')?.querySelector('span');
+      const prev = span ? span.textContent : 'PDF';
+      e.target.disabled = true;
+      if (span) span.textContent = '...';
+      try {
+        const url = await uploadAssetToGoogleDrive(file, 'ats-cv', 1280);
+        document.getElementById('f-cv-url').value = url;
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        e.target.disabled = false;
+        e.target.value = '';
+        if (span) span.textContent = prev;
+      }
+    });
+
     document.getElementById('upload-logo-img-input').addEventListener('change', async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -2698,7 +2896,11 @@
       }
     });
 
-    /* Tombol Tambah Item per Menu */
+    /* Add Item Buttons */
+    document.getElementById('preset-4pillars-btn').addEventListener('click', () => {
+      draft.skills = structuredClone(FOUR_INDUSTRIAL_PILLARS);
+      refreshAllAdminLists();
+    });
     document.getElementById('add-software-btn').addEventListener('click', () => {
       draft.aboutSoftware.push({ name: '', logo: '' });
       refreshAllAdminLists();
@@ -2712,7 +2914,7 @@
       refreshAllAdminLists();
     });
     document.getElementById('add-project-btn').addEventListener('click', () => {
-      draft.projects.push({ id: Date.now(), title: 'Proyek Baru', img: '', desc: '', evidence: [] });
+      draft.projects.push({ id: Date.now(), title: 'New Project: Measurable Outcome', img: '', desc: 'Problem: ... Action: ... Result: ...', evidence: [] });
       refreshAllAdminLists();
     });
     document.getElementById('add-org-btn').addEventListener('click', () => {
@@ -2744,7 +2946,7 @@
       refreshAllAdminLists();
     });
 
-    /* Input Binding Real-time */
+    /* Real-Time Input Binding */
     adminForm.addEventListener('input', (e) => {
       const t = e.target;
       if (t.dataset.list !== undefined && t.dataset.idx !== undefined && t.dataset.prop !== undefined) {
@@ -2766,7 +2968,7 @@
       }
     });
 
-    /* Upload File Kompresi ke Drive untuk Software Logo, Experience, Projects, Organization, dan Certifications */
+    /* Drive Upload Handlers for Items */
     adminForm.addEventListener('change', async (e) => {
       const t = e.target;
       if (t.dataset.list === 'publications' && t.dataset.prop === 'kind') {
@@ -2877,13 +3079,13 @@
       if (evUpload && evUpload.files?.length) {
         const idx = Number(evUpload.dataset.uploadEvidenceIdx);
         const span = evUpload.closest('label')?.querySelector('span');
-        const prev = span ? span.textContent : 'Upload & Kompres ke Drive';
+        const prev = span ? span.textContent : 'Upload & Compress to Drive';
         evUpload.disabled = true;
-        if (span) span.textContent = 'Mengunggah...';
+        if (span) span.textContent = 'Uploading...';
         try {
           for (const file of [...evUpload.files]) {
             const url = await uploadAssetToGoogleDrive(file, draft.projects[idx]?.title || 'project', 1280);
-            const caption = file.name.replace(/\.[^.]+$/, '') || `Bukti #${draft.projects[idx].evidence.length + 1}`;
+            const caption = file.name.replace(/\.[^.]+$/, '') || `Evidence #${draft.projects[idx].evidence.length + 1}`;
             draft.projects[idx].evidence.push({ url, caption });
             if (!draft.projects[idx].img) draft.projects[idx].img = url;
           }
@@ -2899,7 +3101,7 @@
       }
     });
 
-    /* Klik Tombol Edit, Hapus, Tambah Bukti, Set Sampul */
+    /* Edit, Delete, Add Evidence, Set Cover Click Handlers */
     adminForm.addEventListener('click', (e) => {
       const editBtn = e.target.closest('[data-edit-section]');
       if (editBtn) {
@@ -2931,7 +3133,7 @@
         const capVal = document.getElementById(`new-ev-cap-${idx}`)?.value.trim();
         if (!urlVal) return;
         const normUrl = normalizeImageUrl(urlVal);
-        draft.projects[idx].evidence.push({ url: normUrl, caption: capVal || `Bukti #${draft.projects[idx].evidence.length + 1}` });
+        draft.projects[idx].evidence.push({ url: normUrl, caption: capVal || `Evidence #${draft.projects[idx].evidence.length + 1}` });
         if (!draft.projects[idx].img) draft.projects[idx].img = normUrl;
         renderAdminProjects();
         lucide.createIcons();
@@ -2958,7 +3160,7 @@
       }
     });
 
-    /* Simpan Semua Langsung ke Database & Perbarui Beranda */
+    /* Save All to Cloud Database */
     adminForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const updated = structuredClone(portfolioData);
@@ -3003,28 +3205,28 @@
 
       adminSaveBtn.disabled = true;
       const saveSpan = adminSaveBtn.querySelector('span');
-      if (saveSpan) saveSpan.textContent = 'Menyimpan...';
+      if (saveSpan) saveSpan.textContent = 'Saving...';
 
       try {
         const res = await callAppsScript('savePortfolio', { data: portfolioData, authToken: adminAuthToken });
         if (res && res.ok) {
-          adminStatusBadge.textContent = 'Tersimpan ke Database';
+          adminStatusBadge.textContent = 'Saved to Database';
           adminStatusBadge.className = 'text-xs text-emerald-400';
         } else {
-          adminStatusBadge.textContent = res?.message || 'Gagal menyimpan ke Database';
+          adminStatusBadge.textContent = res?.message || 'Failed to save to Database';
           adminStatusBadge.className = 'text-xs text-rose-400';
         }
       } catch (_) {
-        adminStatusBadge.textContent = 'Gagal koneksi ke Database';
+        adminStatusBadge.textContent = 'Database connection failed';
         adminStatusBadge.className = 'text-xs text-rose-400';
       } finally {
         adminSaveBtn.disabled = false;
-        if (saveSpan) saveSpan.textContent = 'Simpan Semua';
+        if (saveSpan) saveSpan.textContent = 'Save All';
         adminStatusBadge.classList.remove('hidden');
       }
     });
 
-    /* Navigasi Tab Admin */
+    /* Admin Tab Navigation */
     document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const target = btn.dataset.adminTab;
@@ -3060,16 +3262,16 @@
         portfolioData = sanitizeLoadedData(parsed);
         applyPortfolioData(portfolioData);
         populateAdminForm(portfolioData);
-        adminStatusBadge.textContent = 'JSON dimuat — klik Simpan Semua untuk kirim ke Database';
+        adminStatusBadge.textContent = 'JSON loaded — click Save All to sync with Database';
         adminStatusBadge.className = 'text-xs text-amber-400';
       } catch (_) {
-        adminStatusBadge.textContent = 'Format JSON tidak valid';
+        adminStatusBadge.textContent = 'Invalid JSON format';
         adminStatusBadge.className = 'text-xs text-rose-400';
       }
       e.target.value = '';
     });
 
-    /* Trigger Akses Admin (Triple-click atau Hold pada Logo/Brand) */
+    /* Admin Trigger (Triple-click or Hold on Logo/Brand) */
     let clickChain = 0;
     let clickTimer = null;
     let longPressTimer = null;
@@ -3135,7 +3337,7 @@
       const evidence = getActiveEvidenceList();
       if (!evidence.length) {
         galleryMainPhoto.removeAttribute('src');
-        setText('gallery-caption', 'Belum ada foto bukti.');
+        setText('gallery-caption', 'No evidence photos available yet.');
         galleryCounter.textContent = '0 / 0';
         return;
       }
@@ -3147,7 +3349,7 @@
         galleryMainPhoto.alt = item.caption || 'Project evidence';
         galleryMainPhoto.classList.remove('gallery-switching');
       }, 110);
-      setText('gallery-caption', item.caption || `Foto Bukti #${safeIndex + 1}`);
+      setText('gallery-caption', item.caption || `Evidence Photo #${safeIndex + 1}`);
       galleryThumbsContainer.querySelectorAll('.gallery-thumb').forEach((btn, i) => {
         const active = i === safeIndex;
         btn.classList.toggle('ring-2', active);
@@ -3165,8 +3367,9 @@
       const proj = portfolioData.projects[activeProjectIdx];
       const evidence = getActiveEvidenceList();
       setText('lightbox-proj-title', proj.title);
-      setText('lightbox-proj-desc', proj.desc);
-      setText('gallery-badge', `${evidence.length} Foto Bukti`);
+      const lightboxDescEl = document.getElementById('lightbox-proj-desc');
+      if (lightboxDescEl) lightboxDescEl.innerHTML = formatProjectDescriptionHtml(proj.desc);
+      setText('gallery-badge', `${evidence.length} Evidence ${evidence.length === 1 ? 'Photo' : 'Photos'}`);
       galleryThumbsContainer.innerHTML = evidence.map((ev, idx) => `
         <button type="button" class="gallery-thumb rounded-lg overflow-hidden opacity-70 hover:opacity-100 transition shrink-0" data-photo="${idx}">
           <img class="w-16 h-12 sm:w-20 sm:h-14 object-cover" loading="lazy" src="${escapeHtml(normalizeImageUrl(ev.url))}" alt="${escapeHtml(ev.caption || proj.title)}">
