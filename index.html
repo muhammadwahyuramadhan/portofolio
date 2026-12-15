@@ -1001,9 +1001,9 @@
     </div>
   </div>
 
-  <!-- Footer -->
+ <!-- Footer -->
   <footer class="border-t border-slate-800/80 py-8 px-4 sm:px-6 text-center">
-    <p id="footer-copy-display" class="text-xs sm:text-sm text-slate-500">&copy; 2026 Engineering Portfolio. All rights reserved.</p>
+    <p id="footer-copy-display" class="text-xs sm:text-sm text-slate-500">2026 Engineering Portfolio. All rights reserved</p>
   </footer>
 
   <script>
@@ -1836,7 +1836,7 @@
       if (data.heroName) {
         document.title = `${data.heroName} — Engineering Portfolio`;
       }
-      setText('footer-copy-display', `© 2026 ${data.heroName || 'Engineering Portfolio'}. All rights reserved.`);
+      setText('footer-copy-display', '2026 Engineering Portfolio. All rights reserved');
 
       setText('about-heading-display', data.aboutHeading);
       renderAboutContent(data.aboutText, data.aboutSoftware);
